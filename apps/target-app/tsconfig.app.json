@@ -9,7 +9,10 @@
     "types": ["vite/client"],
     "jsx": "react-jsx",
     "allowImportingTsExtensions": true,
-    "allowArbitraryExtensions": true
+    "allowArbitraryExtensions": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
   "include": ["src"]
 }
