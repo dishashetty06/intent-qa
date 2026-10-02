@@ -1,0 +1,8 @@
+# Normalise line endings to LF for every contributor, regardless of core.autocrlf.
+* text=auto eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.ico binary
+*.pptx binary

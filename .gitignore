@@ -25,5 +25,7 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
-PRD.md 
+# Private project documents (kept locally, not in the repo)
+PRD.md
 *.pptx
+/docs/
