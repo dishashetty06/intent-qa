@@ -5,6 +5,7 @@ import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { execute, resolveSecrets, type ExecutorOptions } from './executor.ts'
 import { observe } from './observer.ts'
+import { refOf } from './test-helpers.ts'
 
 const TEST_PAGE = `
   <main>
@@ -44,17 +45,12 @@ describe('execute', () => {
     await page.setContent(TEST_PAGE)
   })
 
-  async function refOf(element: string): Promise<string> {
-    const { snapshot } = await observe(page)
-    const match = new RegExp(`${element} \\[ref=(\\w+)\\]`).exec(snapshot)
-    if (!match?.[1]) {
-      throw new Error(`No ref for ${element} in:\n${snapshot}`)
-    }
-    return match[1]
+  async function currentRef(element: string): Promise<string> {
+    return refOf((await observe(page)).snapshot, element)
   }
 
   it('clicks an element by its ref', async () => {
-    const ref = await refOf('button "Save"')
+    const ref = await currentRef('button "Save"')
 
     const result = await execute(page, { type: 'click', ref }, options)
 
@@ -63,7 +59,7 @@ describe('execute', () => {
   })
 
   it('fills a secret without putting its value in the message', async () => {
-    const ref = await refOf('textbox "Password"')
+    const ref = await currentRef('textbox "Password"')
 
     const result = await execute(
       page,
@@ -76,7 +72,7 @@ describe('execute', () => {
   })
 
   it('uploads an allowed fixture file', async () => {
-    const ref = await refOf('button "CSV file"')
+    const ref = await currentRef('button "CSV file"')
 
     const result = await execute(
       page,
@@ -92,7 +88,7 @@ describe('execute', () => {
   it.each(['missing.csv', '../secret.csv', 'C:\\Windows\\win.ini'])(
     'refuses to upload %s',
     async (file) => {
-      const ref = await refOf('button "CSV file"')
+      const ref = await currentRef('button "CSV file"')
 
       const result = await execute(page, { type: 'upload', ref, file }, options)
 

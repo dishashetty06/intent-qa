@@ -1,6 +1,7 @@
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { observe } from './observer.ts'
+import { refOf } from './test-helpers.ts'
 
 const LOGIN_FORM = `
   <title>Sign in</title>
@@ -11,15 +12,6 @@ const LOGIN_FORM = `
     <button type="submit">Sign in</button>
   </main>
 `
-
-function refOf(snapshot: string, element: string): string {
-  const escaped = element.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const match = new RegExp(`${escaped} \\[ref=(\\w+)\\]`).exec(snapshot)
-  if (!match?.[1]) {
-    throw new Error(`No ref for ${element} in:\n${snapshot}`)
-  }
-  return match[1]
-}
 
 describe('observe', () => {
   let browser: Browser
