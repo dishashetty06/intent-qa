@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createOpenAiCompatibleModel } from './llm.ts'
+import { createOpenAiCompatibleModel, InvalidModelReplyError } from './llm.ts'
 import type { ChatMessage } from './prompt.ts'
 
 const MESSAGES: ChatMessage[] = [
@@ -109,6 +109,33 @@ describe('createOpenAiCompatibleModel', () => {
     await expect(model.complete(MESSAGES)).rejects.toThrow(
       'Model API returned 401: invalid api key',
     )
+  })
+
+  it('reports a tool call as an invalid reply, so the model can try again', async () => {
+    // The body Groq returned when gpt-oss called a tool in a real run.
+    const body = JSON.stringify({
+      error: {
+        message: 'Tool choice is none, but model called a tool',
+        type: 'invalid_request_error',
+        code: 'tool_use_failed',
+      },
+    })
+    const { model } = setup([new Response(body, { status: 400 })])
+
+    await expect(model.complete(MESSAGES)).rejects.toBeInstanceOf(
+      InvalidModelReplyError,
+    )
+  })
+
+  it('treats any other 400 error as a failed request', async () => {
+    const body = JSON.stringify({ error: { code: 'model_not_found' } })
+    const { model } = setup([new Response(body, { status: 400 })])
+
+    const error: unknown = await model
+      .complete(MESSAGES)
+      .catch((e: unknown) => e)
+    expect(error).not.toBeInstanceOf(InvalidModelReplyError)
+    expect(String(error)).toContain('Model API returned 400')
   })
 
   it('rejects a response without choices', async () => {

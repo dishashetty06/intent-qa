@@ -1,14 +1,18 @@
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Page } from 'playwright'
-import { parseDecision, type Action } from './actions.ts'
+import { parseDecision, type Action, type ParseResult } from './actions.ts'
 import { execute, type ActionResult, type ExecutorOptions } from './executor.ts'
 import {
   checkGuardrails,
   DEFAULT_LIMITS,
   type GuardrailLimits,
 } from './guardrails.ts'
-import type { ChatModel, TokenUsage } from './llm.ts'
+import {
+  InvalidModelReplyError,
+  type ChatModel,
+  type TokenUsage,
+} from './llm.ts'
 import {
   DEFAULT_SETTLE,
   observe,
@@ -59,6 +63,12 @@ export interface RunReport extends RunVerdict {
   durationMs: number
 }
 
+const NO_USAGE: TokenUsage = {
+  promptTokens: 0,
+  completionTokens: 0,
+  totalTokens: 0,
+}
+
 function addUsage(total: TokenUsage, usage: TokenUsage): TokenUsage {
   return {
     promptTokens: total.promptTokens + usage.promptTokens,
@@ -98,11 +108,7 @@ export async function runIntent(options: RunOptions): Promise<RunReport> {
   const steps: RunStep[] = []
   const history: StepRecord[] = []
   const asserts: { text: string; ok: boolean }[] = []
-  let usage: TokenUsage = {
-    promptTokens: 0,
-    completionTokens: 0,
-    totalTokens: 0,
-  }
+  let usage: TokenUsage = NO_USAGE
   let finish: { verdict: 'PASS' | 'FAIL'; reason: string } | null = null
   let blockedReason: string | null = null
   let invalidReplies = 0
@@ -135,8 +141,8 @@ export async function runIntent(options: RunOptions): Promise<RunReport> {
       snapshot: redactSecrets(raw.snapshot, options.executor.secrets),
     }
 
-    let content: string
-    let stepUsage: TokenUsage
+    let parsed: ParseResult
+    let stepUsage: TokenUsage = NO_USAGE
     try {
       const response = await model.complete(
         buildMessages({
@@ -147,15 +153,17 @@ export async function runIntent(options: RunOptions): Promise<RunReport> {
           invalidReply,
         }),
       )
-      content = response.content
       stepUsage = response.usage
+      usage = addUsage(usage, stepUsage)
+      parsed = parseDecision(parseJson(response.content))
     } catch (error) {
-      blockedReason = `The model API failed: ${errorMessage(error)}`
-      break
+      if (!(error instanceof InvalidModelReplyError)) {
+        blockedReason = `The model API failed: ${errorMessage(error)}`
+        break
+      }
+      parsed = { ok: false, error: error.message }
     }
-    usage = addUsage(usage, stepUsage)
 
-    const parsed = parseDecision(parseJson(content))
     if (!parsed.ok) {
       invalidReplies += 1
       invalidReply = parsed.error

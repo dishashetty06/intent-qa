@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import type { ModelReply } from './actions.ts'
-import type { ChatModel } from './llm.ts'
+import { InvalidModelReplyError, type ChatModel } from './llm.ts'
 import { runIntent, type RunOptions, type RunStep } from './loop.ts'
 import type { ChatMessage } from './prompt.ts'
 import { refOf } from './test-helpers.ts'
@@ -180,6 +180,32 @@ describe('runIntent', () => {
     expect(report.invalidReplies).toBe(3)
     expect(model.prompts[1]).toContain(
       'Your last reply was invalid: click needs a ref',
+    )
+  })
+
+  it('asks again after the model calls a tool instead of replying', async () => {
+    const script = scriptedModel([
+      fill('textbox "Password"', '{{password}}'),
+      click('button "Sign in"'),
+      assertText('Welcome'),
+      finishPass,
+    ])
+    let calls = 0
+    const flaky: ChatModel = {
+      complete: (messages) => {
+        calls += 1
+        return calls === 1
+          ? Promise.reject(new InvalidModelReplyError('You called a tool.'))
+          : script.complete(messages)
+      },
+    }
+
+    const report = await run(flaky)
+
+    expect(report.verdict).toBe('PASS')
+    expect(report.invalidReplies).toBe(1)
+    expect(script.prompts[0]).toContain(
+      'Your last reply was invalid: You called a tool.',
     )
   })
 

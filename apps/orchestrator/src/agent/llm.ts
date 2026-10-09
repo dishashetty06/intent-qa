@@ -15,6 +15,38 @@ export interface ModelResponse {
   usage: TokenUsage
 }
 
+/**
+ * The model answered, but not with a usable reply. The agent treats this like
+ * an invalid JSON reply: it tells the model and asks again.
+ */
+export class InvalidModelReplyError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'InvalidModelReplyError'
+  }
+}
+
+const groqErrorSchema = z.object({
+  error: z.object({ code: z.string().optional() }),
+})
+
+/**
+ * gpt-oss sometimes calls a tool that was never offered, and Groq rejects the
+ * reply with HTTP 400 and the code `tool_use_failed`. This is a bad reply, not
+ * a broken request, so the model gets another chance.
+ */
+function isToolUseFailure(status: number, body: string): boolean {
+  if (status !== 400) {
+    return false
+  }
+  try {
+    const parsed = groqErrorSchema.safeParse(JSON.parse(body))
+    return parsed.success && parsed.data.error.code === 'tool_use_failed'
+  } catch {
+    return false
+  }
+}
+
 /** Anything that turns messages into one structured reply. */
 export interface ChatModel {
   complete(messages: readonly ChatMessage[]): Promise<ModelResponse>
@@ -103,9 +135,14 @@ export function createOpenAiCompatibleModel({
           continue
         }
         if (!response.ok) {
-          const detail = (await response.text()).slice(0, 500)
+          const body = await response.text()
+          if (isToolUseFailure(response.status, body)) {
+            throw new InvalidModelReplyError(
+              'You called a tool. Reply with the JSON action as text, and do not call tools.',
+            )
+          }
           throw new Error(
-            `Model API returned ${String(response.status)}: ${detail}`,
+            `Model API returned ${String(response.status)}: ${body.slice(0, 500)}`,
           )
         }
 
