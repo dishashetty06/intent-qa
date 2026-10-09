@@ -6,7 +6,7 @@ Intent-driven autonomous web testing: an LLM agent reads a page's Accessibility 
 
 ```
 apps/
-  dashboard/      React + Vite UI for entering intents and watching live logs (port 5173)
+  dashboard/      React + Vite UI for entering intents and watching live logs (port 5180)
   orchestrator/   Node.js + Fastify backend that runs the agent loop (port 3000)
   target-app/     React + Vite system under test (port 5181)
 ```
@@ -31,7 +31,7 @@ Run each app in its own terminal:
 
 ```sh
 pnpm dev:orchestrator   # http://127.0.0.1:3000/health
-pnpm dev:dashboard      # http://localhost:5173
+pnpm dev:dashboard      # http://localhost:5180
 pnpm dev:target         # http://localhost:5181
 ```
 
