@@ -35,6 +35,9 @@ export const PIPELINES = {
 } as const
 
 export const TEXTS = {
+  signInHeading: 'Sign in',
+  pipelinesHeading: 'Pipelines',
+  runsHeading: 'Runs',
   invalidCredentials: 'Invalid email or password',
   rejectedTitle: 'The file was rejected',
   missingSignupDate: 'Missing required column "signup_date"',

@@ -25,3 +25,9 @@ export interface PipelinesPage {
   requiredColumn(pipelineName: string, column: string): Locator
   openUpload(pipelineName: string): Promise<void>
 }
+
+export interface AppPages {
+  login: LoginPage
+  header: AppHeader
+  pipelines: PipelinesPage
+}
