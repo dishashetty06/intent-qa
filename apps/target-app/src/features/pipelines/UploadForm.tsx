@@ -1,4 +1,4 @@
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRef, useState, type ChangeEvent, type SubmitEvent } from 'react'
 import { Link } from 'react-router'
 import type { Run } from '@/api/runs'
@@ -7,6 +7,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { RUNS_QUERY_KEY } from '@/features/runs/queries'
 import { checkUpload } from './check-upload'
 import type { Pipeline } from './pipelines'
 import type { ValidationIssue, ValidationResult } from './validation'
@@ -25,6 +26,7 @@ interface CheckedFile {
 
 export function UploadForm({ pipeline }: { pipeline: Pipeline }) {
   const { runs } = useServices()
+  const queryClient = useQueryClient()
   const [file, setFile] = useState<File | null>(null)
   const [fileError, setFileError] = useState<string | null>(null)
   const [state, setState] = useState<UploadState>({ kind: 'idle' })
@@ -43,6 +45,13 @@ export function UploadForm({ pipeline }: { pipeline: Pipeline }) {
         warningCount: result.warnings.length,
       }),
     onSuccess: (run) => {
+      // Put the new run into any cached history at once, so the Runs page
+      // never shows a stale list first. Then refetch in the background.
+      queryClient.setQueryData<Run[]>(
+        RUNS_QUERY_KEY,
+        (cached) => cached && [run, ...cached],
+      )
+      void queryClient.invalidateQueries({ queryKey: RUNS_QUERY_KEY })
       setState({ kind: 'done', run })
     },
   })

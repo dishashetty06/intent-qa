@@ -1,5 +1,7 @@
 import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
+import customersClean from '../../fixtures/customers-clean.csv?raw'
 import { createMockRunsService, type NewRun } from '@/api/runs'
 import { renderRoute } from '@/test/render-route'
 
@@ -70,5 +72,30 @@ describe('RunsPage (US-5)', () => {
     })
 
     expect(screen.getByRole('status')).toHaveTextContent('Loading runs…')
+  })
+})
+
+describe('RunsPage after an upload', () => {
+  it('shows the new run at once, without a stale empty list', async () => {
+    const user = userEvent.setup()
+    // A small delay, like the real app, so a stale cache would be visible.
+    renderRoute('/runs', {
+      signedIn: true,
+      services: { runs: createMockRunsService({ delayMs: 20 }) },
+    })
+    await screen.findByText('No runs yet')
+
+    await user.click(screen.getByRole('link', { name: 'Pipelines' }))
+    await user.click(await screen.findByTestId('upload-link-customer-import'))
+    await user.upload(
+      await screen.findByLabelText('CSV file'),
+      new File([customersClean], 'customers-clean.csv', { type: 'text/csv' }),
+    )
+    await user.click(screen.getByRole('button', { name: 'Upload' }))
+    await user.click(await screen.findByRole('link', { name: 'View runs' }))
+
+    // No waiting: the table must be there on the first render of the page.
+    const table = screen.getByRole('table')
+    expect(within(table).getByText('customers-clean.csv')).toBeInTheDocument()
   })
 })
