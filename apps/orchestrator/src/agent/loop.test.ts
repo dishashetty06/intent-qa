@@ -209,6 +209,19 @@ describe('runIntent', () => {
     )
   })
 
+  it('blocks the run when the target cannot be opened', async () => {
+    await page.route('http://down.test/**', (route) => route.abort())
+    const model = scriptedModel([finishPass])
+
+    const report = await run(model, { targetUrl: 'http://down.test/' })
+
+    expect(report.verdict).toBe('BLOCKED')
+    expect(report.reason.startsWith('Cannot open http://down.test/: ')).toBe(
+      true,
+    )
+    expect(model.prompts).toHaveLength(0)
+  })
+
   it('blocks the run when the model API fails', async () => {
     const failing: ChatModel = {
       complete: () => Promise.reject(new Error('Model API returned 401')),

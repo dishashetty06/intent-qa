@@ -116,10 +116,15 @@ export async function runIntent(options: RunOptions): Promise<RunReport> {
   let invalidReply: string | undefined
 
   const settle = options.settle ?? DEFAULT_SETTLE
-  await page.goto(targetUrl)
-  await waitForStablePage(page, settle)
+  try {
+    await page.goto(targetUrl)
+    await waitForStablePage(page, settle)
+  } catch (error) {
+    // For example, the target app is not running.
+    blockedReason = `Cannot open ${targetUrl}: ${errorMessage(error).split('\n')[0] ?? ''}`
+  }
 
-  while (finish === null) {
+  while (finish === null && blockedReason === null) {
     blockedReason = checkGuardrails(
       {
         actions: history.map((step) => step.action),
