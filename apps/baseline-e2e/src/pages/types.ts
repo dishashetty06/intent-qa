@@ -54,4 +54,7 @@ export interface AppPages {
   login: LoginPage
   header: AppHeader
   pipelines: PipelinesPage
+  upload: UploadPage
+  warnings: WarningsDialog
+  runs: RunsPage
 }
