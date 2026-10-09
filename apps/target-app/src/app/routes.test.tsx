@@ -1,7 +1,10 @@
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
+import { DEMO_CREDENTIALS } from '@/api/auth'
 import { renderRoute } from '@/test/render-route'
+
+const SIGNED_IN = { signedIn: true }
 
 function mainNav() {
   return screen.getByRole('navigation', { name: 'Main' })
@@ -9,7 +12,7 @@ function mainNav() {
 
 describe('routes', () => {
   it('redirects / to the Pipelines page', async () => {
-    renderRoute('/')
+    renderRoute('/', SIGNED_IN)
 
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Pipelines' }),
@@ -17,7 +20,7 @@ describe('routes', () => {
   })
 
   it('marks the current page in the main navigation', async () => {
-    renderRoute('/runs')
+    renderRoute('/runs', SIGNED_IN)
     await screen.findByRole('heading', { level: 1, name: 'Runs' })
 
     expect(screen.getByRole('link', { name: 'Runs' })).toHaveAttribute(
@@ -31,7 +34,7 @@ describe('routes', () => {
 
   it('navigates between pages from the main navigation', async () => {
     const user = userEvent.setup()
-    renderRoute('/pipelines')
+    renderRoute('/pipelines', SIGNED_IN)
     await screen.findByRole('heading', { level: 1, name: 'Pipelines' })
 
     await user.click(screen.getByRole('link', { name: 'Runs' }))
@@ -44,7 +47,7 @@ describe('routes', () => {
 
   it('shows a not-found page with a way back for unknown URLs', async () => {
     const user = userEvent.setup()
-    renderRoute('/does-not-exist')
+    renderRoute('/does-not-exist', SIGNED_IN)
 
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Page not found' }),
@@ -58,10 +61,40 @@ describe('routes', () => {
   })
 
   it('sets the document title for each page', async () => {
-    renderRoute('/runs')
+    renderRoute('/runs', SIGNED_IN)
 
     await waitFor(() => {
       expect(document.title).toBe('Runs · Pipeline Console')
     })
+  })
+})
+
+describe('route guard', () => {
+  it('sends a signed-out user to the login page (AC-1.4)', async () => {
+    renderRoute('/runs')
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Sign in' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByRole('navigation', { name: 'Main' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('returns to the requested page after sign in', async () => {
+    const user = userEvent.setup()
+    renderRoute('/runs')
+    await screen.findByRole('heading', { level: 1, name: 'Sign in' })
+
+    await user.type(screen.getByLabelText('Email'), DEMO_CREDENTIALS.email)
+    await user.type(
+      screen.getByLabelText('Password'),
+      DEMO_CREDENTIALS.password,
+    )
+    await user.click(screen.getByRole('button', { name: 'Sign in' }))
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Runs' }),
+    ).toBeInTheDocument()
   })
 })

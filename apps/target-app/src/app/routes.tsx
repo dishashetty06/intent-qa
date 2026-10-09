@@ -1,4 +1,5 @@
 import { Navigate, type RouteObject } from 'react-router'
+import { RequireAuth } from '@/features/auth/RequireAuth'
 import { LoginPage } from '@/pages/LoginPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { PipelinesPage } from '@/pages/PipelinesPage'
@@ -9,7 +10,11 @@ export const routes: RouteObject[] = [
   { path: '/login', element: <LoginPage /> },
   {
     path: '/',
-    element: <AppLayout />,
+    element: (
+      <RequireAuth>
+        <AppLayout />
+      </RequireAuth>
+    ),
     children: [
       { index: true, element: <Navigate to="/pipelines" replace /> },
       { path: 'pipelines', element: <PipelinesPage /> },
