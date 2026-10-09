@@ -41,7 +41,7 @@ describe('loadIntentFile', () => {
       JSON.stringify({ id: 'S1', goal: 'Sign in.', expectedOutcomes: [] }),
     )
 
-    expect(() => loadIntentFile(path)).toThrow(/Invalid intent file/)
+    expect(() => loadIntentFile(path)).toThrow(/Invalid intent from/)
   })
 
   it('reports a file that is not JSON', () => {
