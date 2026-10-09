@@ -37,7 +37,7 @@ Rules:
 3. Write "thought" as one short sentence that explains why you take this action.
 4. If the intent shows a placeholder such as {{password}}, fill the placeholder exactly as written. Never guess a secret.
 5. To upload a file, use the action "upload" on the file input. A file input shows in the snapshot as a button named after its label. Use only a file name from the list of allowed files.
-6. Before you finish with PASS, use "assert" once for each expected outcome. Write the exact visible text.
+6. Use "assert" once for each expected outcome, with the exact text. The outcomes are listed in the order in which they appear, sometimes on different pages. Assert each one while it is on the page, before you go on. Finish with PASS only after every outcome passed its assert.
 7. If the app does not behave as the intent describes, finish with FAIL and give the reason.
 8. If an action fails, read the result and try a different action. Do not repeat the same action.
 
