@@ -1,0 +1,293 @@
+diff --git a/apps/target-app/src/app/AppLayout.tsx b/apps/target-app/src/app/AppLayout.tsx
+index d82ca88..cf26daf 100644
+--- a/apps/target-app/src/app/AppLayout.tsx
++++ b/apps/target-app/src/app/AppLayout.tsx
+@@ -67,12 +67,10 @@ export function AppLayout() {
+         </div>
+       </header>
+ 
+-      <main
+-        id="main-content"
+-        tabIndex={-1}
+-        className="mx-auto max-w-5xl px-6 py-8 outline-none"
+-      >
+-        <Outlet />
++      <main id="main-content" tabIndex={-1} className="outline-none">
++        <div className="mx-auto max-w-5xl px-6 py-8">
++          <Outlet />
++        </div>
+       </main>
+     </div>
+   )
+diff --git a/apps/target-app/src/features/auth/LoginForm.tsx b/apps/target-app/src/features/auth/LoginForm.tsx
+index ae18726..7ed9620 100644
+--- a/apps/target-app/src/features/auth/LoginForm.tsx
++++ b/apps/target-app/src/features/auth/LoginForm.tsx
+@@ -57,59 +57,63 @@ export function LoginForm() {
+ 
+   return (
+     <form noValidate onSubmit={handleSubmit} className="grid gap-4">
+-      {signInMutation.error && (
+-        <Alert variant="destructive" data-testid="login-error">
+-          <AlertDescription>
+-            {signInErrorMessage(signInMutation.error)}
+-          </AlertDescription>
+-        </Alert>
+-      )}
++      <div className="grid gap-4">
++        <div className="grid gap-2">
++          <Label htmlFor="login-email">Email</Label>
++          <Input
++            ref={emailRef}
++            id="login-email"
++            name="email"
++            type="email"
++            autoComplete="username"
++            value={email}
++            onChange={(event) => {
++              setEmail(event.target.value)
++            }}
++            aria-invalid={fieldErrors.email ? true : undefined}
++            aria-describedby={
++              fieldErrors.email ? 'login-email-error' : undefined
++            }
++            data-testid="login-email"
++          />
++          {fieldErrors.email && (
++            <p id="login-email-error" className="text-sm text-destructive">
++              {fieldErrors.email}
++            </p>
++          )}
++        </div>
+ 
+-      <div className="grid gap-2">
+-        <Label htmlFor="login-email">Email</Label>
+-        <Input
+-          ref={emailRef}
+-          id="login-email"
+-          name="email"
+-          type="email"
+-          autoComplete="username"
+-          value={email}
+-          onChange={(event) => {
+-            setEmail(event.target.value)
+-          }}
+-          aria-invalid={fieldErrors.email ? true : undefined}
+-          aria-describedby={fieldErrors.email ? 'login-email-error' : undefined}
+-          data-testid="login-email"
+-        />
+-        {fieldErrors.email && (
+-          <p id="login-email-error" className="text-sm text-destructive">
+-            {fieldErrors.email}
+-          </p>
+-        )}
+-      </div>
++        <div className="grid gap-2">
++          <Label htmlFor="login-password">Password</Label>
++          <Input
++            ref={passwordRef}
++            id="login-password"
++            name="password"
++            type="password"
++            autoComplete="current-password"
++            value={password}
++            onChange={(event) => {
++              setPassword(event.target.value)
++            }}
++            aria-invalid={fieldErrors.password ? true : undefined}
++            aria-describedby={
++              fieldErrors.password ? 'login-password-error' : undefined
++            }
++            data-testid="login-password"
++          />
++          {fieldErrors.password && (
++            <p id="login-password-error" className="text-sm text-destructive">
++              {fieldErrors.password}
++            </p>
++          )}
++        </div>
+ 
+-      <div className="grid gap-2">
+-        <Label htmlFor="login-password">Password</Label>
+-        <Input
+-          ref={passwordRef}
+-          id="login-password"
+-          name="password"
+-          type="password"
+-          autoComplete="current-password"
+-          value={password}
+-          onChange={(event) => {
+-            setPassword(event.target.value)
+-          }}
+-          aria-invalid={fieldErrors.password ? true : undefined}
+-          aria-describedby={
+-            fieldErrors.password ? 'login-password-error' : undefined
+-          }
+-          data-testid="login-password"
+-        />
+-        {fieldErrors.password && (
+-          <p id="login-password-error" className="text-sm text-destructive">
+-            {fieldErrors.password}
+-          </p>
++        {signInMutation.error && (
++          <Alert variant="destructive" data-testid="login-error">
++            <AlertDescription>
++              {signInErrorMessage(signInMutation.error)}
++            </AlertDescription>
++          </Alert>
+         )}
+       </div>
+ 
+diff --git a/apps/target-app/src/features/pipelines/UploadForm.tsx b/apps/target-app/src/features/pipelines/UploadForm.tsx
+index 3792190..9c152e4 100644
+--- a/apps/target-app/src/features/pipelines/UploadForm.tsx
++++ b/apps/target-app/src/features/pipelines/UploadForm.tsx
+@@ -95,6 +95,43 @@ export function UploadForm({ pipeline }: { pipeline: Pipeline }) {
+ 
+   return (
+     <div className="mt-6 grid max-w-xl gap-6">
++      {unexpectedError && (
++        <Alert variant="destructive">
++          <AlertDescription>Upload failed. Try again.</AlertDescription>
++        </Alert>
++      )}
++
++      {state.kind === 'reviewing' && (
++        <WarningsDialog
++          open
++          fileName={state.fileName}
++          warnings={state.result.warnings}
++          isRunning={createRun.isPending}
++          returnFocusRef={uploadButtonRef}
++          onCancel={() => {
++            setState({ kind: 'idle' })
++          }}
++          onRunAnyway={() => {
++            createRun.mutate(state)
++          }}
++        />
++      )}
++
++      {state.kind === 'rejected' && (
++        <Alert variant="destructive" data-testid="upload-errors">
++          <AlertTitle>The file was rejected</AlertTitle>
++          <AlertDescription>
++            <ul className="list-disc pl-5">
++              {state.errors.map((error) => (
++                <li key={error.message}>{error.message}</li>
++              ))}
++            </ul>
++          </AlertDescription>
++        </Alert>
++      )}
++
++      {state.kind === 'done' && <RunResult run={state.run} />}
++
+       <form noValidate onSubmit={handleSubmit} className="grid gap-4">
+         <div className="grid gap-2">
+           <Label htmlFor="upload-file">CSV file</Label>
+@@ -133,43 +170,6 @@ export function UploadForm({ pipeline }: { pipeline: Pipeline }) {
+           </Button>
+         </div>
+       </form>
+-
+-      {unexpectedError && (
+-        <Alert variant="destructive">
+-          <AlertDescription>Upload failed. Try again.</AlertDescription>
+-        </Alert>
+-      )}
+-
+-      {state.kind === 'reviewing' && (
+-        <WarningsDialog
+-          open
+-          fileName={state.fileName}
+-          warnings={state.result.warnings}
+-          isRunning={createRun.isPending}
+-          returnFocusRef={uploadButtonRef}
+-          onCancel={() => {
+-            setState({ kind: 'idle' })
+-          }}
+-          onRunAnyway={() => {
+-            createRun.mutate(state)
+-          }}
+-        />
+-      )}
+-
+-      {state.kind === 'rejected' && (
+-        <Alert variant="destructive" data-testid="upload-errors">
+-          <AlertTitle>The file was rejected</AlertTitle>
+-          <AlertDescription>
+-            <ul className="list-disc pl-5">
+-              {state.errors.map((error) => (
+-                <li key={error.message}>{error.message}</li>
+-              ))}
+-            </ul>
+-          </AlertDescription>
+-        </Alert>
+-      )}
+-
+-      {state.kind === 'done' && <RunResult run={state.run} />}
+     </div>
+   )
+ }
+diff --git a/apps/target-app/src/pages/PipelinesPage.test.tsx b/apps/target-app/src/pages/PipelinesPage.test.tsx
+index b4714dc..c6abdad 100644
+--- a/apps/target-app/src/pages/PipelinesPage.test.tsx
++++ b/apps/target-app/src/pages/PipelinesPage.test.tsx
+@@ -10,11 +10,7 @@ async function openPipelinesPage() {
+ }
+ 
+ function pipelineItem(name: string): HTMLElement {
+-  const item = screen.getByRole('heading', { level: 2, name }).closest('li')
+-  if (!item) {
+-    throw new Error(`No list item for pipeline ${name}`)
+-  }
+-  return item
++  return screen.getByRole('region', { name })
+ }
+ 
+ describe('PipelinesPage', () => {
+diff --git a/apps/target-app/src/pages/PipelinesPage.tsx b/apps/target-app/src/pages/PipelinesPage.tsx
+index 8d47b3d..106aba6 100644
+--- a/apps/target-app/src/pages/PipelinesPage.tsx
++++ b/apps/target-app/src/pages/PipelinesPage.tsx
+@@ -20,16 +20,24 @@ export function PipelinesPage() {
+         Choose a pipeline to upload data into.
+       </p>
+ 
+-      <ul className="mt-6 grid gap-6 md:grid-cols-2">
++      <div className="mt-6 grid gap-6 md:grid-cols-2">
+         {PIPELINES.map((pipeline) => (
+-          <li key={pipeline.id}>
++          <section
++            key={pipeline.id}
++            aria-labelledby={`pipeline-${pipeline.id}-title`}
++          >
+             <Card
+               className="h-full"
+               data-testid={`pipeline-card-${pipeline.id}`}
+             >
+               <CardHeader>
+                 <CardTitle>
+-                  <h2 className="text-lg font-semibold">{pipeline.name}</h2>
++                  <h2
++                    id={`pipeline-${pipeline.id}-title`}
++                    className="text-lg font-semibold"
++                  >
++                    {pipeline.name}
++                  </h2>
+                 </CardTitle>
+                 <CardDescription>{pipeline.description}</CardDescription>
+               </CardHeader>
+@@ -69,9 +77,9 @@ export function PipelinesPage() {
+                 </Button>
+               </CardFooter>
+             </Card>
+-          </li>
++          </section>
+         ))}
+-      </ul>
++      </div>
+     </>
+   )
+ }
