@@ -6,9 +6,10 @@ Intent-driven autonomous web testing: an LLM agent reads a page's Accessibility 
 
 ```
 apps/
-  dashboard/      React + Vite UI for entering intents and watching live logs (port 5173)
-  orchestrator/   Node.js + Fastify backend that runs the agent loop (port 3000)
-  target-app/     React + Vite system under test (port 5174)
+  baseline-e2e/   Hand-written Playwright suites, the control group of the evaluation
+  dashboard/      React + Vite UI for entering intents and watching live logs (port 5180)
+  orchestrator/   Node.js + Fastify backend that runs the agent loop (port 3100)
+  target-app/     React + Vite system under test (port 5181)
 ```
 
 This is a pnpm workspaces monorepo (see `pnpm-workspace.yaml`). Linting, formatting and the base TypeScript settings live at the root and apply to every app.
@@ -30,9 +31,9 @@ cp .env.example .env
 Run each app in its own terminal:
 
 ```sh
-pnpm dev:orchestrator   # http://127.0.0.1:3000/health
-pnpm dev:dashboard      # http://localhost:5173
-pnpm dev:target         # http://localhost:5174
+pnpm dev:orchestrator   # http://127.0.0.1:3100/health
+pnpm dev:dashboard      # http://localhost:5180
+pnpm dev:target         # http://localhost:5181
 ```
 
 The orchestrator runs TypeScript directly with Node's built-in type stripping, so it has no build step.
@@ -48,3 +49,27 @@ The orchestrator runs TypeScript directly with Node's built-in type stripping, s
 | `pnpm test`         | Vitest unit tests                            |
 | `pnpm format`       | Rewrites files with Prettier                 |
 | `pnpm build`        | Production build of the dashboard and target |
+
+## Baseline E2E Suites
+
+The baseline suites test the target app the traditional way, with hand-written Playwright tests. The same eight scenarios run twice: once with legacy CSS and XPath selectors, and once with Playwright's recommended role and label locators. [apps/baseline-e2e/LOCATORS.md](apps/baseline-e2e/LOCATORS.md) lists every locator and what it depends on.
+
+Install the browser once:
+
+```sh
+pnpm --filter @intentqa/baseline-e2e exec playwright install chromium
+```
+
+Run both suites:
+
+```sh
+pnpm e2e:baseline
+```
+
+Playwright builds the target app and serves the production build on port 5182. To test an app that is already running, such as a mutated variant, set `TARGET_URL`:
+
+```sh
+TARGET_URL=http://localhost:5181 pnpm e2e:baseline
+```
+
+The JSON report goes to `apps/baseline-e2e/results/report.json`. Traces and screenshots of failed tests go to `apps/baseline-e2e/results/artifacts/`.

@@ -1,0 +1,16 @@
+{
+  "name": "@intentqa/experiments",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "variants:build": "node scripts/build-variants.ts",
+    "baseline:run": "node scripts/run-baseline.ts",
+    "baseline:summary": "node scripts/summarize-baseline.ts",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.0",
+    "typescript": "~6.0.3"
+  }
+}

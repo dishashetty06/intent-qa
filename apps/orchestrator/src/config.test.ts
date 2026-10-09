@@ -5,7 +5,7 @@ describe('loadConfig', () => {
   it('applies defaults when variables are not set', () => {
     expect(loadConfig({})).toEqual({
       ORCHESTRATOR_HOST: '127.0.0.1',
-      ORCHESTRATOR_PORT: 3000,
+      ORCHESTRATOR_PORT: 3100,
       LOG_LEVEL: 'info',
     })
   })

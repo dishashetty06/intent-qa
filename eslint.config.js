@@ -9,7 +9,12 @@ import tseslint from 'typescript-eslint'
 const browserApps = ['apps/dashboard', 'apps/target-app']
 
 export default defineConfig([
-  globalIgnores(['**/dist', '**/coverage']),
+  globalIgnores([
+    '**/dist',
+    '**/coverage',
+    'apps/baseline-e2e/results',
+    'experiments/variants',
+  ]),
 
   {
     files: ['**/*.{ts,tsx}'],
@@ -43,7 +48,12 @@ export default defineConfig([
   },
 
   {
-    files: ['apps/orchestrator/**/*.ts', '**/vite.config.ts'],
+    files: [
+      'apps/orchestrator/**/*.ts',
+      'apps/baseline-e2e/**/*.ts',
+      'experiments/**/*.ts',
+      '**/vite.config.ts',
+    ],
     languageOptions: { globals: globals.node },
   },
 

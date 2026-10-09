@@ -1,0 +1,97 @@
+variant,suite,scenario,runs,passed,failed_step,error_kind,locator
+V0-original,best-practice,S1,3,3,,,
+V0-original,best-practice,S2,3,3,,,
+V0-original,best-practice,S3,3,3,,,
+V0-original,best-practice,S4,3,3,,,
+V0-original,best-practice,S5,3,3,,,
+V0-original,best-practice,S6,3,3,,,
+V0-original,best-practice,S7,3,3,,,
+V0-original,best-practice,S8,3,3,,,
+V0-original,legacy,S1,3,3,,,
+V0-original,legacy,S2,3,3,,,
+V0-original,legacy,S3,3,3,,,
+V0-original,legacy,S4,3,3,,,
+V0-original,legacy,S5,3,3,,,
+V0-original,legacy,S6,3,3,,,
+V0-original,legacy,S7,3,3,,,
+V0-original,legacy,S8,3,3,,,
+M1-rename-ids,best-practice,S1,1,1,,,
+M1-rename-ids,best-practice,S2,1,1,,,
+M1-rename-ids,best-practice,S3,1,1,,,
+M1-rename-ids,best-practice,S4,1,1,,,
+M1-rename-ids,best-practice,S5,1,1,,,
+M1-rename-ids,best-practice,S6,1,1,,,
+M1-rename-ids,best-practice,S7,1,1,,,
+M1-rename-ids,best-practice,S8,1,1,,,
+M1-rename-ids,legacy,S1,1,0,sign in as the analyst,action: element not found,locator('#login-email')
+M1-rename-ids,legacy,S2,1,0,sign in with a wrong password,action: element not found,locator('#login-email')
+M1-rename-ids,legacy,S3,1,0,sign in as the analyst,action: element not found,locator('#login-email')
+M1-rename-ids,legacy,S4,1,0,sign in as the analyst,action: element not found,locator('#login-email')
+M1-rename-ids,legacy,S5,1,0,sign in as the analyst,action: element not found,locator('#login-email')
+M1-rename-ids,legacy,S6,1,0,sign in as the analyst,action: element not found,locator('#login-email')
+M1-rename-ids,legacy,S7,1,0,sign in as the analyst,action: element not found,locator('#login-email')
+M1-rename-ids,legacy,S8,1,0,sign in as the analyst,action: element not found,locator('#login-email')
+M2-restyle,best-practice,S1,1,1,,,
+M2-restyle,best-practice,S2,1,1,,,
+M2-restyle,best-practice,S3,1,1,,,
+M2-restyle,best-practice,S4,1,1,,,
+M2-restyle,best-practice,S5,1,1,,,
+M2-restyle,best-practice,S6,1,1,,,
+M2-restyle,best-practice,S7,1,1,,,
+M2-restyle,best-practice,S8,1,1,,,
+M2-restyle,legacy,S1,1,0,see the signed-in email in the header,assertion: element not found,locator('header span.text-muted-foreground')
+M2-restyle,legacy,S2,1,0,see the error and stay on the login page,assertion: element not found,locator('form > div.text-destructive')
+M2-restyle,legacy,S3,1,1,,,
+M2-restyle,legacy,S4,1,1,,,
+M2-restyle,legacy,S5,1,1,,,
+M2-restyle,legacy,S6,1,0,find no run in Runs,assertion: element not found,locator('main div.mt-6 > p')
+M2-restyle,legacy,S7,1,0,find no run in Runs,assertion: element not found,locator('main div.mt-6 > p')
+M2-restyle,legacy,S8,1,1,,,
+M3-reorder-dom,best-practice,S1,1,1,,,
+M3-reorder-dom,best-practice,S2,1,1,,,
+M3-reorder-dom,best-practice,S3,1,1,,,
+M3-reorder-dom,best-practice,S4,1,0,see the required columns of Customer Import,assertion: element not found,"getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })"
+M3-reorder-dom,best-practice,S5,1,0,open the Customer Import upload page,action: element not found,"getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })"
+M3-reorder-dom,best-practice,S6,1,0,open the Customer Import upload page,action: element not found,"getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })"
+M3-reorder-dom,best-practice,S7,1,0,open the Customer Import upload page,action: element not found,"getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })"
+M3-reorder-dom,best-practice,S8,1,0,open the Sales Transactions upload page,action: element not found,"getByRole('listitem').filter({ has: getByRole('heading', { name: 'Sales Transactions', level: 2 }) }).getByRole('link', { name: 'Upload data' })"
+M3-reorder-dom,legacy,S1,1,1,,,
+M3-reorder-dom,legacy,S2,1,0,see the error and stay on the login page,assertion: element not found,locator('form > div.text-destructive')
+M3-reorder-dom,legacy,S3,1,1,,,
+M3-reorder-dom,legacy,S4,1,0,see the required columns of Customer Import,assertion: element not found,"locator('//h2[text()=""Customer Import""]/ancestor::li//tbody/tr/td[1][text()=""customer_id""]')"
+M3-reorder-dom,legacy,S5,1,0,open the Customer Import upload page,action: element not found,"locator('//h2[text()=""Customer Import""]/ancestor::li//a')"
+M3-reorder-dom,legacy,S6,1,0,open the Customer Import upload page,action: element not found,"locator('//h2[text()=""Customer Import""]/ancestor::li//a')"
+M3-reorder-dom,legacy,S7,1,0,open the Customer Import upload page,action: element not found,"locator('//h2[text()=""Customer Import""]/ancestor::li//a')"
+M3-reorder-dom,legacy,S8,1,0,open the Sales Transactions upload page,action: element not found,"locator('//h2[text()=""Sales Transactions""]/ancestor::li//a')"
+M4-retext,best-practice,S1,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M4-retext,best-practice,S2,1,0,sign in with a wrong password,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M4-retext,best-practice,S3,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M4-retext,best-practice,S4,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M4-retext,best-practice,S5,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M4-retext,best-practice,S6,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M4-retext,best-practice,S7,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M4-retext,best-practice,S8,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M4-retext,legacy,S1,1,1,,,
+M4-retext,legacy,S2,1,1,,,
+M4-retext,legacy,S3,1,1,,,
+M4-retext,legacy,S4,1,1,,,
+M4-retext,legacy,S5,1,0,find the run in Runs,action: element not found,"locator('//a[text()=""View runs""]')"
+M4-retext,legacy,S6,1,1,,,
+M4-retext,legacy,S7,1,0,cancel,action: element not found,"locator('//button[text()=""Cancel""]')"
+M4-retext,legacy,S8,1,0,choose Run anyway,action: element not found,"locator('//button[text()=""Run anyway""]')"
+M5-release,best-practice,S1,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M5-release,best-practice,S2,1,0,sign in with a wrong password,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M5-release,best-practice,S3,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M5-release,best-practice,S4,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M5-release,best-practice,S5,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M5-release,best-practice,S6,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M5-release,best-practice,S7,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M5-release,best-practice,S8,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
+M5-release,legacy,S1,1,0,sign in as the analyst,action: element not found,locator('#login-email')
+M5-release,legacy,S2,1,0,sign in with a wrong password,action: element not found,locator('#login-email')
+M5-release,legacy,S3,1,0,sign in as the analyst,action: element not found,locator('#login-email')
+M5-release,legacy,S4,1,0,sign in as the analyst,action: element not found,locator('#login-email')
+M5-release,legacy,S5,1,0,sign in as the analyst,action: element not found,locator('#login-email')
+M5-release,legacy,S6,1,0,sign in as the analyst,action: element not found,locator('#login-email')
+M5-release,legacy,S7,1,0,sign in as the analyst,action: element not found,locator('#login-email')
+M5-release,legacy,S8,1,0,sign in as the analyst,action: element not found,locator('#login-email')

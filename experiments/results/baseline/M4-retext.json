@@ -1,0 +1,1591 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--repeat-each=1"
+    ],
+    "configFile": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\playwright.config.ts",
+    "rootDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "best-practice",
+        "name": "best-practice",
+        "testDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "legacy",
+        "name": "legacy",
+        "testDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "best-practice",
+        "testDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests",
+        "snapshotDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:5190",
+          "actionTimeout": 5000,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "locatorStyle": "best-practice"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "best-practice"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "legacy",
+        "testDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests",
+        "snapshotDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:5190",
+          "actionTimeout": 5000,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "locatorStyle": "legacy"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "legacy"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "./results/report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "auth.spec.ts",
+      "file": "auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Sign in and out",
+          "file": "auth.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "S1: sign in with valid credentials and land on Pipelines (AC-1.1)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5815,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:9:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                          "column": 63,
+                          "line": 22
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                            "column": 63,
+                            "line": 22
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n\n   at ..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:9:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 244
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 5149,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:9:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                              "column": 63,
+                              "line": 22
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:31:56.860Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\auth-Sign-in-and-out-S1-si-6ec15-d-land-on-Pipelines-AC-1-1--best-practice\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\auth-Sign-in-and-out-S1-si-6ec15-d-land-on-Pipelines-AC-1-1--best-practice\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\auth-Sign-in-and-out-S1-si-6ec15-d-land-on-Pipelines-AC-1-1--best-practice\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                        "column": 63,
+                        "line": 22
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-fc1ea0cf8ad784322c71",
+              "file": "auth.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S2: sign in with a wrong password and see the error (AC-1.2)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5896,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:23:7\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:22:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                          "column": 63,
+                          "line": 22
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                            "column": 63,
+                            "line": 22
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n\n   at ..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:23:7\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:22:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 253
+                        },
+                        {
+                          "title": "sign in with a wrong password",
+                          "duration": 5168,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:23:7\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:22:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                              "column": 63,
+                              "line": 22
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:32:04.036Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\auth-Sign-in-and-out-S2-si-b6c76-d-and-see-the-error-AC-1-2--best-practice\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\auth-Sign-in-and-out-S2-si-b6c76-d-and-see-the-error-AC-1-2--best-practice\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\auth-Sign-in-and-out-S2-si-b6c76-d-and-see-the-error-AC-1-2--best-practice\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                        "column": 63,
+                        "line": 22
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-c9c38a977e3b42458951",
+              "file": "auth.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "S3: sign out and return to the login page (AC-1.5)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5806,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:36:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                          "column": 63,
+                          "line": 22
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                            "column": 63,
+                            "line": 22
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n\n   at ..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:36:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 232
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 5130,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:36:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                              "column": 63,
+                              "line": 22
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:32:11.542Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\auth-Sign-in-and-out-S3-si-99413-n-to-the-login-page-AC-1-5--best-practice\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\auth-Sign-in-and-out-S3-si-99413-n-to-the-login-page-AC-1-5--best-practice\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\auth-Sign-in-and-out-S3-si-99413-n-to-the-login-page-AC-1-5--best-practice\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                        "column": 63,
+                        "line": 22
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-136ce89790dc2b775f5c",
+              "file": "auth.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "S1: sign in with valid credentials and land on Pipelines (AC-1.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1070,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 200
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 211
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 366
+                        },
+                        {
+                          "title": "see the signed-in email in the header",
+                          "duration": 22
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:32:55.150Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-892437a9262441074945",
+              "file": "auth.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S2: sign in with a wrong password and see the error (AC-1.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 957,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 215
+                        },
+                        {
+                          "title": "sign in with a wrong password",
+                          "duration": 170
+                        },
+                        {
+                          "title": "see the error and stay on the login page",
+                          "duration": 367
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:32:56.494Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-774f78bae7c73cab8d55",
+              "file": "auth.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "S3: sign out and return to the login page (AC-1.5)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1007,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 214
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 204
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 340
+                        },
+                        {
+                          "title": "sign out",
+                          "duration": 52
+                        },
+                        {
+                          "title": "see the login page",
+                          "duration": 29
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:32:57.472Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-f2836cb6ee4f2f72c955",
+              "file": "auth.spec.ts",
+              "line": 33,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "pipelines.spec.ts",
+      "file": "pipelines.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Pipelines",
+          "file": "pipelines.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "S4: see both pipelines with their required columns (AC-2.1)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5837,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:9:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                          "column": 63,
+                          "line": 22
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                            "column": 63,
+                            "line": 22
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n\n   at ..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:9:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 239
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 5140,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:9:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                              "column": 63,
+                              "line": 22
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:32:18.845Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\pipelines-Pipelines-S4-see-dfce5-ir-required-columns-AC-2-1--best-practice\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\pipelines-Pipelines-S4-see-dfce5-ir-required-columns-AC-2-1--best-practice\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\pipelines-Pipelines-S4-see-dfce5-ir-required-columns-AC-2-1--best-practice\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                        "column": 63,
+                        "line": 22
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "32db82f3e910ba43899a-e3f9ed13cec36ad73770",
+              "file": "pipelines.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S4: see both pipelines with their required columns (AC-2.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 996,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 195
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 191
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 343
+                        },
+                        {
+                          "title": "see the required columns of Customer Import",
+                          "duration": 40
+                        },
+                        {
+                          "title": "see the required columns of Sales Transactions",
+                          "duration": 45
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:32:58.521Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "32db82f3e910ba43899a-987706220ac04ad7de39",
+              "file": "pipelines.spec.ts",
+              "line": 6,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "upload.spec.ts",
+      "file": "upload.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Upload and run",
+          "file": "upload.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "S5: upload a clean file and find the run in Runs (AC-3.3, AC-5.1)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5864,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:9:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                          "column": 63,
+                          "line": 22
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                            "column": 63,
+                            "line": 22
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n\n   at ..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:9:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 264
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 5193,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:9:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                              "column": 63,
+                              "line": 22
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:32:26.007Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S5-u-6121a--run-in-Runs-AC-3-3-AC-5-1--best-practice\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S5-u-6121a--run-in-Runs-AC-3-3-AC-5-1--best-practice\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S5-u-6121a--run-in-Runs-AC-3-3-AC-5-1--best-practice\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                        "column": 63,
+                        "line": 22
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-bd01494ba45e01bba01c",
+              "file": "upload.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S6: upload a file with errors and find no run (AC-3.2, AC-5.2)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5840,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:32:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                          "column": 63,
+                          "line": 22
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                            "column": 63,
+                            "line": 22
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n\n   at ..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:32:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 244
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 5158,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:32:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                              "column": 63,
+                              "line": 22
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:32:33.333Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S6-u-94af4--find-no-run-AC-3-2-AC-5-2--best-practice\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S6-u-94af4--find-no-run-AC-3-2-AC-5-2--best-practice\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S6-u-94af4--find-no-run-AC-3-2-AC-5-2--best-practice\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                        "column": 63,
+                        "line": 22
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-0cc0cf39e093ef7e5b6f",
+              "file": "upload.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "S7: see four warnings in the modal and cancel (AC-4.1, AC-4.2)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5831,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:53:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                          "column": 63,
+                          "line": 22
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                            "column": 63,
+                            "line": 22
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n\n   at ..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:53:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 239
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 5140,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:53:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                              "column": 63,
+                              "line": 22
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:32:40.621Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S7-s-65435-l-and-cancel-AC-4-1-AC-4-2--best-practice\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S7-s-65435-l-and-cancel-AC-4-1-AC-4-2--best-practice\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S7-s-65435-l-and-cancel-AC-4-1-AC-4-2--best-practice\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                        "column": 63,
+                        "line": 22
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-81a0ea7a4aa10174786f",
+              "file": "upload.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "S8: run anyway and find the run in Runs (AC-4.3, AC-5.1)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5728,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:80:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                          "column": 63,
+                          "line": 22
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                            "column": 63,
+                            "line": 22
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n\n   at ..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:80:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 199
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 5143,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:80:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                              "column": 63,
+                              "line": 22
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:32:47.953Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S8-r-f84af--run-in-Runs-AC-4-3-AC-5-1--best-practice\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S8-r-f84af--run-in-Runs-AC-4-3-AC-5-1--best-practice\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S8-r-f84af--run-in-Runs-AC-4-3-AC-5-1--best-practice\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts",
+                        "column": 63,
+                        "line": 22
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-90c10bee32374254d3e6",
+              "file": "upload.spec.ts",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "S5: upload a clean file and find the run in Runs (AC-3.3, AC-5.1)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 7353,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//a[text()=\"View runs\"]')\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//a[text()=\"View runs\"]')\u001b[22m\n\n    at LegacyUploadPage.viewRuns (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\upload-page.ts:25:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:22:24\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:21:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\upload-page.ts",
+                          "column": 63,
+                          "line": 25
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\upload-page.ts:25\n\n  23 |\n  24 |   async viewRuns(): Promise<void> {\n> 25 |     await this.#page.locator('xpath=//a[text()=\"View runs\"]').click() // text\n     |                                                               ^\n  26 |   }\n  27 | }\n  28 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\upload-page.ts",
+                            "column": 63,
+                            "line": 25
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//a[text()=\"View runs\"]')\u001b[22m\n\n\n   at ..\\src\\pages\\legacy\\upload-page.ts:25\n\n  23 |\n  24 |   async viewRuns(): Promise<void> {\n> 25 |     await this.#page.locator('xpath=//a[text()=\"View runs\"]').click() // text\n     |                                                               ^\n  26 |   }\n  27 | }\n  28 |\n    at LegacyUploadPage.viewRuns (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\upload-page.ts:25:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:22:24\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:21:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 198
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 183
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 903
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 70
+                        },
+                        {
+                          "title": "upload the clean file",
+                          "duration": 129
+                        },
+                        {
+                          "title": "see the success message",
+                          "duration": 404
+                        },
+                        {
+                          "title": "find the run in Runs",
+                          "duration": 5026,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//a[text()=\"View runs\"]')\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//a[text()=\"View runs\"]')\u001b[22m\n\n    at LegacyUploadPage.viewRuns (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\upload-page.ts:25:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:22:24\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:21:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\upload-page.ts",
+                              "column": 63,
+                              "line": 25
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\upload-page.ts:25\n\n  23 |\n  24 |   async viewRuns(): Promise<void> {\n> 25 |     await this.#page.locator('xpath=//a[text()=\"View runs\"]').click() // text\n     |                                                               ^\n  26 |   }\n  27 | }\n  28 |"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:32:59.553Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S5-u-6121a--run-in-Runs-AC-3-3-AC-5-1--legacy\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S5-u-6121a--run-in-Runs-AC-3-3-AC-5-1--legacy\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S5-u-6121a--run-in-Runs-AC-3-3-AC-5-1--legacy\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\upload-page.ts",
+                        "column": 63,
+                        "line": 25
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-3bd40690ab503352a4b7",
+              "file": "upload.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S6: upload a file with errors and find no run (AC-3.2, AC-5.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1748,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 244
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 240
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 354
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 78
+                        },
+                        {
+                          "title": "upload the file with errors",
+                          "duration": 102
+                        },
+                        {
+                          "title": "see the rejection",
+                          "duration": 31
+                        },
+                        {
+                          "title": "find no run in Runs",
+                          "duration": 406
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:33:08.566Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-b29a78fd69bbe7aa7c61",
+              "file": "upload.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "S7: see four warnings in the modal and cancel (AC-4.1, AC-4.2)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6669,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//button[text()=\"Cancel\"]')\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//button[text()=\"Cancel\"]')\u001b[22m\n\n    at LegacyWarningsDialog.cancel (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\warnings-dialog.ts:20:65)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:68:26\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:67:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\warnings-dialog.ts",
+                          "column": 65,
+                          "line": 20
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\warnings-dialog.ts:20\n\n  18 |\n  19 |   async cancel(): Promise<void> {\n> 20 |     await this.#page.locator('xpath=//button[text()=\"Cancel\"]').click() // text\n     |                                                                 ^\n  21 |   }\n  22 |\n  23 |   async runAnyway(): Promise<void> {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\warnings-dialog.ts",
+                            "column": 65,
+                            "line": 20
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//button[text()=\"Cancel\"]')\u001b[22m\n\n\n   at ..\\src\\pages\\legacy\\warnings-dialog.ts:20\n\n  18 |\n  19 |   async cancel(): Promise<void> {\n> 20 |     await this.#page.locator('xpath=//button[text()=\"Cancel\"]').click() // text\n     |                                                                 ^\n  21 |   }\n  22 |\n  23 |   async runAnyway(): Promise<void> {\n    at LegacyWarningsDialog.cancel (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\warnings-dialog.ts:20:65)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:68:26\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:67:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 239
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 216
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 401
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 73
+                        },
+                        {
+                          "title": "upload the file with warnings",
+                          "duration": 142
+                        },
+                        {
+                          "title": "see each warning with its row number",
+                          "duration": 93
+                        },
+                        {
+                          "title": "cancel",
+                          "duration": 5042,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//button[text()=\"Cancel\"]')\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//button[text()=\"Cancel\"]')\u001b[22m\n\n    at LegacyWarningsDialog.cancel (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\warnings-dialog.ts:20:65)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:68:26\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:67:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\warnings-dialog.ts",
+                              "column": 65,
+                              "line": 20
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\warnings-dialog.ts:20\n\n  18 |\n  19 |   async cancel(): Promise<void> {\n> 20 |     await this.#page.locator('xpath=//button[text()=\"Cancel\"]').click() // text\n     |                                                                 ^\n  21 |   }\n  22 |\n  23 |   async runAnyway(): Promise<void> {"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:33:10.593Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S7-s-65435-l-and-cancel-AC-4-1-AC-4-2--legacy\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S7-s-65435-l-and-cancel-AC-4-1-AC-4-2--legacy\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S7-s-65435-l-and-cancel-AC-4-1-AC-4-2--legacy\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\warnings-dialog.ts",
+                        "column": 65,
+                        "line": 20
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-ad36a20cb6bf12310ba3",
+              "file": "upload.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "S8: run anyway and find the run in Runs (AC-4.3, AC-5.1)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 7127,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//button[text()=\"Run anyway\"]')\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//button[text()=\"Run anyway\"]')\u001b[22m\n\n    at LegacyWarningsDialog.runAnyway (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\warnings-dialog.ts:24:69)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:90:26\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:88:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\warnings-dialog.ts",
+                          "column": 69,
+                          "line": 24
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\warnings-dialog.ts:24\n\n  22 |\n  23 |   async runAnyway(): Promise<void> {\n> 24 |     await this.#page.locator('xpath=//button[text()=\"Run anyway\"]').click() // text\n     |                                                                     ^\n  25 |   }\n  26 | }\n  27 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\warnings-dialog.ts",
+                            "column": 69,
+                            "line": 24
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//button[text()=\"Run anyway\"]')\u001b[22m\n\n\n   at ..\\src\\pages\\legacy\\warnings-dialog.ts:24\n\n  22 |\n  23 |   async runAnyway(): Promise<void> {\n> 24 |     await this.#page.locator('xpath=//button[text()=\"Run anyway\"]').click() // text\n     |                                                                     ^\n  25 |   }\n  26 | }\n  27 |\n    at LegacyWarningsDialog.runAnyway (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\warnings-dialog.ts:24:69)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:90:26\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:88:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 196
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 203
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 891
+                        },
+                        {
+                          "title": "open the Sales Transactions upload page",
+                          "duration": 82
+                        },
+                        {
+                          "title": "upload the file with warnings",
+                          "duration": 169
+                        },
+                        {
+                          "title": "choose Run anyway",
+                          "duration": 5056,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//button[text()=\"Run anyway\"]')\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//button[text()=\"Run anyway\"]')\u001b[22m\n\n    at LegacyWarningsDialog.runAnyway (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\warnings-dialog.ts:24:69)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:90:26\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:88:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\warnings-dialog.ts",
+                              "column": 69,
+                              "line": 24
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\warnings-dialog.ts:24\n\n  22 |\n  23 |   async runAnyway(): Promise<void> {\n> 24 |     await this.#page.locator('xpath=//button[text()=\"Run anyway\"]').click() // text\n     |                                                                     ^\n  25 |   }\n  26 | }\n  27 |"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:33:18.611Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S8-r-f84af--run-in-Runs-AC-4-3-AC-5-1--legacy\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S8-r-f84af--run-in-Runs-AC-4-3-AC-5-1--legacy\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S8-r-f84af--run-in-Runs-AC-4-3-AC-5-1--legacy\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\warnings-dialog.ts",
+                        "column": 69,
+                        "line": 24
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-734c3baffb424346117d",
+              "file": "upload.spec.ts",
+              "line": 77,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-09T14:31:55.837Z",
+    "duration": 90445.678,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 11,
+    "flaky": 0
+  }
+}
