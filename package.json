@@ -16,7 +16,7 @@
     "experiment:summary": "pnpm --filter @intentqa/experiments baseline:summary",
     "build": "pnpm -r run --if-present build",
     "typecheck": "pnpm -r run --if-present typecheck",
-    "test": "pnpm -r run --if-present test",
+    "test": "pnpm -r --workspace-concurrency=1 run --if-present test",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
