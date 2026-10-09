@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "variants:build": "node scripts/build-variants.ts",
+    "baseline:run": "node scripts/run-baseline.ts",
     "typecheck": "tsc"
   },
   "devDependencies": {

@@ -12,6 +12,7 @@
     "dev:target": "pnpm --filter @intentqa/target-app dev",
     "e2e:baseline": "pnpm --filter @intentqa/baseline-e2e e2e",
     "experiment:variants": "pnpm --filter @intentqa/experiments variants:build",
+    "experiment:baseline": "pnpm --filter @intentqa/experiments baseline:run",
     "build": "pnpm -r run --if-present build",
     "typecheck": "pnpm -r run --if-present typecheck",
     "test": "pnpm -r run --if-present test",

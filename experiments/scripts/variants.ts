@@ -31,7 +31,7 @@ export const RESULTS_DIR = fileURLToPath(
  * The pnpm that started this script, from `npm_execpath`. Calling it directly
  * avoids a shell, which on Windows is otherwise needed to start `pnpm.cmd`.
  */
-function pnpmExecutable(): string {
+export function pnpmExecutable(): string {
   const execPath = process.env.npm_execpath
   if (!execPath) {
     throw new Error(
