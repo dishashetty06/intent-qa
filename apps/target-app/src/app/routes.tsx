@@ -4,6 +4,7 @@ import { LoginPage } from '@/pages/LoginPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { PipelinesPage } from '@/pages/PipelinesPage'
 import { RunsPage } from '@/pages/RunsPage'
+import { UploadPage } from '@/pages/UploadPage'
 import { AppLayout } from './AppLayout'
 
 export const routes: RouteObject[] = [
@@ -18,6 +19,7 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <Navigate to="/pipelines" replace /> },
       { path: 'pipelines', element: <PipelinesPage /> },
+      { path: 'pipelines/:pipelineId/upload', element: <UploadPage /> },
       { path: 'runs', element: <RunsPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
