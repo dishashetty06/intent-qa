@@ -10,6 +10,7 @@
     "dev:dashboard": "pnpm --filter @intentqa/dashboard dev",
     "dev:orchestrator": "pnpm --filter @intentqa/orchestrator dev",
     "dev:target": "pnpm --filter @intentqa/target-app dev",
+    "agent:run": "pnpm --filter @intentqa/orchestrator agent:run",
     "e2e:baseline": "pnpm --filter @intentqa/baseline-e2e e2e",
     "experiment:variants": "pnpm --filter @intentqa/experiments variants:build",
     "experiment:baseline": "pnpm --filter @intentqa/experiments baseline:run",
