@@ -13,6 +13,8 @@ import { createQueryClient } from '@/lib/query-client'
 interface RenderRouteOptions {
   /** Starts the test with a stored session for the demo user. */
   signedIn?: boolean
+  /** Prepared services, for example a runs service that already has runs. */
+  services?: Services
 }
 
 /**
@@ -22,13 +24,15 @@ interface RenderRouteOptions {
  */
 export function renderRoute(
   path = '/',
-  { signedIn = false }: RenderRouteOptions = {},
+  {
+    signedIn = false,
+    services = { runs: createMockRunsService({ delayMs: 0 }) },
+  }: RenderRouteOptions = {},
 ) {
   if (signedIn) {
     writeSession(window.sessionStorage, { email: DEMO_CREDENTIALS.email })
   }
   const router = createMemoryRouter(routes, { initialEntries: [path] })
-  const services: Services = { runs: createMockRunsService({ delayMs: 0 }) }
 
   const result = render(
     <QueryClientProvider client={createQueryClient()}>
