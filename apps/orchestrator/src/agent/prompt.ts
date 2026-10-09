@@ -1,4 +1,5 @@
 import type { Action } from './actions.ts'
+import type { OutcomeState } from './checklist.ts'
 import type { ActionResult } from './executor.ts'
 import type { Observation } from './observer.ts'
 
@@ -22,6 +23,8 @@ export interface ChatMessage {
 
 export interface PromptInput {
   intent: Intent
+  /** The checklist of expected outcomes, as it stands at this step. */
+  outcomes: readonly OutcomeState[]
   allowedFiles: readonly string[]
   history: readonly StepRecord[]
   observation: Observation
@@ -37,9 +40,11 @@ Rules:
 3. Write "thought" as one short sentence that explains why you take this action.
 4. If the intent shows a placeholder such as {{password}}, fill the placeholder exactly as written. Never guess a secret.
 5. To upload a file, use the action "upload" on the file input. A file input shows in the snapshot as a button named after its label. Use only a file name from the list of allowed files.
-6. Use "assert" once for each expected outcome, with the exact text. The outcomes are listed in the order in which they appear, sometimes on different pages. Assert each one while it is on the page, before you go on. Finish with PASS only after every outcome passed its assert.
-7. If the app does not behave as the intent describes, finish with FAIL and give the reason.
-8. If an action fails, read the result and try a different action. Do not repeat the same action.
+6. The expected outcomes are a checklist in order. Assert only the outcome marked [next], with its exact text, and only after you did the action that makes it appear. An assert of any other outcome does not count.
+7. If an assert fails, take the next action toward the goal, then assert again.
+8. Finish with PASS only when every outcome is marked [passed].
+9. Finish with FAIL only when the app does not behave as the intent describes, and give the reason. Do not finish with FAIL because the current page does not show what you need yet. Take the next action toward the goal instead.
+10. If an action fails, read the result and try a different action. Do not repeat the same action.
 
 Actions:
 - click: ref
@@ -81,12 +86,34 @@ function bulletList(items: readonly string[]): string {
     : items.map((item) => `- ${item}`).join('\n')
 }
 
+function describeOutcome(outcome: OutcomeState): string {
+  switch (outcome.status) {
+    case 'passed':
+      return `[passed] ${outcome.text}`
+    case 'next':
+      return outcome.failedAttempts === 0
+        ? `[next] ${outcome.text}`
+        : `[next, ${String(outcome.failedAttempts)} failed checks] ${outcome.text}`
+    case 'pending':
+      return `[later] ${outcome.text}`
+  }
+}
+
+function describeChecklist(outcomes: readonly OutcomeState[]): string {
+  return outcomes
+    .map(
+      (outcome, index) => `${String(index + 1)}. ${describeOutcome(outcome)}`,
+    )
+    .join('\n')
+}
+
 /**
  * Builds the messages for one step. Only the current snapshot is sent: earlier
  * steps appear as one-line summaries, which keeps each request small.
  */
 export function buildMessages({
   intent,
+  outcomes,
   allowedFiles,
   history,
   observation,
@@ -103,8 +130,8 @@ export function buildMessages({
   const user = [
     `Intent: ${intent.goal}`,
     '',
-    'Expected outcomes:',
-    bulletList(intent.expectedOutcomes),
+    'Expected outcomes, in order:',
+    describeChecklist(outcomes),
     '',
     'Allowed files:',
     bulletList(allowedFiles),

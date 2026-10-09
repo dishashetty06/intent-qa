@@ -11,6 +11,7 @@ const INPUT: PromptInput = {
     goal: 'Sign in as analyst@example.com with password {{password}}.',
     expectedOutcomes: ['Pipelines'],
   },
+  outcomes: [{ text: 'Pipelines', status: 'next', failedAttempts: 0 }],
   allowedFiles: ['customers-clean.csv'],
   history: [],
   observation: {
@@ -42,11 +43,26 @@ describe('buildMessages', () => {
     expect(user).toContain(
       'Intent: Sign in as analyst@example.com with password {{password}}.',
     )
-    expect(user).toContain('Expected outcomes:\n- Pipelines')
+    expect(user).toContain('Expected outcomes, in order:\n1. [next] Pipelines')
     expect(user).toContain('Allowed files:\n- customers-clean.csv')
     expect(user).toContain('Steps so far:\nNone yet.')
     expect(user).toContain(
       'Current page: Sign in · Pipeline Console (http://localhost:5181/login)\n- button "Sign in" [ref=e17]',
+    )
+  })
+
+  it('shows the state of every outcome in the checklist', () => {
+    const user = userMessage({
+      ...INPUT,
+      outcomes: [
+        { text: 'Signed in', status: 'passed' },
+        { text: 'Run succeeded', status: 'next', failedAttempts: 2 },
+        { text: 'customers-clean.csv', status: 'pending' },
+      ],
+    })
+
+    expect(user).toContain(
+      'Expected outcomes, in order:\n1. [passed] Signed in\n2. [next, 2 failed checks] Run succeeded\n3. [later] customers-clean.csv',
     )
   })
 

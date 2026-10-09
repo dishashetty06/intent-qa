@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Page } from 'playwright'
 import { parseDecision, type Action, type ParseResult } from './actions.ts'
-import type { AssertRecord } from './checklist.ts'
+import { evaluateChecklist, type AssertRecord } from './checklist.ts'
 import { execute, type ActionResult, type ExecutorOptions } from './executor.ts'
 import {
   checkGuardrails,
@@ -148,6 +148,7 @@ export async function runIntent(options: RunOptions): Promise<RunReport> {
       const response = await model.complete(
         buildMessages({
           intent,
+          outcomes: evaluateChecklist(intent.expectedOutcomes, asserts),
           allowedFiles,
           history,
           observation,
