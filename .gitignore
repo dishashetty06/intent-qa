@@ -7,6 +7,9 @@ dist-ssr
 coverage
 *.tsbuildinfo
 
+# Playwright reports, traces and screenshots
+apps/baseline-e2e/results
+
 # Environment (never commit secrets)
 .env
 .env.*

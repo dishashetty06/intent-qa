@@ -1,0 +1,15 @@
+{
+  "name": "@intentqa/baseline-e2e",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "e2e": "playwright test",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.0",
+    "@types/node": "^24.19.0",
+    "typescript": "~6.0.3"
+  }
+}
