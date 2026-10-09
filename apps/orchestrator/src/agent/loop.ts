@@ -9,7 +9,12 @@ import {
   type GuardrailLimits,
 } from './guardrails.ts'
 import type { ChatModel, TokenUsage } from './llm.ts'
-import { observe } from './observer.ts'
+import {
+  DEFAULT_SETTLE,
+  observe,
+  waitForStablePage,
+  type SettleOptions,
+} from './observer.ts'
 import { buildMessages, type Intent, type StepRecord } from './prompt.ts'
 import { redactSecrets } from './secrets.ts'
 import { decideVerdict, type RunVerdict } from './verdict.ts'
@@ -23,6 +28,8 @@ export interface RunOptions {
   limits?: Partial<Omit<GuardrailLimits, 'allowedOrigin'>>
   /** Invalid model replies allowed in one run before it is blocked. */
   maxInvalidReplies?: number
+  /** How long the page must stay unchanged after an action. */
+  settle?: SettleOptions
   /** When set, a screenshot of each step is saved here. */
   screenshotDir?: string
   /** Called after each step, for live logs. */
@@ -101,7 +108,9 @@ export async function runIntent(options: RunOptions): Promise<RunReport> {
   let invalidReplies = 0
   let invalidReply: string | undefined
 
+  const settle = options.settle ?? DEFAULT_SETTLE
   await page.goto(targetUrl)
+  await waitForStablePage(page, settle)
 
   while (finish === null) {
     blockedReason = checkGuardrails(
@@ -160,6 +169,10 @@ export async function runIntent(options: RunOptions): Promise<RunReport> {
 
     const { thought, action } = parsed.decision
     const result = await execute(page, action, options.executor)
+    if (action.type !== 'finish') {
+      // Let loading states finish, so the next snapshot shows the result.
+      await waitForStablePage(page, settle)
+    }
 
     let screenshot: string | undefined
     if (options.screenshotDir !== undefined) {

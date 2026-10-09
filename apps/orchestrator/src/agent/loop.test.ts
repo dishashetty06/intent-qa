@@ -113,6 +113,8 @@ describe('runIntent', () => {
         expectedOutcomes: ['Welcome'],
       },
       targetUrl: TARGET_URL,
+      // The test page has no loading states, so a short quiet time is enough.
+      settle: { quietMs: 50, timeoutMs: 1_000, pollMs: 20 },
       executor: {
         fixturesDir,
         secrets: { password: SECRET },
