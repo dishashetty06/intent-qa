@@ -1,0 +1,96 @@
+diff --git a/apps/target-app/src/features/auth/LoginForm.tsx b/apps/target-app/src/features/auth/LoginForm.tsx
+index ae18726..734141c 100644
+--- a/apps/target-app/src/features/auth/LoginForm.tsx
++++ b/apps/target-app/src/features/auth/LoginForm.tsx
+@@ -66,10 +66,10 @@ export function LoginForm() {
+       )}
+ 
+       <div className="grid gap-2">
+-        <Label htmlFor="login-email">Email</Label>
++        <Label htmlFor="email-input">Email</Label>
+         <Input
+           ref={emailRef}
+-          id="login-email"
++          id="email-input"
+           name="email"
+           type="email"
+           autoComplete="username"
+@@ -78,21 +78,21 @@ export function LoginForm() {
+             setEmail(event.target.value)
+           }}
+           aria-invalid={fieldErrors.email ? true : undefined}
+-          aria-describedby={fieldErrors.email ? 'login-email-error' : undefined}
++          aria-describedby={fieldErrors.email ? 'email-input-error' : undefined}
+           data-testid="login-email"
+         />
+         {fieldErrors.email && (
+-          <p id="login-email-error" className="text-sm text-destructive">
++          <p id="email-input-error" className="text-sm text-destructive">
+             {fieldErrors.email}
+           </p>
+         )}
+       </div>
+ 
+       <div className="grid gap-2">
+-        <Label htmlFor="login-password">Password</Label>
++        <Label htmlFor="password-input">Password</Label>
+         <Input
+           ref={passwordRef}
+-          id="login-password"
++          id="password-input"
+           name="password"
+           type="password"
+           autoComplete="current-password"
+@@ -102,12 +102,12 @@ export function LoginForm() {
+           }}
+           aria-invalid={fieldErrors.password ? true : undefined}
+           aria-describedby={
+-            fieldErrors.password ? 'login-password-error' : undefined
++            fieldErrors.password ? 'password-input-error' : undefined
+           }
+           data-testid="login-password"
+         />
+         {fieldErrors.password && (
+-          <p id="login-password-error" className="text-sm text-destructive">
++          <p id="password-input-error" className="text-sm text-destructive">
+             {fieldErrors.password}
+           </p>
+         )}
+diff --git a/apps/target-app/src/features/pipelines/UploadForm.tsx b/apps/target-app/src/features/pipelines/UploadForm.tsx
+index 3792190..c849451 100644
+--- a/apps/target-app/src/features/pipelines/UploadForm.tsx
++++ b/apps/target-app/src/features/pipelines/UploadForm.tsx
+@@ -97,10 +97,10 @@ export function UploadForm({ pipeline }: { pipeline: Pipeline }) {
+     <div className="mt-6 grid max-w-xl gap-6">
+       <form noValidate onSubmit={handleSubmit} className="grid gap-4">
+         <div className="grid gap-2">
+-          <Label htmlFor="upload-file">CSV file</Label>
++          <Label htmlFor="csv-file-input">CSV file</Label>
+           <Input
+             ref={fileInputRef}
+-            id="upload-file"
++            id="csv-file-input"
+             name="file"
+             type="file"
+             accept=".csv,text/csv"
+@@ -108,16 +108,16 @@ export function UploadForm({ pipeline }: { pipeline: Pipeline }) {
+             aria-invalid={fileError ? true : undefined}
+             aria-describedby={
+               fileError
+-                ? 'upload-file-hint upload-file-error'
+-                : 'upload-file-hint'
++                ? 'csv-file-input-hint csv-file-input-error'
++                : 'csv-file-input-hint'
+             }
+             data-testid="upload-file-input"
+           />
+-          <p id="upload-file-hint" className="text-sm text-muted-foreground">
++          <p id="csv-file-input-hint" className="text-sm text-muted-foreground">
+             CSV files up to 1 MB.
+           </p>
+           {fileError && (
+-            <p id="upload-file-error" className="text-sm text-destructive">
++            <p id="csv-file-input-error" className="text-sm text-destructive">
+               {fileError}
+             </p>
+           )}
