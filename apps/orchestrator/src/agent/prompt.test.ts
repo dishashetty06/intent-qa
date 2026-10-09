@@ -72,6 +72,18 @@ describe('buildMessages', () => {
     )
   })
 
+  it('asks again after an invalid reply, naming the problem', () => {
+    const user = userMessage({ ...INPUT, invalidReply: 'click needs a ref' })
+
+    expect(user).toMatch(
+      /\nYour last reply was invalid: click needs a ref\nReply again with one valid action\.$/,
+    )
+  })
+
+  it('adds no correction when the last reply was valid', () => {
+    expect(userMessage(INPUT)).not.toContain('invalid')
+  })
+
   it('shows "none" when there are no allowed files', () => {
     expect(userMessage({ ...INPUT, allowedFiles: [] })).toContain(
       'Allowed files:\n- none',

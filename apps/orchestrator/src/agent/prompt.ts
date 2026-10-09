@@ -25,6 +25,8 @@ export interface PromptInput {
   allowedFiles: readonly string[]
   history: readonly StepRecord[]
   observation: Observation
+  /** Why the model's previous reply was rejected, if it was. */
+  invalidReply?: string
 }
 
 export const SYSTEM_PROMPT = `You are a QA agent. You test a web app by reading its accessibility tree and taking one action at a time.
@@ -88,7 +90,16 @@ export function buildMessages({
   allowedFiles,
   history,
   observation,
+  invalidReply,
 }: PromptInput): ChatMessage[] {
+  const correction =
+    invalidReply === undefined
+      ? []
+      : [
+          '',
+          `Your last reply was invalid: ${invalidReply}`,
+          'Reply again with one valid action.',
+        ]
   const user = [
     `Intent: ${intent.goal}`,
     '',
@@ -103,6 +114,7 @@ export function buildMessages({
     '',
     `Current page: ${observation.title} (${observation.url})`,
     observation.snapshot,
+    ...correction,
   ].join('\n')
 
   return [
