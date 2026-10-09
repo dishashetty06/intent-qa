@@ -32,3 +32,6 @@ Thumbs.db
 PRD.md
 *.pptx
 /docs/
+
+# Mutation experiment builds
+experiments/variants

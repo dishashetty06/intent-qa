@@ -9,7 +9,12 @@ import tseslint from 'typescript-eslint'
 const browserApps = ['apps/dashboard', 'apps/target-app']
 
 export default defineConfig([
-  globalIgnores(['**/dist', '**/coverage', 'apps/baseline-e2e/results']),
+  globalIgnores([
+    '**/dist',
+    '**/coverage',
+    'apps/baseline-e2e/results',
+    'experiments/variants',
+  ]),
 
   {
     files: ['**/*.{ts,tsx}'],
