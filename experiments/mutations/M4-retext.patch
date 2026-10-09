@@ -1,0 +1,351 @@
+diff --git a/apps/target-app/src/app/routes.test.tsx b/apps/target-app/src/app/routes.test.tsx
+index cc21594..876b6e3 100644
+--- a/apps/target-app/src/app/routes.test.tsx
++++ b/apps/target-app/src/app/routes.test.tsx
+@@ -86,12 +86,15 @@ describe('route guard', () => {
+     renderRoute('/runs')
+     await screen.findByRole('heading', { level: 1, name: 'Sign in' })
+ 
+-    await user.type(screen.getByLabelText('Email'), DEMO_CREDENTIALS.email)
++    await user.type(
++      screen.getByLabelText('Email address'),
++      DEMO_CREDENTIALS.email,
++    )
+     await user.type(
+       screen.getByLabelText('Password'),
+       DEMO_CREDENTIALS.password,
+     )
+-    await user.click(screen.getByRole('button', { name: 'Sign in' }))
++    await user.click(screen.getByRole('button', { name: 'Log in' }))
+ 
+     expect(
+       await screen.findByRole('heading', { level: 1, name: 'Pipelines' }),
+@@ -126,12 +129,15 @@ describe('sign out', () => {
+     await user.click(screen.getByRole('button', { name: 'Sign out' }))
+     await screen.findByRole('heading', { level: 1, name: 'Sign in' })
+ 
+-    await user.type(screen.getByLabelText('Email'), DEMO_CREDENTIALS.email)
++    await user.type(
++      screen.getByLabelText('Email address'),
++      DEMO_CREDENTIALS.email,
++    )
+     await user.type(
+       screen.getByLabelText('Password'),
+       DEMO_CREDENTIALS.password,
+     )
+-    await user.click(screen.getByRole('button', { name: 'Sign in' }))
++    await user.click(screen.getByRole('button', { name: 'Log in' }))
+ 
+     expect(
+       await screen.findByRole('heading', { level: 1, name: 'Pipelines' }),
+diff --git a/apps/target-app/src/features/auth/LoginForm.tsx b/apps/target-app/src/features/auth/LoginForm.tsx
+index ae18726..b8d020e 100644
+--- a/apps/target-app/src/features/auth/LoginForm.tsx
++++ b/apps/target-app/src/features/auth/LoginForm.tsx
+@@ -66,7 +66,7 @@ export function LoginForm() {
+       )}
+ 
+       <div className="grid gap-2">
+-        <Label htmlFor="login-email">Email</Label>
++        <Label htmlFor="login-email">Email address</Label>
+         <Input
+           ref={emailRef}
+           id="login-email"
+@@ -118,7 +118,7 @@ export function LoginForm() {
+         disabled={signInMutation.isPending}
+         data-testid="login-submit"
+       >
+-        {signInMutation.isPending ? 'Signing in…' : 'Sign in'}
++        {signInMutation.isPending ? 'Logging in…' : 'Log in'}
+       </Button>
+     </form>
+   )
+diff --git a/apps/target-app/src/features/pipelines/UploadForm.tsx b/apps/target-app/src/features/pipelines/UploadForm.tsx
+index 3792190..94d3b9a 100644
+--- a/apps/target-app/src/features/pipelines/UploadForm.tsx
++++ b/apps/target-app/src/features/pipelines/UploadForm.tsx
+@@ -97,7 +97,7 @@ export function UploadForm({ pipeline }: { pipeline: Pipeline }) {
+     <div className="mt-6 grid max-w-xl gap-6">
+       <form noValidate onSubmit={handleSubmit} className="grid gap-4">
+         <div className="grid gap-2">
+-          <Label htmlFor="upload-file">CSV file</Label>
++          <Label htmlFor="upload-file">Data file</Label>
+           <Input
+             ref={fileInputRef}
+             id="upload-file"
+@@ -129,7 +129,7 @@ export function UploadForm({ pipeline }: { pipeline: Pipeline }) {
+             disabled={isBusy}
+             data-testid="upload-submit"
+           >
+-            {isBusy ? 'Uploading…' : 'Upload'}
++            {isBusy ? 'Uploading…' : 'Upload file'}
+           </Button>
+         </div>
+       </form>
+@@ -193,7 +193,7 @@ function RunResult({ run }: { run: Run }) {
+           {rows}
+           {warnings}
+         </p>
+-        <Link to="/runs">View runs</Link>
++        <Link to="/runs">See run history</Link>
+       </AlertDescription>
+     </Alert>
+   )
+diff --git a/apps/target-app/src/features/pipelines/WarningsDialog.tsx b/apps/target-app/src/features/pipelines/WarningsDialog.tsx
+index dc072c6..410619a 100644
+--- a/apps/target-app/src/features/pipelines/WarningsDialog.tsx
++++ b/apps/target-app/src/features/pipelines/WarningsDialog.tsx
+@@ -62,7 +62,7 @@ export function WarningsDialog({
+         }}
+       >
+         <AlertDialogHeader>
+-          <AlertDialogTitle>Pipeline warnings</AlertDialogTitle>
++          <AlertDialogTitle>Data quality warnings</AlertDialogTitle>
+           <AlertDialogDescription>
+             {fileName} has {String(warnings.length)} warnings. Review them
+             before you run the pipeline.
+@@ -81,14 +81,14 @@ export function WarningsDialog({
+ 
+         <AlertDialogFooter>
+           <AlertDialogCancel data-testid="warnings-cancel">
+-            Cancel
++            Go back
+           </AlertDialogCancel>
+           <AlertDialogAction
+             onClick={handleRunAnyway}
+             disabled={isRunning}
+             data-testid="warnings-run-anyway"
+           >
+-            {isRunning ? 'Running…' : 'Run anyway'}
++            {isRunning ? 'Running…' : 'Continue anyway'}
+           </AlertDialogAction>
+         </AlertDialogFooter>
+       </AlertDialogContent>
+diff --git a/apps/target-app/src/pages/LoginPage.test.tsx b/apps/target-app/src/pages/LoginPage.test.tsx
+index 41a8f65..dfe3207 100644
+--- a/apps/target-app/src/pages/LoginPage.test.tsx
++++ b/apps/target-app/src/pages/LoginPage.test.tsx
+@@ -15,12 +15,15 @@ describe('LoginPage', () => {
+   it('signs in with valid credentials and opens Pipelines (AC-1.1)', async () => {
+     const user = await openLoginPage()
+ 
+-    await user.type(screen.getByLabelText('Email'), DEMO_CREDENTIALS.email)
++    await user.type(
++      screen.getByLabelText('Email address'),
++      DEMO_CREDENTIALS.email,
++    )
+     await user.type(
+       screen.getByLabelText('Password'),
+       DEMO_CREDENTIALS.password,
+     )
+-    await user.click(screen.getByRole('button', { name: 'Sign in' }))
++    await user.click(screen.getByRole('button', { name: 'Log in' }))
+ 
+     expect(
+       await screen.findByRole('heading', { level: 1, name: 'Pipelines' }),
+@@ -30,9 +33,12 @@ describe('LoginPage', () => {
+   it('shows an error and stays on the page for wrong credentials (AC-1.2)', async () => {
+     const user = await openLoginPage()
+ 
+-    await user.type(screen.getByLabelText('Email'), DEMO_CREDENTIALS.email)
++    await user.type(
++      screen.getByLabelText('Email address'),
++      DEMO_CREDENTIALS.email,
++    )
+     await user.type(screen.getByLabelText('Password'), 'wrong-password')
+-    await user.click(screen.getByRole('button', { name: 'Sign in' }))
++    await user.click(screen.getByRole('button', { name: 'Log in' }))
+ 
+     expect(await screen.findByRole('alert')).toHaveTextContent(
+       'Invalid email or password',
+@@ -45,9 +51,9 @@ describe('LoginPage', () => {
+   it('marks empty fields as required and focuses the first one (AC-1.3)', async () => {
+     const user = await openLoginPage()
+ 
+-    await user.click(screen.getByRole('button', { name: 'Sign in' }))
++    await user.click(screen.getByRole('button', { name: 'Log in' }))
+ 
+-    const email = screen.getByLabelText('Email')
++    const email = screen.getByLabelText('Email address')
+     const password = screen.getByLabelText('Password')
+     expect(email).toHaveAttribute('aria-invalid', 'true')
+     expect(email).toHaveAccessibleDescription('Email is required')
+diff --git a/apps/target-app/src/pages/PipelinesPage.test.tsx b/apps/target-app/src/pages/PipelinesPage.test.tsx
+index b4714dc..d0b8d3c 100644
+--- a/apps/target-app/src/pages/PipelinesPage.test.tsx
++++ b/apps/target-app/src/pages/PipelinesPage.test.tsx
+@@ -43,7 +43,7 @@ describe('PipelinesPage', () => {
+ 
+     await user.click(
+       within(pipelineItem('Sales Transactions')).getByRole('link', {
+-        name: 'Upload data',
++        name: 'Upload CSV',
+       }),
+     )
+ 
+diff --git a/apps/target-app/src/pages/PipelinesPage.tsx b/apps/target-app/src/pages/PipelinesPage.tsx
+index 8d47b3d..0b86193 100644
+--- a/apps/target-app/src/pages/PipelinesPage.tsx
++++ b/apps/target-app/src/pages/PipelinesPage.tsx
+@@ -64,7 +64,7 @@ export function PipelinesPage() {
+                     to={`/pipelines/${pipeline.id}/upload`}
+                     data-testid={`upload-link-${pipeline.id}`}
+                   >
+-                    Upload data
++                    Upload CSV
+                   </Link>
+                 </Button>
+               </CardFooter>
+diff --git a/apps/target-app/src/pages/RunsPage.test.tsx b/apps/target-app/src/pages/RunsPage.test.tsx
+index 2616253..cb6912f 100644
+--- a/apps/target-app/src/pages/RunsPage.test.tsx
++++ b/apps/target-app/src/pages/RunsPage.test.tsx
+@@ -88,11 +88,13 @@ describe('RunsPage after an upload', () => {
+     await user.click(screen.getByRole('link', { name: 'Pipelines' }))
+     await user.click(await screen.findByTestId('upload-link-customer-import'))
+     await user.upload(
+-      await screen.findByLabelText('CSV file'),
++      await screen.findByLabelText('Data file'),
+       new File([customersClean], 'customers-clean.csv', { type: 'text/csv' }),
+     )
+-    await user.click(screen.getByRole('button', { name: 'Upload' }))
+-    await user.click(await screen.findByRole('link', { name: 'View runs' }))
++    await user.click(screen.getByRole('button', { name: 'Upload file' }))
++    await user.click(
++      await screen.findByRole('link', { name: 'See run history' }),
++    )
+ 
+     // No waiting: the table must be there on the first render of the page.
+     const table = screen.getByRole('table')
+diff --git a/apps/target-app/src/pages/UploadPage.test.tsx b/apps/target-app/src/pages/UploadPage.test.tsx
+index 14d86d7..55d397a 100644
+--- a/apps/target-app/src/pages/UploadPage.test.tsx
++++ b/apps/target-app/src/pages/UploadPage.test.tsx
+@@ -26,7 +26,7 @@ describe('UploadPage: upload and validate (US-3)', () => {
+   it('has a file input that accepts CSV files only (AC-3.1)', async () => {
+     await openUploadPage()
+ 
+-    expect(screen.getByLabelText('CSV file')).toHaveAttribute(
++    expect(screen.getByLabelText('Data file')).toHaveAttribute(
+       'accept',
+       '.csv,text/csv',
+     )
+@@ -35,9 +35,9 @@ describe('UploadPage: upload and validate (US-3)', () => {
+   it('asks for a file when none is chosen', async () => {
+     const { user } = await openUploadPage()
+ 
+-    await user.click(screen.getByRole('button', { name: 'Upload' }))
++    await user.click(screen.getByRole('button', { name: 'Upload file' }))
+ 
+-    const input = screen.getByLabelText('CSV file')
++    const input = screen.getByLabelText('Data file')
+     expect(input).toHaveAttribute('aria-invalid', 'true')
+     expect(input).toHaveAccessibleDescription(
+       'CSV files up to 1 MB. Choose a CSV file',
+@@ -49,10 +49,10 @@ describe('UploadPage: upload and validate (US-3)', () => {
+     const { user, services } = await openUploadPage()
+ 
+     await user.upload(
+-      screen.getByLabelText('CSV file'),
++      screen.getByLabelText('Data file'),
+       csvFile(customersErrors, 'customers-errors.csv'),
+     )
+-    await user.click(screen.getByRole('button', { name: 'Upload' }))
++    await user.click(screen.getByRole('button', { name: 'Upload file' }))
+ 
+     const alert = await screen.findByRole('alert')
+     expect(alert).toHaveTextContent('The file was rejected')
+@@ -65,10 +65,10 @@ describe('UploadPage: upload and validate (US-3)', () => {
+     const { user } = await openUploadPage({ applyAccept: false })
+ 
+     await user.upload(
+-      screen.getByLabelText('CSV file'),
++      screen.getByLabelText('Data file'),
+       new File(['x'], 'customers.xlsx'),
+     )
+-    await user.click(screen.getByRole('button', { name: 'Upload' }))
++    await user.click(screen.getByRole('button', { name: 'Upload file' }))
+ 
+     expect(await screen.findByRole('alert')).toHaveTextContent(
+       'Only .csv files are accepted',
+@@ -79,10 +79,10 @@ describe('UploadPage: upload and validate (US-3)', () => {
+     const { user, services } = await openUploadPage()
+ 
+     await user.upload(
+-      screen.getByLabelText('CSV file'),
++      screen.getByLabelText('Data file'),
+       csvFile(customersClean, 'customers-clean.csv'),
+     )
+-    await user.click(screen.getByRole('button', { name: 'Upload' }))
++    await user.click(screen.getByRole('button', { name: 'Upload file' }))
+ 
+     const alert = await screen.findByRole('alert')
+     expect(alert).toHaveTextContent('Run succeeded')
+@@ -101,9 +101,9 @@ describe('UploadPage: upload and validate (US-3)', () => {
+ 
+   it('clears the previous result when a new file is chosen', async () => {
+     const { user } = await openUploadPage()
+-    const input = screen.getByLabelText('CSV file')
++    const input = screen.getByLabelText('Data file')
+     await user.upload(input, csvFile(customersErrors, 'customers-errors.csv'))
+-    await user.click(screen.getByRole('button', { name: 'Upload' }))
++    await user.click(screen.getByRole('button', { name: 'Upload file' }))
+     await screen.findByRole('alert')
+ 
+     await user.upload(input, csvFile(customersClean, 'customers-clean.csv'))
+@@ -116,12 +116,12 @@ describe('UploadPage: pipeline warnings modal (US-4)', () => {
+   async function uploadFileWithWarnings() {
+     const opened = await openUploadPage()
+     await opened.user.upload(
+-      screen.getByLabelText('CSV file'),
++      screen.getByLabelText('Data file'),
+       csvFile(customersWarnings, 'customers-warnings.csv'),
+     )
+-    await opened.user.click(screen.getByRole('button', { name: 'Upload' }))
++    await opened.user.click(screen.getByRole('button', { name: 'Upload file' }))
+     const dialog = await screen.findByRole('alertdialog', {
+-      name: 'Pipeline warnings',
++      name: 'Data quality warnings',
+     })
+     return { ...opened, dialog }
+   }
+@@ -143,7 +143,7 @@ describe('UploadPage: pipeline warnings modal (US-4)', () => {
+   it('closes on Cancel and creates no run (AC-4.2)', async () => {
+     const { user, services, dialog } = await uploadFileWithWarnings()
+ 
+-    await user.click(within(dialog).getByRole('button', { name: 'Cancel' }))
++    await user.click(within(dialog).getByRole('button', { name: 'Go back' }))
+ 
+     await waitFor(() => {
+       expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+@@ -154,7 +154,9 @@ describe('UploadPage: pipeline warnings modal (US-4)', () => {
+   it('creates a "Succeeded with warnings" run on Run anyway (AC-4.3)', async () => {
+     const { user, services, dialog } = await uploadFileWithWarnings()
+ 
+-    await user.click(within(dialog).getByRole('button', { name: 'Run anyway' }))
++    await user.click(
++      within(dialog).getByRole('button', { name: 'Continue anyway' }),
++    )
+ 
+     await waitFor(() => {
+       expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+@@ -178,7 +180,9 @@ describe('UploadPage: pipeline warnings modal (US-4)', () => {
+   it('focuses Cancel when it opens', async () => {
+     const { dialog } = await uploadFileWithWarnings()
+ 
+-    expect(within(dialog).getByRole('button', { name: 'Cancel' })).toHaveFocus()
++    expect(
++      within(dialog).getByRole('button', { name: 'Go back' }),
++    ).toHaveFocus()
+   })
+ 
+   it('keeps keyboard focus inside the modal (AC-4.4)', async () => {
+@@ -199,7 +203,7 @@ describe('UploadPage: pipeline warnings modal (US-4)', () => {
+     await waitFor(() => {
+       expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+     })
+-    expect(screen.getByRole('button', { name: 'Upload' })).toHaveFocus()
++    expect(screen.getByRole('button', { name: 'Upload file' })).toHaveFocus()
+     await expect(services.runs.listRuns()).resolves.toEqual([])
+   })
+ })
