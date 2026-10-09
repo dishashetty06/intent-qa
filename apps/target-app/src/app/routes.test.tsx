@@ -81,7 +81,7 @@ describe('route guard', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('returns to the requested page after sign in', async () => {
+  it('opens Pipelines after sign in, whatever page was requested (AC-1.1)', async () => {
     const user = userEvent.setup()
     renderRoute('/runs')
     await screen.findByRole('heading', { level: 1, name: 'Sign in' })
@@ -94,7 +94,7 @@ describe('route guard', () => {
     await user.click(screen.getByRole('button', { name: 'Sign in' }))
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Runs' }),
+      await screen.findByRole('heading', { level: 1, name: 'Pipelines' }),
     ).toBeInTheDocument()
   })
 })

@@ -1,4 +1,4 @@
-import { Navigate, useLocation } from 'react-router'
+import { Navigate } from 'react-router'
 import { DocumentTitle } from '@/components/DocumentTitle'
 import {
   Card,
@@ -9,15 +9,14 @@ import {
 } from '@/components/ui/card'
 import { useAuth } from '@/features/auth/auth-context'
 import { LoginForm } from '@/features/auth/LoginForm'
-import { getRedirectPath } from '@/features/auth/redirect'
 
 export function LoginPage() {
   const { user } = useAuth()
-  const location = useLocation()
 
-  // Also runs right after a successful sign in, when `user` becomes set.
+  // Also runs right after a successful sign in, when `user` becomes set
+  // (AC-1.1: the user lands on the Pipelines page).
   if (user) {
-    return <Navigate to={getRedirectPath(location.state)} replace />
+    return <Navigate to="/pipelines" replace />
   }
 
   return (
