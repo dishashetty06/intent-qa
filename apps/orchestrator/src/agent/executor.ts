@@ -2,12 +2,13 @@ import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Page } from 'playwright'
 import type { Action } from './actions.ts'
+import { resolveSecrets, type Secrets } from './secrets.ts'
 
 export interface ExecutorOptions {
   /** Folder with the only files that `upload` may use. */
   fixturesDir: string
   /** Values for `{{name}}` placeholders. They never go to the model. */
-  secrets: Readonly<Record<string, string>>
+  secrets: Secrets
   /** Time limit for each browser action, in milliseconds. */
   actionTimeoutMs: number
 }
@@ -17,31 +18,6 @@ export interface ActionResult {
   ok: boolean
   /** A short description for the model. It never contains filled values. */
   message: string
-}
-
-const PLACEHOLDER = /\{\{(\w+)\}\}/g
-
-/** Replaces `{{name}}` placeholders, or explains which secret is unknown. */
-export function resolveSecrets(
-  value: string,
-  secrets: Readonly<Record<string, string>>,
-): { ok: true; value: string } | { ok: false; error: string } {
-  const unknown = [...value.matchAll(PLACEHOLDER)]
-    .map((match) => match[1] ?? '')
-    .filter((name) => !(name in secrets))
-  if (unknown.length > 0) {
-    return {
-      ok: false,
-      error: `Unknown placeholder {{${unknown.join('}}, {{')}}}`,
-    }
-  }
-  return {
-    ok: true,
-    value: value.replace(
-      PLACEHOLDER,
-      (_match, name: string) => secrets[name] ?? '',
-    ),
-  }
 }
 
 /** Returns the path of an allowed fixture file, or null. */

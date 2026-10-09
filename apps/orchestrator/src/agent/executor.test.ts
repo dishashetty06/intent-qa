@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import { execute, resolveSecrets, type ExecutorOptions } from './executor.ts'
+import { execute, type ExecutorOptions } from './executor.ts'
 import { observe } from './observer.ts'
 import { refOf } from './test-helpers.ts'
 
@@ -115,30 +115,5 @@ describe('execute', () => {
 
     expect(result.ok).toBe(false)
     expect(result.message).not.toBe('')
-  })
-})
-
-describe('resolveSecrets', () => {
-  const secrets = { password: 'p4ss', user: 'ana' }
-
-  it('replaces every known placeholder', () => {
-    expect(resolveSecrets('{{user}}:{{password}}', secrets)).toEqual({
-      ok: true,
-      value: 'ana:p4ss',
-    })
-  })
-
-  it('leaves text without placeholders unchanged', () => {
-    expect(resolveSecrets('plain', secrets)).toEqual({
-      ok: true,
-      value: 'plain',
-    })
-  })
-
-  it('names unknown placeholders', () => {
-    expect(resolveSecrets('{{token}}', secrets)).toEqual({
-      ok: false,
-      error: 'Unknown placeholder {{token}}',
-    })
   })
 })
