@@ -3,13 +3,11 @@ import { FILES, PIPELINES, TEXTS } from '../src/scenario-data.ts'
 import { signInAsAnalyst } from '../src/steps.ts'
 
 test.describe('Upload and run', () => {
-  test.beforeEach(async ({ app }) => {
-    await signInAsAnalyst(app)
-  })
-
   test('S5: upload a clean file and find the run in Runs (AC-3.3, AC-5.1)', async ({
     app,
   }) => {
+    await signInAsAnalyst(app)
+
     await test.step('open the Customer Import upload page', async () => {
       await app.pipelines.openUpload(PIPELINES.customerImport.name)
     })
@@ -31,6 +29,8 @@ test.describe('Upload and run', () => {
   test('S6: upload a file with errors and find no run (AC-3.2, AC-5.2)', async ({
     app,
   }) => {
+    await signInAsAnalyst(app)
+
     await test.step('open the Customer Import upload page', async () => {
       await app.pipelines.openUpload(PIPELINES.customerImport.name)
     })
@@ -50,6 +50,8 @@ test.describe('Upload and run', () => {
   test('S7: see four warnings in the modal and cancel (AC-4.1, AC-4.2)', async ({
     app,
   }) => {
+    await signInAsAnalyst(app)
+
     await test.step('open the Customer Import upload page', async () => {
       await app.pipelines.openUpload(PIPELINES.customerImport.name)
     })
@@ -75,6 +77,8 @@ test.describe('Upload and run', () => {
   test('S8: run anyway and find the run in Runs (AC-4.3, AC-5.1)', async ({
     app,
   }) => {
+    await signInAsAnalyst(app)
+
     await test.step('open the Sales Transactions upload page', async () => {
       await app.pipelines.openUpload(PIPELINES.salesTransactions.name)
     })
