@@ -42,7 +42,9 @@ export const TEXTS = {
   rejectedTitle: 'The file was rejected',
   missingSignupDate: 'Missing required column "signup_date"',
   runSucceeded: 'Run succeeded',
+  cleanUploadSummary: '6 rows from customers-clean.csv were processed.',
   runSucceededWithWarnings: 'Run succeeded with warnings',
+  statusSucceededWithWarnings: 'Succeeded with warnings',
   noRuns: 'No runs yet',
   customersWarnings: [
     'Row 3: Empty value in "email"',
