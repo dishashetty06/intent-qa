@@ -1,0 +1,9 @@
+{
+  "id": "S5",
+  "goal": "Sign in as analyst@example.com with the password {{password}}. Upload the file customers-clean.csv to the Customer Import pipeline. Then open the run history and find the new run.",
+  "expectedOutcomes": [
+    "6 rows from customers-clean.csv were processed.",
+    "History of pipeline runs, newest first.",
+    "customers-clean.csv"
+  ]
+}

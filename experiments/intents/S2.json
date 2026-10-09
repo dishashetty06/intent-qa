@@ -1,0 +1,8 @@
+{
+  "id": "S2",
+  "goal": "Sign in as analyst@example.com with the wrong password not-the-password. The sign-in must fail with an error, and the login page must stay open.",
+  "expectedOutcomes": [
+    "Invalid email or password",
+    "Sign in to Pipeline Console."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "S3",
+  "goal": "Sign in as analyst@example.com with the password {{password}}. Then sign out.",
+  "expectedOutcomes": [
+    "Choose a pipeline to upload data into.",
+    "Sign in to Pipeline Console."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "S8",
+  "goal": "Sign in as analyst@example.com with the password {{password}}. Upload the file sales-warnings.csv to the Sales Transactions pipeline. Accept the warnings and run the pipeline anyway. Then open the run history and find the new run.",
+  "expectedOutcomes": [
+    "Run succeeded with warnings",
+    "History of pipeline runs, newest first.",
+    "sales-warnings.csv"
+  ]
+}

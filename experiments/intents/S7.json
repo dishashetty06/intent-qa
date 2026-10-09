@@ -1,0 +1,11 @@
+{
+  "id": "S7",
+  "goal": "Sign in as analyst@example.com with the password {{password}}. Upload the file customers-warnings.csv to the Customer Import pipeline. Review the warnings, then cancel the upload. Then open the run history and make sure that it has no runs.",
+  "expectedOutcomes": [
+    "Row 3: Empty value in \"email\"",
+    "Row 4: Invalid email \"chen.wei@example\"",
+    "Row 5: Invalid date \"2026-02-30\" (expected YYYY-MM-DD)",
+    "Row 7: Duplicate customer_id \"C003\" (first in row 4)",
+    "No runs yet"
+  ]
+}
