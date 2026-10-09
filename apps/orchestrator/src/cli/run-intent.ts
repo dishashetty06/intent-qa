@@ -1,19 +1,23 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parseArgs } from 'node:util'
 import { chromium } from 'playwright'
 import { loadAgentConfig } from '../agent/agent-config.ts'
-import { loadIntentFile } from '../agent/intent-file.ts'
+import {
+  loadIntentFile,
+  parseIntent,
+  type IntentFile,
+} from '../agent/intent-file.ts'
 import { createOpenAiCompatibleModel } from '../agent/llm.ts'
 import { runIntent, type RunStep } from '../agent/loop.ts'
 import { describeAction } from '../agent/prompt.ts'
+import { parseRunArgs, USAGE, type IntentSource } from './run-args.ts'
 
-// Runs one intent against a target URL and saves the evidence:
+// Runs one test against a target URL and saves the evidence. The test is an
+// intent file or a query typed on the command line:
 //   pnpm agent:run --url http://localhost:5181 --intent experiments/intents/S1.json
+//   pnpm agent:run --url http://localhost:5181 --goal "Sign in ..." --expect "Welcome"
 
-const USAGE =
-  'Usage: pnpm agent:run --url <target URL> --intent <intent file> [--out <folder>] [--headed]'
 const FIXTURES_DIR = fileURLToPath(
   new URL('../../../target-app/fixtures/', import.meta.url),
 )
@@ -39,40 +43,47 @@ function printStep(step: RunStep): void {
   console.log(`   thought: ${step.thought}`)
 }
 
-const { values } = parseArgs({
-  options: {
-    url: { type: 'string' },
-    intent: { type: 'string' },
-    out: { type: 'string' },
-    headed: { type: 'boolean', default: false },
-  },
-})
-
-if (values.url === undefined || values.intent === undefined) {
-  console.error(USAGE)
-  process.exit(EXIT_USAGE)
+function loadIntent(source: IntentSource): IntentFile {
+  return source.kind === 'file'
+    ? loadIntentFile(resolve(startDir, source.path))
+    : parseIntent(
+        {
+          id: 'query',
+          goal: source.goal,
+          expectedOutcomes: source.expectedOutcomes,
+        },
+        'the command line',
+      )
 }
 
+const parsed = parseRunArgs(process.argv.slice(2))
+if (!parsed.ok) {
+  console.error(`${parsed.error}\n\n${USAGE}`)
+  process.exit(EXIT_USAGE)
+}
+const { url, out, headed } = parsed.args
+
 let config: ReturnType<typeof loadAgentConfig>
-let intent: ReturnType<typeof loadIntentFile>
+let intent: IntentFile
 try {
   config = loadAgentConfig()
-  intent = loadIntentFile(resolve(startDir, values.intent))
+  intent = loadIntent(parsed.args.intent)
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error))
   process.exit(EXIT_USAGE)
 }
 
-const outDir = values.out
-  ? resolve(startDir, values.out)
+const outDir = out
+  ? resolve(startDir, out)
   : join(RUNS_DIR, `${timestamp()}-${intent.id}`)
 mkdirSync(outDir, { recursive: true })
 
 console.log(`Intent ${intent.id}: ${intent.goal}`)
-console.log(`Target: ${values.url}`)
+console.log(`Expected, in order: ${intent.expectedOutcomes.join(' | ')}`)
+console.log(`Target: ${url}`)
 console.log(`Model: ${config.model}\n`)
 
-const browser = await chromium.launch({ headless: !values.headed })
+const browser = await chromium.launch({ headless: !headed })
 try {
   const context = await browser.newContext()
   await context.tracing.start({ screenshots: true, snapshots: true })
@@ -89,7 +100,7 @@ try {
         : {}),
     }),
     intent,
-    targetUrl: values.url,
+    targetUrl: url,
     executor: {
       fixturesDir: FIXTURES_DIR,
       secrets: config.secrets,
