@@ -1,4 +1,6 @@
 import { NavLink, Outlet } from 'react-router'
+import { Button } from '@/components/ui/button'
+import { useAuth } from '@/features/auth/auth-context'
 import { cn } from '@/lib/utils'
 
 const NAV_ITEMS = [
@@ -7,6 +9,9 @@ const NAV_ITEMS = [
 ] as const
 
 export function AppLayout() {
+  // After sign out, RequireAuth sends the user to the login page.
+  const { user, signOut } = useAuth()
+
   return (
     <div className="min-h-svh">
       <a
@@ -41,6 +46,24 @@ export function AppLayout() {
               ))}
             </ul>
           </nav>
+          <div className="ml-auto flex items-center gap-3">
+            {user && (
+              <span
+                className="text-sm text-muted-foreground"
+                data-testid="signed-in-email"
+              >
+                {user.email}
+              </span>
+            )}
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={signOut}
+              data-testid="sign-out-button"
+            >
+              Sign out
+            </Button>
+          </div>
         </div>
       </header>
 

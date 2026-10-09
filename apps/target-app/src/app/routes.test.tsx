@@ -98,3 +98,43 @@ describe('route guard', () => {
     ).toBeInTheDocument()
   })
 })
+
+describe('sign out', () => {
+  it('shows the signed-in email in the header', async () => {
+    renderRoute('/pipelines', SIGNED_IN)
+
+    expect(await screen.findByText(DEMO_CREDENTIALS.email)).toBeInTheDocument()
+  })
+
+  it('returns to the login page and ends the session (AC-1.5)', async () => {
+    const user = userEvent.setup()
+    renderRoute('/runs', SIGNED_IN)
+    await screen.findByRole('heading', { level: 1, name: 'Runs' })
+
+    await user.click(screen.getByRole('button', { name: 'Sign out' }))
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Sign in' }),
+    ).toBeInTheDocument()
+    expect(window.sessionStorage.length).toBe(0)
+  })
+
+  it('opens Pipelines on the next sign in, not the page signed out from', async () => {
+    const user = userEvent.setup()
+    renderRoute('/runs', SIGNED_IN)
+    await screen.findByRole('heading', { level: 1, name: 'Runs' })
+    await user.click(screen.getByRole('button', { name: 'Sign out' }))
+    await screen.findByRole('heading', { level: 1, name: 'Sign in' })
+
+    await user.type(screen.getByLabelText('Email'), DEMO_CREDENTIALS.email)
+    await user.type(
+      screen.getByLabelText('Password'),
+      DEMO_CREDENTIALS.password,
+    )
+    await user.click(screen.getByRole('button', { name: 'Sign in' }))
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Pipelines' }),
+    ).toBeInTheDocument()
+  })
+})
