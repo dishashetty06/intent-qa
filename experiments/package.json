@@ -1,0 +1,11 @@
+{
+  "name": "@intentqa/experiments",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {},
+  "devDependencies": {
+    "@types/node": "^24.19.0",
+    "typescript": "~6.0.3"
+  }
+}

@@ -46,6 +46,7 @@ export default defineConfig([
     files: [
       'apps/orchestrator/**/*.ts',
       'apps/baseline-e2e/**/*.ts',
+      'experiments/**/*.ts',
       '**/vite.config.ts',
     ],
     languageOptions: { globals: globals.node },
