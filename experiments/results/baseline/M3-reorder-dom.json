@@ -1,0 +1,1607 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--repeat-each=1"
+    ],
+    "configFile": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\playwright.config.ts",
+    "rootDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "best-practice",
+        "name": "best-practice",
+        "testDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "legacy",
+        "name": "legacy",
+        "testDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "best-practice",
+        "testDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests",
+        "snapshotDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:5190",
+          "actionTimeout": 5000,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "locatorStyle": "best-practice"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "best-practice"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "legacy",
+        "testDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests",
+        "snapshotDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:5190",
+          "actionTimeout": 5000,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "locatorStyle": "legacy"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "legacy"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "./results/report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "auth.spec.ts",
+      "file": "auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Sign in and out",
+          "file": "auth.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "S1: sign in with valid credentials and land on Pipelines (AC-1.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1460,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 365
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 241
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 356
+                        },
+                        {
+                          "title": "see the signed-in email in the header",
+                          "duration": 20
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:30:23.088Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-fc1ea0cf8ad784322c71",
+              "file": "auth.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S2: sign in with a wrong password and see the error (AC-1.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 958,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 208
+                        },
+                        {
+                          "title": "sign in with a wrong password",
+                          "duration": 183
+                        },
+                        {
+                          "title": "see the error and stay on the login page",
+                          "duration": 370
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:30:24.787Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-c9c38a977e3b42458951",
+              "file": "auth.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "S3: sign out and return to the login page (AC-1.5)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1050,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 203
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 204
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 345
+                        },
+                        {
+                          "title": "sign out",
+                          "duration": 72
+                        },
+                        {
+                          "title": "see the login page",
+                          "duration": 26
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:30:25.765Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-136ce89790dc2b775f5c",
+              "file": "auth.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "S1: sign in with valid credentials and land on Pipelines (AC-1.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1168,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 230
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 213
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 363
+                        },
+                        {
+                          "title": "see the signed-in email in the header",
+                          "duration": 19
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:31:05.554Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-892437a9262441074945",
+              "file": "auth.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S2: sign in with a wrong password and see the error (AC-1.2)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5725,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('form > div.text-destructive')\nExpected: \u001b[32m\"Invalid email or password\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('form > div.text-destructive') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('form > div.text-destructive')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('form > div.text-destructive')\nExpected: \u001b[32m\"Invalid email or password\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('form > div.text-destructive') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('form > div.text-destructive')\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:26:46\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:25:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts",
+                          "column": 46,
+                          "line": 26
+                        },
+                        "snippet": "  24 |     })\n  25 |     await test.step('see the error and stay on the login page', async () => {\n> 26 |       await expect(app.login.errorMessage()).toHaveText(\n     |                                              ^\n  27 |         TEXTS.invalidCredentials,\n  28 |       )\n  29 |       await expect(app.login.heading()).toHaveText(TEXTS.signInHeading)"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts",
+                            "column": 46,
+                            "line": 26
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('form > div.text-destructive')\nExpected: \u001b[32m\"Invalid email or password\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('form > div.text-destructive') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('form > div.text-destructive')\u001b[22m\n\n\n  24 |     })\n  25 |     await test.step('see the error and stay on the login page', async () => {\n> 26 |       await expect(app.login.errorMessage()).toHaveText(\n     |                                              ^\n  27 |         TEXTS.invalidCredentials,\n  28 |       )\n  29 |       await expect(app.login.heading()).toHaveText(TEXTS.signInHeading)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:26:46\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:25:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 191
+                        },
+                        {
+                          "title": "sign in with a wrong password",
+                          "duration": 167
+                        },
+                        {
+                          "title": "see the error and stay on the login page",
+                          "duration": 5033,
+                          "error": {
+                            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('form > div.text-destructive')\nExpected: \u001b[32m\"Invalid email or password\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('form > div.text-destructive') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('form > div.text-destructive')\u001b[22m\n",
+                            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('form > div.text-destructive')\nExpected: \u001b[32m\"Invalid email or password\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('form > div.text-destructive') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('form > div.text-destructive')\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:26:46\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:25:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts",
+                              "column": 46,
+                              "line": 26
+                            },
+                            "snippet": "  24 |     })\n  25 |     await test.step('see the error and stay on the login page', async () => {\n> 26 |       await expect(app.login.errorMessage()).toHaveText(\n     |                                              ^\n  27 |         TEXTS.invalidCredentials,\n  28 |       )\n  29 |       await expect(app.login.heading()).toHaveText(TEXTS.signInHeading)"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:31:06.976Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\auth-Sign-in-and-out-S2-si-b6c76-d-and-see-the-error-AC-1-2--legacy\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\auth-Sign-in-and-out-S2-si-b6c76-d-and-see-the-error-AC-1-2--legacy\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\auth-Sign-in-and-out-S2-si-b6c76-d-and-see-the-error-AC-1-2--legacy\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts",
+                        "column": 46,
+                        "line": 26
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-774f78bae7c73cab8d55",
+              "file": "auth.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "S3: sign out and return to the login page (AC-1.5)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1239,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 206
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 204
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 390
+                        },
+                        {
+                          "title": "sign out",
+                          "duration": 95
+                        },
+                        {
+                          "title": "see the login page",
+                          "duration": 19
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:31:13.956Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-f2836cb6ee4f2f72c955",
+              "file": "auth.spec.ts",
+              "line": 33,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "pipelines.spec.ts",
+      "file": "pipelines.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Pipelines",
+          "file": "pipelines.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "S4: see both pipelines with their required columns (AC-2.1)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6114,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:16:13\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:12:7",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts",
+                          "column": 13,
+                          "line": 16
+                        },
+                        "snippet": "  14 |           await expect(\n  15 |             app.pipelines.requiredColumn(pipeline.name, column),\n> 16 |           ).toBeVisible()\n     |             ^\n  17 |         }\n  18 |       })\n  19 |     }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts",
+                            "column": 13,
+                            "line": 16
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\u001b[22m\n\n\n  14 |           await expect(\n  15 |             app.pipelines.requiredColumn(pipeline.name, column),\n> 16 |           ).toBeVisible()\n     |             ^\n  17 |         }\n  18 |       })\n  19 |     }\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:16:13\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:12:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 203
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 188
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 361
+                        },
+                        {
+                          "title": "see the required columns of Customer Import",
+                          "duration": 5025,
+                          "error": {
+                            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\u001b[22m\n",
+                            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:16:13\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:12:7",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts",
+                              "column": 13,
+                              "line": 16
+                            },
+                            "snippet": "  14 |           await expect(\n  15 |             app.pipelines.requiredColumn(pipeline.name, column),\n> 16 |           ).toBeVisible()\n     |             ^\n  17 |         }\n  18 |       })\n  19 |     }"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:30:26.863Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\pipelines-Pipelines-S4-see-dfce5-ir-required-columns-AC-2-1--best-practice\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\pipelines-Pipelines-S4-see-dfce5-ir-required-columns-AC-2-1--best-practice\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\pipelines-Pipelines-S4-see-dfce5-ir-required-columns-AC-2-1--best-practice\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts",
+                        "column": 13,
+                        "line": 16
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "32db82f3e910ba43899a-e3f9ed13cec36ad73770",
+              "file": "pipelines.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S4: see both pipelines with their required columns (AC-2.1)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6072,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:16:13\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:12:7",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts",
+                          "column": 13,
+                          "line": 16
+                        },
+                        "snippet": "  14 |           await expect(\n  15 |             app.pipelines.requiredColumn(pipeline.name, column),\n> 16 |           ).toBeVisible()\n     |             ^\n  17 |         }\n  18 |       })\n  19 |     }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts",
+                            "column": 13,
+                            "line": 16
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\u001b[22m\n\n\n  14 |           await expect(\n  15 |             app.pipelines.requiredColumn(pipeline.name, column),\n> 16 |           ).toBeVisible()\n     |             ^\n  17 |         }\n  18 |       })\n  19 |     }\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:16:13\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:12:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 221
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 175
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 365
+                        },
+                        {
+                          "title": "see the required columns of Customer Import",
+                          "duration": 5018,
+                          "error": {
+                            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\u001b[22m\n",
+                            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:16:13\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:12:7",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts",
+                              "column": 13,
+                              "line": 16
+                            },
+                            "snippet": "  14 |           await expect(\n  15 |             app.pipelines.requiredColumn(pipeline.name, column),\n> 16 |           ).toBeVisible()\n     |             ^\n  17 |         }\n  18 |       })\n  19 |     }"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:31:15.455Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\pipelines-Pipelines-S4-see-dfce5-ir-required-columns-AC-2-1--legacy\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\pipelines-Pipelines-S4-see-dfce5-ir-required-columns-AC-2-1--legacy\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\pipelines-Pipelines-S4-see-dfce5-ir-required-columns-AC-2-1--legacy\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts",
+                        "column": 13,
+                        "line": 16
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "32db82f3e910ba43899a-987706220ac04ad7de39",
+              "file": "pipelines.spec.ts",
+              "line": 6,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "upload.spec.ts",
+      "file": "upload.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Upload and run",
+          "file": "upload.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "S5: upload a clean file and find the run in Runs (AC-3.3, AC-5.1)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6243,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:12:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:11:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                          "column": 8,
+                          "line": 24
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                            "column": 8,
+                            "line": 24
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n\n   at ..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:12:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:11:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 217
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 196
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 356
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 5031,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:12:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:11:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                              "column": 8,
+                              "line": 24
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:30:34.448Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S5-u-6121a--run-in-Runs-AC-3-3-AC-5-1--best-practice\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S5-u-6121a--run-in-Runs-AC-3-3-AC-5-1--best-practice\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S5-u-6121a--run-in-Runs-AC-3-3-AC-5-1--best-practice\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                        "column": 8,
+                        "line": 24
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-bd01494ba45e01bba01c",
+              "file": "upload.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S6: upload a file with errors and find no run (AC-3.2, AC-5.2)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6407,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:35:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:34:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                          "column": 8,
+                          "line": 24
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                            "column": 8,
+                            "line": 24
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n\n   at ..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:35:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:34:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 279
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 237
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 349
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 5024,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:35:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:34:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                              "column": 8,
+                              "line": 24
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:30:42.079Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S6-u-94af4--find-no-run-AC-3-2-AC-5-2--best-practice\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S6-u-94af4--find-no-run-AC-3-2-AC-5-2--best-practice\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S6-u-94af4--find-no-run-AC-3-2-AC-5-2--best-practice\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                        "column": 8,
+                        "line": 24
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-0cc0cf39e093ef7e5b6f",
+              "file": "upload.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "S7: see four warnings in the modal and cancel (AC-4.1, AC-4.2)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6232,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:56:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:55:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                          "column": 8,
+                          "line": 24
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                            "column": 8,
+                            "line": 24
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n\n   at ..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:56:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:55:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 197
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 201
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 356
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 5033,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:56:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:55:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                              "column": 8,
+                              "line": 24
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:30:50.161Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S7-s-65435-l-and-cancel-AC-4-1-AC-4-2--best-practice\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S7-s-65435-l-and-cancel-AC-4-1-AC-4-2--best-practice\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S7-s-65435-l-and-cancel-AC-4-1-AC-4-2--best-practice\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                        "column": 8,
+                        "line": 24
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-81a0ea7a4aa10174786f",
+              "file": "upload.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "S8: run anyway and find the run in Runs (AC-4.3, AC-5.1)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6232,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Sales Transactions', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Sales Transactions', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:83:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:82:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                          "column": 8,
+                          "line": 24
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                            "column": 8,
+                            "line": 24
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Sales Transactions', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n\n   at ..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:83:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:82:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 213
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 201
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 351
+                        },
+                        {
+                          "title": "open the Sales Transactions upload page",
+                          "duration": 5031,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Sales Transactions', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Sales Transactions', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:83:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:82:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                              "column": 8,
+                              "line": 24
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:30:57.868Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S8-r-f84af--run-in-Runs-AC-4-3-AC-5-1--best-practice\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S8-r-f84af--run-in-Runs-AC-4-3-AC-5-1--best-practice\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S8-r-f84af--run-in-Runs-AC-4-3-AC-5-1--best-practice\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts",
+                        "column": 8,
+                        "line": 24
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-90c10bee32374254d3e6",
+              "file": "upload.spec.ts",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "S5: upload a clean file and find the run in Runs (AC-3.3, AC-5.1)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6260,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:12:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:11:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                          "column": 8,
+                          "line": 26
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                            "column": 8,
+                            "line": 26
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n\n\n   at ..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:12:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:11:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 209
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 192
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 358
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 5025,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:12:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:11:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                              "column": 8,
+                              "line": 26
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:31:22.897Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S5-u-6121a--run-in-Runs-AC-3-3-AC-5-1--legacy\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S5-u-6121a--run-in-Runs-AC-3-3-AC-5-1--legacy\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S5-u-6121a--run-in-Runs-AC-3-3-AC-5-1--legacy\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                        "column": 8,
+                        "line": 26
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-3bd40690ab503352a4b7",
+              "file": "upload.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S6: upload a file with errors and find no run (AC-3.2, AC-5.2)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6287,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:35:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:34:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                          "column": 8,
+                          "line": 26
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                            "column": 8,
+                            "line": 26
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n\n\n   at ..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:35:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:34:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 217
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 214
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 358
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 5017,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:35:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:34:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                              "column": 8,
+                              "line": 26
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:31:30.594Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S6-u-94af4--find-no-run-AC-3-2-AC-5-2--legacy\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S6-u-94af4--find-no-run-AC-3-2-AC-5-2--legacy\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S6-u-94af4--find-no-run-AC-3-2-AC-5-2--legacy\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                        "column": 8,
+                        "line": 26
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-b29a78fd69bbe7aa7c61",
+              "file": "upload.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "S7: see four warnings in the modal and cancel (AC-4.1, AC-4.2)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6929,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:56:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:55:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                          "column": 8,
+                          "line": 26
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                            "column": 8,
+                            "line": 26
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n\n\n   at ..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:56:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:55:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 225
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 231
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 908
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 5052,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:56:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:55:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                              "column": 8,
+                              "line": 26
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:31:38.407Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S7-s-65435-l-and-cancel-AC-4-1-AC-4-2--legacy\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S7-s-65435-l-and-cancel-AC-4-1-AC-4-2--legacy\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S7-s-65435-l-and-cancel-AC-4-1-AC-4-2--legacy\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                        "column": 8,
+                        "line": 26
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-ad36a20cb6bf12310ba3",
+              "file": "upload.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "S8: run anyway and find the run in Runs (AC-4.3, AC-5.1)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6260,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Sales Transactions\"]/ancestor::li//a')\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Sales Transactions\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:83:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:82:5",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                          "column": 8,
+                          "line": 26
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                            "column": 8,
+                            "line": 26
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Sales Transactions\"]/ancestor::li//a')\u001b[22m\n\n\n   at ..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:83:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:82:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 205
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 187
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 347
+                        },
+                        {
+                          "title": "open the Sales Transactions upload page",
+                          "duration": 5019,
+                          "error": {
+                            "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Sales Transactions\"]/ancestor::li//a')\u001b[22m\n",
+                            "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Sales Transactions\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:83:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:82:5",
+                            "location": {
+                              "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                              "column": 8,
+                              "line": 26
+                            },
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:31:46.739Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S8-r-f84af--run-in-Runs-AC-4-3-AC-5-1--legacy\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S8-r-f84af--run-in-Runs-AC-4-3-AC-5-1--legacy\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\upload-Upload-and-run-S8-r-f84af--run-in-Runs-AC-4-3-AC-5-1--legacy\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts",
+                        "column": 8,
+                        "line": 26
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-734c3baffb424346117d",
+              "file": "upload.spec.ts",
+              "line": 77,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-09T14:30:21.809Z",
+    "duration": 91696.632,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 11,
+    "flaky": 0
+  }
+}

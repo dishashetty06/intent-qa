@@ -1,0 +1,3081 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--repeat-each=3"
+    ],
+    "configFile": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\playwright.config.ts",
+    "rootDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/results/artifacts",
+        "repeatEach": 3,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "best-practice",
+        "name": "best-practice",
+        "testDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/results/artifacts",
+        "repeatEach": 3,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "legacy",
+        "name": "legacy",
+        "testDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts",
+        "repeatEach": 3,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "best-practice",
+        "testDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests",
+        "snapshotDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:5190",
+          "actionTimeout": 5000,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "locatorStyle": "best-practice"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "best-practice"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts",
+        "repeatEach": 3,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "legacy",
+        "testDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests",
+        "snapshotDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:5190",
+          "actionTimeout": 5000,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "locatorStyle": "legacy"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "legacy"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "./results/report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "auth.spec.ts",
+      "file": "auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Sign in and out",
+          "file": "auth.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "S1: sign in with valid credentials and land on Pipelines (AC-1.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1318,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 276
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 241
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 338
+                        },
+                        {
+                          "title": "see the signed-in email in the header",
+                          "duration": 17
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:26:38.078Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-fc1ea0cf8ad784322c71",
+              "file": "auth.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S2: sign in with a wrong password and see the error (AC-1.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 976,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 225
+                        },
+                        {
+                          "title": "sign in with a wrong password",
+                          "duration": 206
+                        },
+                        {
+                          "title": "see the error and stay on the login page",
+                          "duration": 354
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:26:39.791Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-c9c38a977e3b42458951",
+              "file": "auth.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "S3: sign out and return to the login page (AC-1.5)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1003,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 190
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 186
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 356
+                        },
+                        {
+                          "title": "sign out",
+                          "duration": 62
+                        },
+                        {
+                          "title": "see the login page",
+                          "duration": 14
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:26:40.787Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-136ce89790dc2b775f5c",
+              "file": "auth.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "S1: sign in with valid credentials and land on Pipelines (AC-1.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1136,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 217
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 261
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 357
+                        },
+                        {
+                          "title": "see the signed-in email in the header",
+                          "duration": 19
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:26:54.700Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-2b97a16c57c85228e857",
+              "file": "auth.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S2: sign in with a wrong password and see the error (AC-1.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 998,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 220
+                        },
+                        {
+                          "title": "sign in with a wrong password",
+                          "duration": 215
+                        },
+                        {
+                          "title": "see the error and stay on the login page",
+                          "duration": 367
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:26:56.090Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-9cb9f921b282e3c26315",
+              "file": "auth.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "S3: sign out and return to the login page (AC-1.5)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1017,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 194
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 188
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 371
+                        },
+                        {
+                          "title": "sign out",
+                          "duration": 50
+                        },
+                        {
+                          "title": "see the login page",
+                          "duration": 26
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:26:57.113Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-de94aaba8353769bd5ee",
+              "file": "auth.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "S1: sign in with valid credentials and land on Pipelines (AC-1.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1430,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 331
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 324
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 376
+                        },
+                        {
+                          "title": "see the signed-in email in the header",
+                          "duration": 15
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:10.266Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-cf9871e68efbc6bc26fe",
+              "file": "auth.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S2: sign in with a wrong password and see the error (AC-1.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1024,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 223
+                        },
+                        {
+                          "title": "sign in with a wrong password",
+                          "duration": 190
+                        },
+                        {
+                          "title": "see the error and stay on the login page",
+                          "duration": 364
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:12.023Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-e9b165b9ab3ce91d2165",
+              "file": "auth.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "S3: sign out and return to the login page (AC-1.5)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1327,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 236
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 462
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 322
+                        },
+                        {
+                          "title": "sign out",
+                          "duration": 96
+                        },
+                        {
+                          "title": "see the login page",
+                          "duration": 32
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:13.091Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-fac94ff67abcc24342da",
+              "file": "auth.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "S1: sign in with valid credentials and land on Pipelines (AC-1.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1522,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 455
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 322
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 374
+                        },
+                        {
+                          "title": "see the signed-in email in the header",
+                          "duration": 18
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:25.280Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-892437a9262441074945",
+              "file": "auth.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S2: sign in with a wrong password and see the error (AC-1.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1503,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 244
+                        },
+                        {
+                          "title": "sign in with a wrong password",
+                          "duration": 227
+                        },
+                        {
+                          "title": "see the error and stay on the login page",
+                          "duration": 799
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:27.041Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-774f78bae7c73cab8d55",
+              "file": "auth.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "S3: sign out and return to the login page (AC-1.5)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1245,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 299
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 278
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 350
+                        },
+                        {
+                          "title": "sign out",
+                          "duration": 97
+                        },
+                        {
+                          "title": "see the login page",
+                          "duration": 14
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:28.574Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-f2836cb6ee4f2f72c955",
+              "file": "auth.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "S1: sign in with valid credentials and land on Pipelines (AC-1.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1123,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 224
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 223
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 354
+                        },
+                        {
+                          "title": "see the signed-in email in the header",
+                          "duration": 18
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:39.681Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-e8b9db0c4fc8ba505ba8",
+              "file": "auth.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S2: sign in with a wrong password and see the error (AC-1.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 964,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 209
+                        },
+                        {
+                          "title": "sign in with a wrong password",
+                          "duration": 198
+                        },
+                        {
+                          "title": "see the error and stay on the login page",
+                          "duration": 369
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:41.047Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-5d9049e5e952b4111ea9",
+              "file": "auth.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "S3: sign out and return to the login page (AC-1.5)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1122,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 226
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 193
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 350
+                        },
+                        {
+                          "title": "sign out",
+                          "duration": 83
+                        },
+                        {
+                          "title": "see the login page",
+                          "duration": 30
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:42.036Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-2a2707916db3ada5def0",
+              "file": "auth.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "S1: sign in with valid credentials and land on Pipelines (AC-1.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1158,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 228
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 263
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 361
+                        },
+                        {
+                          "title": "see the signed-in email in the header",
+                          "duration": 17
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:55.142Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-1c5c488acefe7c8dfd6c",
+              "file": "auth.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S2: sign in with a wrong password and see the error (AC-1.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 993,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 205
+                        },
+                        {
+                          "title": "sign in with a wrong password",
+                          "duration": 195
+                        },
+                        {
+                          "title": "see the error and stay on the login page",
+                          "duration": 394
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:56.570Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-c702ba3e2039c50a820f",
+              "file": "auth.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "S3: sign out and return to the login page (AC-1.5)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1038,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 214
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 201
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 360
+                        },
+                        {
+                          "title": "sign out",
+                          "duration": 52
+                        },
+                        {
+                          "title": "see the login page",
+                          "duration": 26
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:57.588Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-8900a73baad2e9d3b048",
+              "file": "auth.spec.ts",
+              "line": 33,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "pipelines.spec.ts",
+      "file": "pipelines.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Pipelines",
+          "file": "pipelines.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "S4: see both pipelines with their required columns (AC-2.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1558,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 209
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 176
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 872
+                        },
+                        {
+                          "title": "see the required columns of Customer Import",
+                          "duration": 52
+                        },
+                        {
+                          "title": "see the required columns of Sales Transactions",
+                          "duration": 61
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:26:41.826Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "32db82f3e910ba43899a-e3f9ed13cec36ad73770",
+              "file": "pipelines.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S4: see both pipelines with their required columns (AC-2.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1668,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 212
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 209
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 871
+                        },
+                        {
+                          "title": "see the required columns of Customer Import",
+                          "duration": 52
+                        },
+                        {
+                          "title": "see the required columns of Sales Transactions",
+                          "duration": 57
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:26:58.174Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "32db82f3e910ba43899a-de69d99f6f6cf120fe09",
+              "file": "pipelines.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S4: see both pipelines with their required columns (AC-2.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1559,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 234
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 184
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 842
+                        },
+                        {
+                          "title": "see the required columns of Customer Import",
+                          "duration": 51
+                        },
+                        {
+                          "title": "see the required columns of Sales Transactions",
+                          "duration": 54
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:14.476Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "32db82f3e910ba43899a-8ca19bc49bbbcc135dd2",
+              "file": "pipelines.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S4: see both pipelines with their required columns (AC-2.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1028,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 191
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 170
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 378
+                        },
+                        {
+                          "title": "see the required columns of Customer Import",
+                          "duration": 59
+                        },
+                        {
+                          "title": "see the required columns of Sales Transactions",
+                          "duration": 48
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:29.871Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "32db82f3e910ba43899a-987706220ac04ad7de39",
+              "file": "pipelines.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S4: see both pipelines with their required columns (AC-2.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1509,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 201
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 227
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 631
+                        },
+                        {
+                          "title": "see the required columns of Customer Import",
+                          "duration": 122
+                        },
+                        {
+                          "title": "see the required columns of Sales Transactions",
+                          "duration": 104
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:43.210Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "32db82f3e910ba43899a-0cdcb15fc28778333814",
+              "file": "pipelines.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S4: see both pipelines with their required columns (AC-2.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1006,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 185
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 202
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 346
+                        },
+                        {
+                          "title": "see the required columns of Customer Import",
+                          "duration": 43
+                        },
+                        {
+                          "title": "see the required columns of Sales Transactions",
+                          "duration": 46
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:58.683Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "32db82f3e910ba43899a-0d99968ff82953bb6a69",
+              "file": "pipelines.spec.ts",
+              "line": 6,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "upload.spec.ts",
+      "file": "upload.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Upload and run",
+          "file": "upload.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "S5: upload a clean file and find the run in Runs (AC-3.3, AC-5.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2517,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 248
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 200
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 340
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 81
+                        },
+                        {
+                          "title": "upload the clean file",
+                          "duration": 206
+                        },
+                        {
+                          "title": "see the success message",
+                          "duration": 297
+                        },
+                        {
+                          "title": "find the run in Runs",
+                          "duration": 953
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:26:43.419Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-bd01494ba45e01bba01c",
+              "file": "upload.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S6: upload a file with errors and find no run (AC-3.2, AC-5.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2280,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 276
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 252
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 847
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 98
+                        },
+                        {
+                          "title": "upload the file with errors",
+                          "duration": 145
+                        },
+                        {
+                          "title": "see the rejection",
+                          "duration": 24
+                        },
+                        {
+                          "title": "find no run in Runs",
+                          "duration": 403
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:26:45.959Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-0cc0cf39e093ef7e5b6f",
+              "file": "upload.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "S7: see four warnings in the modal and cancel (AC-4.1, AC-4.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2438,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 184
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 169
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 852
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 91
+                        },
+                        {
+                          "title": "upload the file with warnings",
+                          "duration": 222
+                        },
+                        {
+                          "title": "see each warning with its row number",
+                          "duration": 82
+                        },
+                        {
+                          "title": "cancel",
+                          "duration": 253
+                        },
+                        {
+                          "title": "find no run in Runs",
+                          "duration": 406
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:26:48.264Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-81a0ea7a4aa10174786f",
+              "file": "upload.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "S8: run anyway and find the run in Runs (AC-4.3, AC-5.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2692,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 179
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 179
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 893
+                        },
+                        {
+                          "title": "open the Sales Transactions upload page",
+                          "duration": 82
+                        },
+                        {
+                          "title": "upload the file with warnings",
+                          "duration": 181
+                        },
+                        {
+                          "title": "choose Run anyway",
+                          "duration": 584
+                        },
+                        {
+                          "title": "see the success message",
+                          "duration": 13
+                        },
+                        {
+                          "title": "find the run in Runs",
+                          "duration": 401
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:26:50.726Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-90c10bee32374254d3e6",
+              "file": "upload.spec.ts",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "S5: upload a clean file and find the run in Runs (AC-3.3, AC-5.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1925,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 202
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 211
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 351
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 66
+                        },
+                        {
+                          "title": "upload the clean file",
+                          "duration": 111
+                        },
+                        {
+                          "title": "see the success message",
+                          "duration": 352
+                        },
+                        {
+                          "title": "find the run in Runs",
+                          "duration": 417
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:26:59.880Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-8063e400392ef2e12f21",
+              "file": "upload.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S6: upload a file with errors and find no run (AC-3.2, AC-5.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2057,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 310
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 286
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 345
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 132
+                        },
+                        {
+                          "title": "upload the file with errors",
+                          "duration": 142
+                        },
+                        {
+                          "title": "see the rejection",
+                          "duration": 31
+                        },
+                        {
+                          "title": "find no run in Runs",
+                          "duration": 474
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:01.825Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-82df47f2114b9fd096e1",
+              "file": "upload.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "S7: see four warnings in the modal and cancel (AC-4.1, AC-4.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2636,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 272
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 259
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 922
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 82
+                        },
+                        {
+                          "title": "upload the file with warnings",
+                          "duration": 170
+                        },
+                        {
+                          "title": "see each warning with its row number",
+                          "duration": 76
+                        },
+                        {
+                          "title": "cancel",
+                          "duration": 226
+                        },
+                        {
+                          "title": "find no run in Runs",
+                          "duration": 385
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:03.916Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-a4eda8fcb2c2d90ec515",
+              "file": "upload.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "S8: run anyway and find the run in Runs (AC-4.3, AC-5.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2485,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 276
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 246
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 388
+                        },
+                        {
+                          "title": "open the Sales Transactions upload page",
+                          "duration": 134
+                        },
+                        {
+                          "title": "upload the file with warnings",
+                          "duration": 176
+                        },
+                        {
+                          "title": "choose Run anyway",
+                          "duration": 560
+                        },
+                        {
+                          "title": "see the success message",
+                          "duration": 32
+                        },
+                        {
+                          "title": "find the run in Runs",
+                          "duration": 464
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:06.585Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-266d0ae4c43e0cc60a54",
+              "file": "upload.spec.ts",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "S5: upload a clean file and find the run in Runs (AC-3.3, AC-5.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1878,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 186
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 208
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 351
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 66
+                        },
+                        {
+                          "title": "upload the clean file",
+                          "duration": 102
+                        },
+                        {
+                          "title": "see the success message",
+                          "duration": 365
+                        },
+                        {
+                          "title": "find the run in Runs",
+                          "duration": 423
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:16.076Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-c19508cb7d0081912cbf",
+              "file": "upload.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S6: upload a file with errors and find no run (AC-3.2, AC-5.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1485,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 181
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 182
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 349
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 68
+                        },
+                        {
+                          "title": "upload the file with errors",
+                          "duration": 105
+                        },
+                        {
+                          "title": "see the rejection",
+                          "duration": 25
+                        },
+                        {
+                          "title": "find no run in Runs",
+                          "duration": 402
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:17.973Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-04c3b34a302d1e82758a",
+              "file": "upload.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "S7: see four warnings in the modal and cancel (AC-4.1, AC-4.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1823,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 245
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 169
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 372
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 77
+                        },
+                        {
+                          "title": "upload the file with warnings",
+                          "duration": 113
+                        },
+                        {
+                          "title": "see each warning with its row number",
+                          "duration": 32
+                        },
+                        {
+                          "title": "cancel",
+                          "duration": 197
+                        },
+                        {
+                          "title": "find no run in Runs",
+                          "duration": 390
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:19.495Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-878f23c1212e325b6170",
+              "file": "upload.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "S8: run anyway and find the run in Runs (AC-4.3, AC-5.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "best-practice",
+                  "projectName": "best-practice",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2757,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 213
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 202
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 890
+                        },
+                        {
+                          "title": "open the Sales Transactions upload page",
+                          "duration": 59
+                        },
+                        {
+                          "title": "upload the file with warnings",
+                          "duration": 125
+                        },
+                        {
+                          "title": "choose Run anyway",
+                          "duration": 627
+                        },
+                        {
+                          "title": "see the success message",
+                          "duration": 12
+                        },
+                        {
+                          "title": "find the run in Runs",
+                          "duration": 429
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:21.347Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-19e5714dc2f71eab762b",
+              "file": "upload.spec.ts",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "S5: upload a clean file and find the run in Runs (AC-3.3, AC-5.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1909,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 181
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 210
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 356
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 65
+                        },
+                        {
+                          "title": "upload the clean file",
+                          "duration": 112
+                        },
+                        {
+                          "title": "see the success message",
+                          "duration": 353
+                        },
+                        {
+                          "title": "find the run in Runs",
+                          "duration": 439
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:30.935Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-3bd40690ab503352a4b7",
+              "file": "upload.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S6: upload a file with errors and find no run (AC-3.2, AC-5.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1508,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 207
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 181
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 345
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 48
+                        },
+                        {
+                          "title": "upload the file with errors",
+                          "duration": 84
+                        },
+                        {
+                          "title": "see the rejection",
+                          "duration": 26
+                        },
+                        {
+                          "title": "find no run in Runs",
+                          "duration": 398
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:32.870Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-b29a78fd69bbe7aa7c61",
+              "file": "upload.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "S7: see four warnings in the modal and cancel (AC-4.1, AC-4.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1759,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 184
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 179
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 360
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 59
+                        },
+                        {
+                          "title": "upload the file with warnings",
+                          "duration": 126
+                        },
+                        {
+                          "title": "see each warning with its row number",
+                          "duration": 36
+                        },
+                        {
+                          "title": "cancel",
+                          "duration": 182
+                        },
+                        {
+                          "title": "find no run in Runs",
+                          "duration": 408
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:34.421Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-ad36a20cb6bf12310ba3",
+              "file": "upload.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "S8: run anyway and find the run in Runs (AC-4.3, AC-5.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2197,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 196
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 163
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 356
+                        },
+                        {
+                          "title": "open the Sales Transactions upload page",
+                          "duration": 102
+                        },
+                        {
+                          "title": "upload the file with warnings",
+                          "duration": 89
+                        },
+                        {
+                          "title": "choose Run anyway",
+                          "duration": 649
+                        },
+                        {
+                          "title": "see the success message",
+                          "duration": 17
+                        },
+                        {
+                          "title": "find the run in Runs",
+                          "duration": 435
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:36.200Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-734c3baffb424346117d",
+              "file": "upload.spec.ts",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "S5: upload a clean file and find the run in Runs (AC-3.3, AC-5.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2495,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 253
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 242
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 866
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 56
+                        },
+                        {
+                          "title": "upload the clean file",
+                          "duration": 106
+                        },
+                        {
+                          "title": "see the success message",
+                          "duration": 355
+                        },
+                        {
+                          "title": "find the run in Runs",
+                          "duration": 420
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:44.793Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-d030aa1cfaf5d431838f",
+              "file": "upload.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S6: upload a file with errors and find no run (AC-3.2, AC-5.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1514,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 195
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 166
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 364
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 57
+                        },
+                        {
+                          "title": "upload the file with errors",
+                          "duration": 101
+                        },
+                        {
+                          "title": "see the rejection",
+                          "duration": 27
+                        },
+                        {
+                          "title": "find no run in Runs",
+                          "duration": 427
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:47.316Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-0c80efdb48c763d4da22",
+              "file": "upload.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "S7: see four warnings in the modal and cancel (AC-4.1, AC-4.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2370,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 184
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 201
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 866
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 92
+                        },
+                        {
+                          "title": "upload the file with warnings",
+                          "duration": 174
+                        },
+                        {
+                          "title": "see each warning with its row number",
+                          "duration": 59
+                        },
+                        {
+                          "title": "cancel",
+                          "duration": 190
+                        },
+                        {
+                          "title": "find no run in Runs",
+                          "duration": 387
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:48.871Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-40da3af49528ed7cae86",
+              "file": "upload.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "S8: run anyway and find the run in Runs (AC-4.3, AC-5.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2390,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 217
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 255
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 361
+                        },
+                        {
+                          "title": "open the Sales Transactions upload page",
+                          "duration": 106
+                        },
+                        {
+                          "title": "upload the file with warnings",
+                          "duration": 199
+                        },
+                        {
+                          "title": "choose Run anyway",
+                          "duration": 555
+                        },
+                        {
+                          "title": "see the success message",
+                          "duration": 18
+                        },
+                        {
+                          "title": "find the run in Runs",
+                          "duration": 453
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:51.268Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-6ce1ddd3a0f937024354",
+              "file": "upload.spec.ts",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "S5: upload a clean file and find the run in Runs (AC-3.3, AC-5.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2170,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 243
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 271
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 454
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 86
+                        },
+                        {
+                          "title": "upload the clean file",
+                          "duration": 133
+                        },
+                        {
+                          "title": "see the success message",
+                          "duration": 361
+                        },
+                        {
+                          "title": "find the run in Runs",
+                          "duration": 442
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:27:59.719Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-2c6443cb92ced7e6a49c",
+              "file": "upload.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "S6: upload a file with errors and find no run (AC-3.2, AC-5.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1604,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 222
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 182
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 363
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 89
+                        },
+                        {
+                          "title": "upload the file with errors",
+                          "duration": 100
+                        },
+                        {
+                          "title": "see the rejection",
+                          "duration": 35
+                        },
+                        {
+                          "title": "find no run in Runs",
+                          "duration": 416
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:28:01.908Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-1fef8dbd9e2054170187",
+              "file": "upload.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "S7: see four warnings in the modal and cancel (AC-4.1, AC-4.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2004,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 213
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 217
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 374
+                        },
+                        {
+                          "title": "open the Customer Import upload page",
+                          "duration": 107
+                        },
+                        {
+                          "title": "upload the file with warnings",
+                          "duration": 149
+                        },
+                        {
+                          "title": "see each warning with its row number",
+                          "duration": 42
+                        },
+                        {
+                          "title": "cancel",
+                          "duration": 196
+                        },
+                        {
+                          "title": "find no run in Runs",
+                          "duration": 494
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:28:03.548Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-622adcddfbdd88dc07c1",
+              "file": "upload.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "S8: run anyway and find the run in Runs (AC-4.3, AC-5.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "legacy",
+                  "projectName": "legacy",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2259,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "open the login page",
+                          "duration": 236
+                        },
+                        {
+                          "title": "sign in as the analyst",
+                          "duration": 204
+                        },
+                        {
+                          "title": "land on the Pipelines page",
+                          "duration": 351
+                        },
+                        {
+                          "title": "open the Sales Transactions upload page",
+                          "duration": 62
+                        },
+                        {
+                          "title": "upload the file with warnings",
+                          "duration": 152
+                        },
+                        {
+                          "title": "choose Run anyway",
+                          "duration": 536
+                        },
+                        {
+                          "title": "see the success message",
+                          "duration": 15
+                        },
+                        {
+                          "title": "find the run in Runs",
+                          "duration": 450
+                        }
+                      ],
+                      "startTime": "2026-10-09T14:28:05.573Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f97298e5aac3754605-ca1d2e4c56a7f8cc963d",
+              "file": "upload.spec.ts",
+              "line": 77,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-09T14:26:37.043Z",
+    "duration": 91146.51100000001,
+    "expected": 48,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -26,3 +26,21 @@ Every mutation follows these rules:
 5. Retext changes control labels only. Messages, statuses and data stay the same.
 
 Each patch also updates the unit tests of the target app, as a real release does. The unit tests must pass on every variant. The baseline E2E suites do not change. That gap is the maintenance cost that the experiment measures.
+
+## Running the Experiment
+
+Run these commands from the repository root, in this order:
+
+```sh
+pnpm experiment:variants   # build every variant (about 5 minutes)
+pnpm experiment:baseline   # run both baseline suites on every variant (about 10 minutes)
+pnpm experiment:summary    # write results/baseline-summary.csv and .md
+```
+
+The variants build from the committed `HEAD`. Commit changes to the target app or the patches before you build. The Chromium browser for Playwright must be installed once, as the root README describes.
+
+## Results
+
+- [results/baseline-findings.md](results/baseline-findings.md) compares the results with the predictions in `apps/baseline-e2e/LOCATORS.md`.
+- [results/baseline-summary.md](results/baseline-summary.md) has the tables. `baseline-summary.csv` has the same data for analysis.
+- `results/baseline/` has the raw Playwright JSON report of each variant.
