@@ -67,6 +67,30 @@ describe('parseDecision', () => {
     expect(parseDecision(raw)).toEqual({ ok: false, error })
   })
 
+  it.each([
+    ['email', 'click'],
+    ['#login-email', 'fill'],
+    ['ref=e13', 'upload'],
+  ] as const)(
+    'rejects the ref "%s", which is not from a snapshot',
+    (ref, action) => {
+      const result = parseDecision(
+        reply({ action, ref, value: 'x', file: 'a.csv' }),
+      )
+
+      expect(result).toEqual({
+        ok: false,
+        error: `${action} needs a ref from the snapshot, such as "e13", not "${ref}"`,
+      })
+    },
+  )
+
+  it('accepts a ref of an element inside an iframe', () => {
+    expect(
+      parseDecision(reply({ action: 'click', ref: 'f1e3' })),
+    ).toMatchObject({ ok: true })
+  })
+
   it('rejects an unknown action', () => {
     const result = parseDecision({ ...EMPTY_REPLY, action: 'scroll' })
 

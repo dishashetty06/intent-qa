@@ -59,27 +59,39 @@ function present(value: string | null): value is string {
   return value !== null && value.trim() !== ''
 }
 
+/** Snapshot refs look like "e13", or "f1e3" for an element in an iframe. */
+const REF_PATTERN = /^(?:f\d+)?e\d+$/
+
+/** Explains what is wrong with a ref, or returns null when it is valid. */
+function refProblem(action: string, ref: string | null): string | null {
+  if (!present(ref)) {
+    return `${action} needs a ref`
+  }
+  return REF_PATTERN.test(ref)
+    ? null
+    : `${action} needs a ref from the snapshot, such as "e13", not "${ref}"`
+}
+
 function toAction(reply: ModelReply): Action | string {
+  const ref = reply.ref ?? ''
   switch (reply.action) {
     case 'click':
-      return present(reply.ref)
-        ? { type: 'click', ref: reply.ref }
-        : 'click needs a ref'
+      return refProblem('click', reply.ref) ?? { type: 'click', ref }
     case 'fill':
-      if (!present(reply.ref)) {
-        return 'fill needs a ref'
-      }
       // An empty value is allowed: it clears the field.
-      return reply.value === null
-        ? 'fill needs a value'
-        : { type: 'fill', ref: reply.ref, value: reply.value }
+      return (
+        refProblem('fill', reply.ref) ??
+        (reply.value === null
+          ? 'fill needs a value'
+          : { type: 'fill', ref, value: reply.value })
+      )
     case 'upload':
-      if (!present(reply.ref)) {
-        return 'upload needs a ref'
-      }
-      return present(reply.file)
-        ? { type: 'upload', ref: reply.ref, file: reply.file }
-        : 'upload needs a file'
+      return (
+        refProblem('upload', reply.ref) ??
+        (present(reply.file)
+          ? { type: 'upload', ref, file: reply.file }
+          : 'upload needs a file')
+      )
     case 'assert':
       return present(reply.text)
         ? { type: 'assert', text: reply.text }
