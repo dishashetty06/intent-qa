@@ -26,6 +26,30 @@ export interface PipelinesPage {
   openUpload(pipelineName: string): Promise<void>
 }
 
+export interface UploadPage {
+  heading(): Locator
+  /** Chooses the file and presses Upload. */
+  upload(filePath: string): Promise<void>
+  /** The rejection or success message shown below the form. */
+  result(): Locator
+  viewRuns(): Promise<void>
+}
+
+export interface WarningsDialog {
+  dialog(): Locator
+  /** One item per warning. */
+  warnings(): Locator
+  cancel(): Promise<void>
+  runAnyway(): Promise<void>
+}
+
+export interface RunsPage {
+  heading(): Locator
+  /** One row per run, without the header row. */
+  runRows(): Locator
+  emptyMessage(): Locator
+}
+
 export interface AppPages {
   login: LoginPage
   header: AppHeader
