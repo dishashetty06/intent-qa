@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { DocumentTitle } from '@/components/DocumentTitle'
 import { findPipeline } from '@/features/pipelines/pipelines'
+import { UploadForm } from '@/features/pipelines/UploadForm'
 import { NotFoundPage } from './NotFoundPage'
 
 export function UploadPage() {
@@ -23,6 +24,7 @@ export function UploadPage() {
         Back to Pipelines
       </Link>
       <h1 className="mt-2 text-2xl font-semibold">{title}</h1>
+      <UploadForm key={pipeline.id} pipeline={pipeline} />
     </>
   )
 }
