@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Page } from 'playwright'
 import { parseDecision, type Action, type ParseResult } from './actions.ts'
+import type { AssertRecord } from './checklist.ts'
 import { execute, type ActionResult, type ExecutorOptions } from './executor.ts'
 import {
   checkGuardrails,
@@ -107,7 +108,7 @@ export async function runIntent(options: RunOptions): Promise<RunReport> {
 
   const steps: RunStep[] = []
   const history: StepRecord[] = []
-  const asserts: { text: string; ok: boolean }[] = []
+  const asserts: AssertRecord[] = []
   let usage: TokenUsage = NO_USAGE
   let finish: { verdict: 'PASS' | 'FAIL'; reason: string } | null = null
   let blockedReason: string | null = null
@@ -215,7 +216,12 @@ export async function runIntent(options: RunOptions): Promise<RunReport> {
   }
 
   return {
-    ...decideVerdict({ finish, asserts, blockedReason }),
+    ...decideVerdict({
+      finish,
+      expectedOutcomes: intent.expectedOutcomes,
+      asserts,
+      blockedReason,
+    }),
     intent,
     targetUrl,
     steps,

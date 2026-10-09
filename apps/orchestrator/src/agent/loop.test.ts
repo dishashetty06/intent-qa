@@ -152,7 +152,7 @@ describe('runIntent', () => {
     expect(model.prompts[2]).toMatch(/textbox "Password".*: \{\{password\}\}/)
   })
 
-  it('fails when an assertion fails, even if the model says PASS', async () => {
+  it('fails when an outcome was checked but never seen, even if the model says PASS', async () => {
     const model = scriptedModel([
       fill('textbox "Password"', 'wrong'),
       click('button "Sign in"'),
@@ -164,7 +164,7 @@ describe('runIntent', () => {
 
     expect(report).toMatchObject({
       verdict: 'FAIL',
-      reason: 'The assertion "Welcome" failed.',
+      reason: 'The outcome "Welcome" was checked but never seen.',
     })
   })
 

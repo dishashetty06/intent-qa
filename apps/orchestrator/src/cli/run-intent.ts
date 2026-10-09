@@ -106,6 +106,9 @@ try {
   )
 
   console.log(`\n${report.verdict}: ${report.reason}`)
+  for (const outcome of report.outcomes) {
+    console.log(`   [${outcome.status}] ${outcome.text}`)
+  }
   console.log(
     `${String(report.steps.length)} steps, ${String(report.usage.totalTokens)} tokens, ${(report.durationMs / 1_000).toFixed(1)} s`,
   )
