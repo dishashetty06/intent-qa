@@ -111,21 +111,34 @@ describe('createOpenAiCompatibleModel', () => {
     )
   })
 
-  it('reports a tool call as an invalid reply, so the model can try again', async () => {
-    // The body Groq returned when gpt-oss called a tool in a real run.
-    const body = JSON.stringify({
-      error: {
-        message: 'Tool choice is none, but model called a tool',
-        type: 'invalid_request_error',
-        code: 'tool_use_failed',
-      },
-    })
-    const { model } = setup([new Response(body, { status: 400 })])
+  // Error bodies like those Groq returned for gpt-oss in real runs.
+  it.each([
+    ['tool_use_failed', 'You called a tool.'],
+    ['output_parse_failed', 'Your reply was not JSON that matches the schema.'],
+    [
+      'json_validate_failed',
+      'Your reply was not JSON that matches the schema.',
+    ],
+  ])(
+    'reports %s as an invalid reply, so the model can try again',
+    async (code, message) => {
+      const body = JSON.stringify({
+        error: {
+          message: 'The model generated output that could not be parsed.',
+          type: 'invalid_request_error',
+          code,
+          failed_generation: 'We need to fill the password then click.',
+        },
+      })
+      const { model } = setup([new Response(body, { status: 400 })])
 
-    await expect(model.complete(MESSAGES)).rejects.toBeInstanceOf(
-      InvalidModelReplyError,
-    )
-  })
+      const error: unknown = await model
+        .complete(MESSAGES)
+        .catch((e: unknown) => e)
+      expect(error).toBeInstanceOf(InvalidModelReplyError)
+      expect(String(error)).toContain(message)
+    },
+  )
 
   it('treats any other 400 error as a failed request', async () => {
     const body = JSON.stringify({ error: { code: 'model_not_found' } })

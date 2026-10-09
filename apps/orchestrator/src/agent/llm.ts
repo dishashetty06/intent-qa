@@ -26,25 +26,37 @@ export class InvalidModelReplyError extends Error {
   }
 }
 
-const groqErrorSchema = z.object({
-  error: z.object({ code: z.string().optional() }),
+const failedGenerationSchema = z.object({
+  error: z.object({
+    code: z.string().optional(),
+    failed_generation: z.string(),
+  }),
 })
 
 /**
- * gpt-oss sometimes calls a tool that was never offered, and Groq rejects the
- * reply with HTTP 400 and the code `tool_use_failed`. This is a bad reply, not
- * a broken request, so the model gets another chance.
+ * Groq answers HTTP 400 with a `failed_generation` field when the request was
+ * fine but the model's output was not: gpt-oss sometimes calls a tool that was
+ * never offered (`tool_use_failed`) or writes text that does not fit the
+ * schema (`output_parse_failed`, `json_validate_failed`). Those are bad
+ * replies, so the model gets another chance. Returns the message for the
+ * model, or null for any other error.
  */
-function isToolUseFailure(status: number, body: string): boolean {
+function failedGenerationMessage(status: number, body: string): string | null {
   if (status !== 400) {
-    return false
+    return null
   }
+  let parsed
   try {
-    const parsed = groqErrorSchema.safeParse(JSON.parse(body))
-    return parsed.success && parsed.data.error.code === 'tool_use_failed'
+    parsed = failedGenerationSchema.safeParse(JSON.parse(body))
   } catch {
-    return false
+    return null
   }
+  if (!parsed.success) {
+    return null
+  }
+  return parsed.data.error.code === 'tool_use_failed'
+    ? 'You called a tool. Reply with the JSON action as text, and do not call tools.'
+    : 'Your reply was not JSON that matches the schema. Reply with the JSON action only.'
 }
 
 /** Anything that turns messages into one structured reply. */
@@ -136,10 +148,9 @@ export function createOpenAiCompatibleModel({
         }
         if (!response.ok) {
           const body = await response.text()
-          if (isToolUseFailure(response.status, body)) {
-            throw new InvalidModelReplyError(
-              'You called a tool. Reply with the JSON action as text, and do not call tools.',
-            )
+          const badReply = failedGenerationMessage(response.status, body)
+          if (badReply !== null) {
+            throw new InvalidModelReplyError(badReply)
           }
           throw new Error(
             `Model API returned ${String(response.status)}: ${body.slice(0, 500)}`,
