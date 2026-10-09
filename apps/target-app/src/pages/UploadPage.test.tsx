@@ -1,8 +1,9 @@
-import { screen } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import customersClean from '../../fixtures/customers-clean.csv?raw'
 import customersErrors from '../../fixtures/customers-errors.csv?raw'
+import customersWarnings from '../../fixtures/customers-warnings.csv?raw'
 import { renderRoute } from '@/test/render-route'
 
 function csvFile(content: string, name: string): File {
@@ -108,5 +109,97 @@ describe('UploadPage: upload and validate (US-3)', () => {
     await user.upload(input, csvFile(customersClean, 'customers-clean.csv'))
 
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+})
+
+describe('UploadPage: pipeline warnings modal (US-4)', () => {
+  async function uploadFileWithWarnings() {
+    const opened = await openUploadPage()
+    await opened.user.upload(
+      screen.getByLabelText('CSV file'),
+      csvFile(customersWarnings, 'customers-warnings.csv'),
+    )
+    await opened.user.click(screen.getByRole('button', { name: 'Upload' }))
+    const dialog = await screen.findByRole('alertdialog', {
+      name: 'Pipeline warnings',
+    })
+    return { ...opened, dialog }
+  }
+
+  it('lists each warning with its row number (AC-4.1)', async () => {
+    const { dialog } = await uploadFileWithWarnings()
+
+    const items = within(
+      within(dialog).getByRole('list', { name: 'Warnings' }),
+    ).getAllByRole('listitem')
+    expect(items.map((item) => item.textContent)).toEqual([
+      'Row 3: Empty value in "email"',
+      'Row 4: Invalid email "chen.wei@example"',
+      'Row 5: Invalid date "2026-02-30" (expected YYYY-MM-DD)',
+      'Row 7: Duplicate customer_id "C003" (first in row 4)',
+    ])
+  })
+
+  it('closes on Cancel and creates no run (AC-4.2)', async () => {
+    const { user, services, dialog } = await uploadFileWithWarnings()
+
+    await user.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+
+    await waitFor(() => {
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    })
+    await expect(services.runs.listRuns()).resolves.toEqual([])
+  })
+
+  it('creates a "Succeeded with warnings" run on Run anyway (AC-4.3)', async () => {
+    const { user, services, dialog } = await uploadFileWithWarnings()
+
+    await user.click(within(dialog).getByRole('button', { name: 'Run anyway' }))
+
+    await waitFor(() => {
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    })
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Run succeeded with warnings',
+    )
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      '4 warnings were accepted.',
+    )
+    await expect(services.runs.listRuns()).resolves.toEqual([
+      expect.objectContaining({
+        fileName: 'customers-warnings.csv',
+        status: 'Succeeded with warnings',
+        rowCount: 6,
+        warningCount: 4,
+      }),
+    ])
+  })
+
+  it('focuses Cancel when it opens', async () => {
+    const { dialog } = await uploadFileWithWarnings()
+
+    expect(within(dialog).getByRole('button', { name: 'Cancel' })).toHaveFocus()
+  })
+
+  it('keeps keyboard focus inside the modal (AC-4.4)', async () => {
+    const { user, dialog } = await uploadFileWithWarnings()
+
+    await user.tab()
+    await user.tab()
+    await user.tab()
+
+    expect(dialog.contains(document.activeElement)).toBe(true)
+  })
+
+  it('closes on Escape like Cancel and returns focus to Upload (AC-4.4)', async () => {
+    const { user, services } = await uploadFileWithWarnings()
+
+    await user.keyboard('{Escape}')
+
+    await waitFor(() => {
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    })
+    expect(screen.getByRole('button', { name: 'Upload' })).toHaveFocus()
+    await expect(services.runs.listRuns()).resolves.toEqual([])
   })
 })

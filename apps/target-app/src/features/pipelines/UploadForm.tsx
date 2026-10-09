@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label'
 import { checkUpload } from './check-upload'
 import type { Pipeline } from './pipelines'
 import type { ValidationIssue, ValidationResult } from './validation'
+import { WarningsDialog } from './WarningsDialog'
 
 type UploadState =
   | { kind: 'idle' }
@@ -28,6 +29,7 @@ export function UploadForm({ pipeline }: { pipeline: Pipeline }) {
   const [fileError, setFileError] = useState<string | null>(null)
   const [state, setState] = useState<UploadState>({ kind: 'idle' })
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const uploadButtonRef = useRef<HTMLButtonElement>(null)
 
   const createRun = useMutation({
     mutationFn: ({ fileName, result }: CheckedFile) =>
@@ -112,7 +114,12 @@ export function UploadForm({ pipeline }: { pipeline: Pipeline }) {
           )}
         </div>
         <div>
-          <Button type="submit" disabled={isBusy} data-testid="upload-submit">
+          <Button
+            ref={uploadButtonRef}
+            type="submit"
+            disabled={isBusy}
+            data-testid="upload-submit"
+          >
             {isBusy ? 'Uploading…' : 'Upload'}
           </Button>
         </div>
@@ -122,6 +129,22 @@ export function UploadForm({ pipeline }: { pipeline: Pipeline }) {
         <Alert variant="destructive">
           <AlertDescription>Upload failed. Try again.</AlertDescription>
         </Alert>
+      )}
+
+      {state.kind === 'reviewing' && (
+        <WarningsDialog
+          open
+          fileName={state.fileName}
+          warnings={state.result.warnings}
+          isRunning={createRun.isPending}
+          returnFocusRef={uploadButtonRef}
+          onCancel={() => {
+            setState({ kind: 'idle' })
+          }}
+          onRunAnyway={() => {
+            createRun.mutate(state)
+          }}
+        />
       )}
 
       {state.kind === 'rejected' && (
