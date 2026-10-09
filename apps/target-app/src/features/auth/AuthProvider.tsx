@@ -19,12 +19,12 @@ export function AuthProvider({
   const value = useMemo<AuthContextValue>(
     () => ({
       user,
-      async signIn(credentials) {
+      signIn: async (credentials) => {
         const signedInUser = await service.signIn(credentials)
         writeSession(storage, signedInUser)
         setUser(signedInUser)
       },
-      signOut() {
+      signOut: () => {
         clearSession(storage)
         setUser(null)
       },

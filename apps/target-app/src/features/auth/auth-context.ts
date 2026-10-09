@@ -3,8 +3,8 @@ import type { Credentials, User } from '@/api/auth'
 
 export interface AuthContextValue {
   user: User | null
-  signIn(credentials: Credentials): Promise<void>
-  signOut(): void
+  signIn: (credentials: Credentials) => Promise<void>
+  signOut: () => void
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)
