@@ -35,3 +35,6 @@ PRD.md
 
 # Mutation experiment builds
 experiments/variants
+
+# Agent run evidence (reports, screenshots, traces)
+apps/orchestrator/runs

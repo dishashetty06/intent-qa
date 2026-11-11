@@ -1,0 +1,9 @@
+{
+  "id": "S6",
+  "goal": "Sign in as analyst@example.com with the password {{password}}. Upload the file customers-errors.csv to the Customer Import pipeline. The upload must be rejected. Then open the run history and make sure that it has no runs.",
+  "expectedOutcomes": [
+    "The file was rejected",
+    "Missing required column \"signup_date\"",
+    "No runs yet"
+  ]
+}

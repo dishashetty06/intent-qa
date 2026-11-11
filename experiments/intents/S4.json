@@ -1,0 +1,12 @@
+{
+  "id": "S4",
+  "goal": "Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page lists the required columns of the Customer Import pipeline and of the Sales Transactions pipeline.",
+  "expectedOutcomes": [
+    "customer_id",
+    "signup_date",
+    "order_id",
+    "amount",
+    "currency",
+    "order_date"
+  ]
+}
