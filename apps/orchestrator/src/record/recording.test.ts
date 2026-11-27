@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { recordRun, savedReportSchema, type SavedReport } from './recording.ts'
+import {
+  recordingSchema,
+  recordRun,
+  savedReportSchema,
+  type SavedReport,
+} from './recording.ts'
 
 const LOGIN = [
   '- textbox "Email" [ref=e13]',
@@ -48,6 +53,7 @@ describe('recordRun', () => {
       recording: {
         id: 'S9',
         goal: 'Sign in and open an upload page.',
+        expectedOutcomes: ['Welcome'],
         startPath: '/',
         source: { run: 'run-1', model: 'openai/gpt-oss-20b' },
         steps: [
@@ -134,5 +140,28 @@ describe('savedReportSchema', () => {
   it('reads a saved report and ignores extra fields', () => {
     const saved = { ...report(), usage: { totalTokens: 10 }, durationMs: 5 }
     expect(savedReportSchema.parse(saved)).toEqual(report())
+  })
+})
+
+describe('recordingSchema', () => {
+  it('reads back a recording written as JSON', () => {
+    const result = recordRun(report(), 'run-1')
+    if (!result.ok) {
+      throw new Error(result.error)
+    }
+    const json: unknown = JSON.parse(JSON.stringify(result.recording))
+    expect(recordingSchema.parse(json)).toEqual(result.recording)
+  })
+
+  it('rejects a step with a role that a step cannot act on', () => {
+    const result = recordingSchema.safeParse({
+      id: 'S9',
+      goal: 'Open the page.',
+      expectedOutcomes: ['Welcome'],
+      startPath: '/',
+      source: { run: 'run-1', model: 'm' },
+      steps: [{ type: 'click', target: { role: 'heading', name: 'Runs' } }],
+    })
+    expect(result.success).toBe(false)
   })
 })

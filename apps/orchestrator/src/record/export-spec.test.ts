@@ -9,6 +9,7 @@ function recording(steps: Recording['steps']): Recording {
   return {
     id: 'S9',
     goal: 'Sign in and upload a file.',
+    expectedOutcomes: ['Welcome'],
     startPath: '/',
     source: { run: 'run-1', model: 'openai/gpt-oss-20b' },
     steps,

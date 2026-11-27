@@ -1,14 +1,15 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { basename, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
-import { toPlaywrightSpec } from '../record/export-spec.ts'
 import { recordRun, savedReportSchema } from '../record/recording.ts'
+import { saveRecording } from '../record/save.ts'
 
 // Turns passed agent runs into Playwright tests that need no model:
 //   pnpm agent:record --run apps/orchestrator/runs/<run folder> [--run ...]
 // Each test goes to apps/baseline-e2e/recorded/<scenario>.spec.ts, where the
-// baseline runner runs it as the agent-recorded suite.
+// baseline runner runs it as the agent-recorded suite. The recording itself
+// goes next to it as <scenario>.json, for `pnpm agent:heal`.
 
 const USAGE =
   'Usage: pnpm agent:record --run <run folder> [--run <run folder> ...] [--out-dir <folder>]'
@@ -47,12 +48,6 @@ try {
   process.exit(EXIT_USAGE)
 }
 
-// A path such as "../../target-app/fixtures/", as a URL relative to the spec.
-const fixturesPath = relative(outDir, FIXTURES_DIR)
-  .replaceAll('\\', '/')
-  .replace(/\/?$/, '/')
-
-mkdirSync(outDir, { recursive: true })
 let failures = 0
 
 for (const run of runs) {
@@ -67,10 +62,9 @@ for (const run of runs) {
       throw new Error(result.error)
     }
     const { recording } = result
-    const file = join(outDir, `${recording.id}.spec.ts`)
-    writeFileSync(file, toPlaywrightSpec(recording, { fixturesPath }))
+    const files = saveRecording(recording, outDir, FIXTURES_DIR)
     console.log(
-      `${name}: recorded ${String(recording.steps.length)} steps -> ${relative(startDir, file)}`,
+      `${name}: recorded ${String(recording.steps.length)} steps -> ${relative(startDir, files.spec)}`,
     )
   } catch (error) {
     failures += 1
