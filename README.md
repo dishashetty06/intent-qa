@@ -50,6 +50,22 @@ The orchestrator runs TypeScript directly with Node's built-in type stripping, s
 | `pnpm format`       | Rewrites files with Prettier                 |
 | `pnpm build`        | Production build of the dashboard and target |
 
+## Dashboard
+
+The dashboard starts test runs and shows each step live: what the replay or the agent did, the agent's reason, the tokens used and a screenshot of the page. Start the orchestrator and the dashboard, then open http://localhost:5180:
+
+```sh
+pnpm dev:orchestrator
+pnpm dev:dashboard
+```
+
+It runs two kinds of test against any app URL:
+
+- **Replay a recorded test.** This needs no model and uses no tokens. When a step fails and `LLM_API_KEY` is set, the agent takes over from that step (see [Self-Heal](#self-heal)).
+- **Run the agent.** You pick a scenario from `experiments/intents/` or write a goal and expected outcomes. This needs `LLM_API_KEY` and uses model tokens.
+
+One run goes at a time. The orchestrator sends the events to the browser as server-sent events (`GET /api/runs/<id>/events`), so it needs no extra service. Evidence goes to `apps/orchestrator/runs/`, the same as the command-line runs.
+
 ## Baseline E2E Suites
 
 The baseline suites test the target app the traditional way, with hand-written Playwright tests. The same eight scenarios run twice: once with legacy CSS and XPath selectors, and once with Playwright's recommended role and label locators. [apps/baseline-e2e/LOCATORS.md](apps/baseline-e2e/LOCATORS.md) lists every locator and what it depends on.
