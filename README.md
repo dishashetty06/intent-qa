@@ -84,4 +84,18 @@ pnpm agent:record --run apps/orchestrator/runs/<run folder>
 
 The test goes to `apps/baseline-e2e/recorded/<scenario>.spec.ts`. `pnpm e2e:baseline` runs these tests as a third suite, `agent-recorded`, next to the two hand-written suites. They read `SECRET_PASSWORD` from the root `.env`, so the password is never in the file.
 
-The command checks each run against the current verdict rules first. A run that passed under older, looser rules is refused, with the reason.
+The command checks each run against the current verdict rules first. A run that passed under older, looser rules is refused, with the reason. Next to each test it saves the recording as `<scenario>.json`.
+
+## Self-Heal
+
+`agent:heal` runs a recording the cheap way first and calls the model only when it must:
+
+```sh
+pnpm agent:heal --url http://localhost:5181 --recording apps/baseline-e2e/recorded/S1.json
+```
+
+1. It replays the recorded steps with no model calls.
+2. When a step fails, for example because a label was reworded, the agent takes over on the page where the replay stopped. It sees which steps the replay did, and the outcomes that the replay already checked still count.
+3. When the agent passes, the steps that worked and the agent's new steps become a repaired test. It is saved in the run folder as `<scenario>.spec.ts` and `<scenario>.json`. Copy both to `apps/baseline-e2e/recorded/` to keep it.
+
+Without `LLM_API_KEY` the command only replays, and a failed step ends the run as BLOCKED. Evidence goes to `apps/orchestrator/runs/<time>-heal-<scenario>/`.
