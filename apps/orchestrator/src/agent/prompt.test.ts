@@ -88,6 +88,26 @@ describe('buildMessages', () => {
     )
   })
 
+  it('lists replayed steps before the agent takes over', () => {
+    const user = userMessage({
+      ...INPUT,
+      replayedSteps: [
+        'fill textbox "Email" -> FAILED: Timeout 5000ms exceeded.',
+      ],
+      history: [
+        {
+          thought: 'The field is now called Email address.',
+          action: { type: 'fill', ref: 'e13', value: 'analyst@example.com' },
+          result: { ok: true, message: 'Filled e13.' },
+        },
+      ],
+    })
+
+    expect(user).toContain(
+      'It stopped when a step failed, so continue from the current page:\n1. (replayed) fill textbox "Email" -> FAILED: Timeout 5000ms exceeded.\n2. fill e13 with "analyst@example.com" -> OK: Filled e13.',
+    )
+  })
+
   it('asks again after an invalid reply, naming the problem', () => {
     const user = userMessage({ ...INPUT, invalidReply: 'click needs a ref' })
 
