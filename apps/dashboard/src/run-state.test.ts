@@ -5,6 +5,7 @@ import {
   EMPTY_RUN,
   isRunning,
   outcomesOf,
+  runStartedAt,
   takeoverAt,
   tokensSoFar,
 } from './run-state.ts'
@@ -91,5 +92,17 @@ describe('run state', () => {
     expect(takeoverAt(steps)).toBe(2)
     expect(takeoverAt(steps.slice(0, 2))).toBe(-1)
     expect(takeoverAt(steps.slice(2))).toBe(-1)
+  })
+})
+
+describe('runStartedAt', () => {
+  it('reads the UTC start time from a run id', () => {
+    expect(runStartedAt('2026-11-27T17-15-00-S5')?.toISOString()).toBe(
+      '2026-11-27T17:15:00.000Z',
+    )
+    expect(runStartedAt('2026-11-27T17-11-28-heal-S2')?.getUTCMinutes()).toBe(
+      11,
+    )
+    expect(runStartedAt('S5')).toBeNull()
   })
 })

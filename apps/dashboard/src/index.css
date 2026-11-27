@@ -522,3 +522,60 @@ h3 {
   color: var(--muted);
   margin-top: 6px;
 }
+
+/* Past runs */
+
+.past {
+  margin-top: 20px;
+}
+
+.past ul {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.past-run {
+  width: 100%;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.past-run.selected {
+  border-color: var(--accent);
+}
+
+.past-run small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.past-run .badge {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  min-width: 66px;
+  text-align: center;
+}
+
+.link {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 8px 0 0;
+  cursor: pointer;
+}

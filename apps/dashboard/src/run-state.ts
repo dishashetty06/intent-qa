@@ -78,3 +78,18 @@ export function outcomesOf(state: RunState): OutcomeState[] {
     }))
   )
 }
+
+/**
+ * When a run started, from its id: run ids begin with the UTC time, as in
+ * 2026-11-27T17-15-00-S5. Returns null for any other id.
+ */
+export function runStartedAt(id: string): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2})-(\d{2})-(\d{2})/.exec(id)
+  if (match === null) {
+    return null
+  }
+  const [year, month, day, hour, minute, second] = match
+    .slice(1)
+    .map(Number) as [number, number, number, number, number, number]
+  return new Date(Date.UTC(year, month - 1, day, hour, minute, second))
+}

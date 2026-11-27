@@ -60,6 +60,17 @@ export interface RecordingChoice extends Choice {
   steps: number
 }
 
+/** A finished run saved in apps/orchestrator/runs. */
+export interface RunSummary {
+  id: string
+  kind: RunInfo['kind']
+  scenario: string
+  verdict: Verdict
+  tokens: number
+  durationMs: number
+  targetUrl: string
+}
+
 export type StartRequest =
   | {
       kind: 'intent'
@@ -87,6 +98,7 @@ export const api = {
   intents: () => fetch('/api/intents').then((r) => json<Choice[]>(r)),
   recordings: () =>
     fetch('/api/recordings').then((r) => json<RecordingChoice[]>(r)),
+  history: () => fetch('/api/runs').then((r) => json<RunSummary[]>(r)),
   start: (request: StartRequest) =>
     fetch('/api/runs', {
       method: 'POST',
