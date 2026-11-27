@@ -9,6 +9,7 @@
     "agent:run": "node --env-file-if-exists=../../.env src/cli/run-intent.ts",
     "agent:record": "node src/cli/record-run.ts",
     "agent:heal": "node --env-file-if-exists=../../.env src/cli/heal-run.ts",
+    "agent:measure": "node --env-file-if-exists=../../.env src/cli/measure-run.ts",
     "typecheck": "tsc",
     "test": "vitest run"
   },
