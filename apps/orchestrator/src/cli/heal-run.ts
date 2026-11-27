@@ -3,8 +3,8 @@ import { join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { chromium } from 'playwright'
-import { loadAgentConfig, secretsFromEnv } from '../agent/agent-config.ts'
-import { createOpenAiCompatibleModel, type ChatModel } from '../agent/llm.ts'
+import { secretsFromEnv } from '../agent/agent-config.ts'
+import { modelFromEnv } from '../agent/model-from-env.ts'
 import type { RunStep } from '../agent/loop.ts'
 import { describeAction } from '../agent/prompt.ts'
 import { replayWithHeal } from '../record/heal.ts'
@@ -85,20 +85,8 @@ try {
 }
 
 // The model is only needed when a replayed step fails.
-let model: ChatModel | null = null
-let modelName = 'none'
-try {
-  const config = loadAgentConfig()
-  modelName = config.model
-  model = createOpenAiCompatibleModel({
-    baseUrl: config.baseUrl,
-    apiKey: config.apiKey,
-    model: config.model,
-    ...(config.reasoningEffort
-      ? { reasoningEffort: config.reasoningEffort }
-      : {}),
-  })
-} catch {
+const named = modelFromEnv()
+if (named === null) {
   console.log('No model is set (LLM_API_KEY), so this run only replays.\n')
 }
 
@@ -126,9 +114,9 @@ try {
     },
     screenshotDir: outDir,
     onStep: printReplayStep,
-    model,
+    model: named?.model ?? null,
     run: runName,
-    modelName,
+    modelName: named?.name ?? 'none',
     onAgentStep: printAgentStep,
   })
 
