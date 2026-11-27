@@ -161,6 +161,41 @@ describe('RunService', () => {
     expect(service.activeRun).toBeNull()
   })
 
+  it('shows a finished run again after a restart', async () => {
+    const first = new RunService(options)
+    const started = first.start({
+      kind: 'recording',
+      targetUrl,
+      recordingId: 'S9',
+    })
+    if (!started.ok) throw new Error(started.error)
+    await first.waitFor(started.id)
+
+    // A new service, as after restarting the orchestrator.
+    const restarted = new RunService(options)
+    expect(restarted.history()).toEqual([
+      expect.objectContaining({
+        id: started.id,
+        kind: 'recording',
+        verdict: 'PASS',
+        targetUrl,
+      }),
+    ])
+    const seen = await events(restarted, started.id)
+    expect(seen.map((event) => event.type)).toEqual([
+      'started',
+      'step',
+      'step',
+      'step',
+      'finished',
+    ])
+    expect(restarted.info(started.id)).toMatchObject({
+      goal: INTENT.goal,
+      model: 'none',
+    })
+    expect(restarted.folder(started.id)).toBe(join(root, 'runs', started.id))
+  })
+
   it('heals a failed replay with the agent and names the healed test', async () => {
     const model = scriptedModel([
       click('button "Sign in"'),

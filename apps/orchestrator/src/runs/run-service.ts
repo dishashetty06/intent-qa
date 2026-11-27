@@ -13,6 +13,7 @@ import { replayWithHeal } from '../record/heal.ts'
 import type { ReplayStep } from '../record/replay.ts'
 import { loadRecording, saveRecording } from '../record/save.ts'
 import { describeAgentStep } from './describe-step.ts'
+import { listSavedRuns, loadSavedRun, type RunSummary } from './saved-run.ts'
 
 /** What the dashboard asks for. */
 export type RunRequest =
@@ -276,13 +277,20 @@ export class RunService {
     return { ok: true, id }
   }
 
+  /** Finished runs saved in the runs folder, newest first. */
+  history(): RunSummary[] {
+    return listSavedRuns(this.options.runsDir, (scenario) =>
+      this.goalOf(scenario),
+    )
+  }
+
   info(id: string): RunInfo | null {
-    return this.runs.get(id)?.info ?? null
+    return this.record(id)?.info ?? null
   }
 
   /** The folder that holds a run's evidence, such as its screenshots. */
   folder(id: string): string | null {
-    return this.runs.get(id)?.dir ?? null
+    return this.record(id)?.dir ?? null
   }
 
   /**
@@ -290,7 +298,7 @@ export class RunService {
    * run, or a function that stops listening.
    */
   subscribe(id: string, listener: RunListener): (() => void) | null {
-    const record = this.runs.get(id)
+    const record = this.record(id)
     if (record === undefined) {
       return null
     }
@@ -319,6 +327,43 @@ export class RunService {
       }
       record.listeners.add(listener)
     })
+  }
+
+  /** A run of this session, or a finished run read from its folder. */
+  private record(id: string): RunRecord | undefined {
+    const live = this.runs.get(id)
+    if (live !== undefined) {
+      return live
+    }
+    const saved = loadSavedRun(this.options.runsDir, id, (scenario) =>
+      this.goalOf(scenario),
+    )
+    if (saved === null) {
+      return undefined
+    }
+    const record: RunRecord = {
+      info: saved.info,
+      dir: join(this.options.runsDir, id),
+      events: saved.events,
+      listeners: new Set(),
+      done: true,
+    }
+    this.runs.set(id, record)
+    return record
+  }
+
+  /** The goal of a scenario, for old replay reports that did not save it. */
+  private goalOf(scenario: string): {
+    goal: string
+    expectedOutcomes: string[]
+  } {
+    const known =
+      this.recordings().find((choice) => choice.id === scenario) ??
+      this.intents().find((choice) => choice.id === scenario)
+    return {
+      goal: known?.goal ?? `Recorded test ${scenario}`,
+      expectedOutcomes: known?.expectedOutcomes ?? [],
+    }
   }
 
   private emit(record: RunRecord, event: RunEvent): void {
@@ -432,7 +477,17 @@ export class RunService {
     })
     writeFileSync(
       join(record.dir, 'report.json'),
-      JSON.stringify(report, null, 2),
+      JSON.stringify(
+        {
+          ...report,
+          targetUrl: record.info.targetUrl,
+          model: record.info.model,
+          goal: recording.goal,
+          expectedOutcomes: recording.expectedOutcomes,
+        },
+        null,
+        2,
+      ),
     )
     let healed: string | null = null
     if (report.healed !== null) {

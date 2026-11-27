@@ -121,7 +121,20 @@ try {
   })
 
   await context.tracing.stop({ path: join(outDir, 'trace.zip') })
-  writeFileSync(join(outDir, 'report.json'), JSON.stringify(report, null, 2))
+  writeFileSync(
+    join(outDir, 'report.json'),
+    JSON.stringify(
+      {
+        ...report,
+        targetUrl: url,
+        model: named?.name ?? 'none',
+        goal: recording.goal,
+        expectedOutcomes: recording.expectedOutcomes,
+      },
+      null,
+      2,
+    ),
+  )
 
   console.log(`\n${report.verdict} (${report.mode}): ${report.reason}`)
   console.log(
