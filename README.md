@@ -99,3 +99,13 @@ pnpm agent:heal --url http://localhost:5181 --recording apps/baseline-e2e/record
 3. When the agent passes, the steps that worked and the agent's new steps become a repaired test. It is saved in the run folder as `<scenario>.spec.ts` and `<scenario>.json`. Copy both to `apps/baseline-e2e/recorded/` to keep it.
 
 Without `LLM_API_KEY` the command only replays, and a failed step ends the run as BLOCKED. Evidence goes to `apps/orchestrator/runs/<time>-heal-<scenario>/`.
+
+## Observation Size
+
+`agent:measure` measures how many tokens the agent would need if it read the page as HTML instead of as the accessibility tree. It replays the recorded tests with no model calls and measures the page before each step:
+
+```sh
+pnpm agent:measure --url http://localhost:5181
+```
+
+It writes `observation-size.md` and `.json` to `experiments/results/observation-size/`. [The findings](experiments/results/observation-size/README.md) compare the original app with the variants.

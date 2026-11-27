@@ -43,4 +43,5 @@ The variants build from the committed `HEAD`. Commit changes to the target app o
 
 - [results/baseline-findings.md](results/baseline-findings.md) compares the results with the predictions in `apps/baseline-e2e/LOCATORS.md`.
 - [results/baseline-summary.md](results/baseline-summary.md) has the tables. `baseline-summary.csv` has the same data for analysis.
+- [results/observation-size/](results/observation-size/README.md) compares the tokens of the page as HTML and as the accessibility tree.
 - `results/baseline/` has the raw Playwright JSON report of each variant.
