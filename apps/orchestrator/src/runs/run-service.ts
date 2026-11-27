@@ -7,12 +7,12 @@ import { loadIntentFile, type IntentFile } from '../agent/intent-file.ts'
 import type { NamedModel } from '../agent/model-from-env.ts'
 import { runIntent, type RunStep } from '../agent/loop.ts'
 import type { SettleOptions } from '../agent/observer.ts'
-import { describeAction } from '../agent/prompt.ts'
 import type { Secrets } from '../agent/secrets.ts'
 import type { Verdict } from '../agent/verdict.ts'
 import { replayWithHeal } from '../record/heal.ts'
 import type { ReplayStep } from '../record/replay.ts'
 import { loadRecording, saveRecording } from '../record/save.ts'
+import { describeAgentStep } from './describe-step.ts'
 
 /** What the dashboard asks for. */
 export type RunRequest =
@@ -125,7 +125,7 @@ function agentStep(step: RunStep): StepEvent {
   return {
     source: 'agent',
     index: step.index,
-    description: describeAction(step.action),
+    description: describeAgentStep(step.action, step.snapshot),
     ok: step.result.ok,
     message: step.result.message,
     thought: step.thought,

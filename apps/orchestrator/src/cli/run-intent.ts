@@ -10,8 +10,8 @@ import {
 } from '../agent/intent-file.ts'
 import { createOpenAiCompatibleModel } from '../agent/llm.ts'
 import { runIntent, type RunStep } from '../agent/loop.ts'
-import { describeAction } from '../agent/prompt.ts'
 import { parseRunArgs, USAGE, type IntentSource } from './run-args.ts'
+import { describeAgentStep } from '../runs/describe-step.ts'
 
 // Runs one test against a target URL and saves the evidence. The test is an
 // intent file or a query typed on the command line:
@@ -38,7 +38,7 @@ function timestamp(): string {
 function printStep(step: RunStep): void {
   const status = step.result.ok ? 'OK' : 'FAILED'
   console.log(
-    `${String(step.index)}. ${describeAction(step.action)} -> ${status}: ${step.result.message} (${String(step.usage.totalTokens)} tokens)`,
+    `${String(step.index)}. ${describeAgentStep(step.action, step.snapshot)} -> ${status}: ${step.result.message} (${String(step.usage.totalTokens)} tokens)`,
   )
   console.log(`   thought: ${step.thought}`)
 }

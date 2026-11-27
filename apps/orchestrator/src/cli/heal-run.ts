@@ -6,10 +6,10 @@ import { chromium } from 'playwright'
 import { secretsFromEnv } from '../agent/agent-config.ts'
 import { modelFromEnv } from '../agent/model-from-env.ts'
 import type { RunStep } from '../agent/loop.ts'
-import { describeAction } from '../agent/prompt.ts'
 import { replayWithHeal } from '../record/heal.ts'
 import type { ReplayStep } from '../record/replay.ts'
 import { loadRecording, saveRecording } from '../record/save.ts'
+import { describeAgentStep } from '../runs/describe-step.ts'
 
 // Runs a recorded test. It replays the steps with no model calls. When a step
 // fails, the agent takes over from that step and the repaired test is saved:
@@ -50,7 +50,7 @@ function printReplayStep(step: ReplayStep): void {
 function printAgentStep(step: RunStep): void {
   const status = step.result.ok ? 'OK' : 'FAILED'
   console.log(
-    `agent ${String(step.index)}. ${describeAction(step.action)} -> ${status}: ${step.result.message} (${String(step.usage.totalTokens)} tokens)`,
+    `agent ${String(step.index)}. ${describeAgentStep(step.action, step.snapshot)} -> ${status}: ${step.result.message} (${String(step.usage.totalTokens)} tokens)`,
   )
   console.log(`   thought: ${step.thought}`)
 }
