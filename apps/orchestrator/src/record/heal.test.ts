@@ -128,6 +128,25 @@ describe('replay and self-heal', () => {
     expect(replay.steps).toHaveLength(3)
   })
 
+  it('calls beforeStep on the page before each step', async () => {
+    await serve('Sign in')
+    const seen: string[] = []
+
+    await replayRecording({
+      ...options(null),
+      beforeStep: async (index) => {
+        seen.push(`${String(index)}:${await page.inputValue('#email')}`)
+      },
+    })
+
+    expect(seen).toEqual([
+      '1:',
+      '2:ana@example.com',
+      '3:ana@example.com',
+      '4:ana@example.com',
+    ])
+  })
+
   it('lets the agent take over from the failed step and heals the recording', async () => {
     await serve('Log in')
     const model = scriptedModel([

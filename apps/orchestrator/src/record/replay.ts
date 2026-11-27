@@ -29,6 +29,8 @@ export interface ReplayOptions {
   /** When set, a screenshot of each replayed step is saved here. */
   screenshotDir?: string
   onStep?: (step: ReplayStep) => void
+  /** Called on the settled page before each step, with its 1-based index. */
+  beforeStep?: (index: number) => Promise<void>
 }
 
 export interface ReplayStep {
@@ -138,6 +140,7 @@ export async function replayRecording(
 
   for (const [position, step] of recording.steps.entries()) {
     const index = position + 1
+    await options.beforeStep?.(index)
     const stepStarted = Date.now()
     const outcome = await execute(
       page,
