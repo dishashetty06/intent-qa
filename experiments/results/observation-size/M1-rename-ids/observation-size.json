@@ -1,0 +1,843 @@
+{
+  "targetUrl": "http://localhost:5194",
+  "scenarios": [
+    {
+      "id": "S1",
+      "goal": "Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page opens and shows the signed-in user.",
+      "states": [
+        {
+          "label": "before step 1: fill textbox \"Email\"",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 4829,
+              "tokens": 1211
+            },
+            "cleanedHtml": {
+              "chars": 4347,
+              "tokens": 1074
+            },
+            "tree": {
+              "chars": 424,
+              "tokens": 132
+            },
+            "text": {
+              "chars": 59,
+              "tokens": 15
+            }
+          }
+        },
+        {
+          "label": "before step 2: fill textbox \"Password\"",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 4848,
+              "tokens": 1216
+            },
+            "cleanedHtml": {
+              "chars": 4366,
+              "tokens": 1079
+            },
+            "tree": {
+              "chars": 454,
+              "tokens": 139
+            },
+            "text": {
+              "chars": 59,
+              "tokens": 15
+            }
+          }
+        },
+        {
+          "label": "before step 3: click button \"Sign in\"",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 4861,
+              "tokens": 1221
+            },
+            "cleanedHtml": {
+              "chars": 4379,
+              "tokens": 1084
+            },
+            "tree": {
+              "chars": 469,
+              "tokens": 144
+            },
+            "text": {
+              "chars": 59,
+              "tokens": 15
+            }
+          }
+        },
+        {
+          "label": "before step 4: click link \"Upload data\" (number 1)",
+          "url": "http://localhost:5194/pipelines",
+          "sizes": {
+            "html": {
+              "chars": 8814,
+              "tokens": 2429
+            },
+            "cleanedHtml": {
+              "chars": 8330,
+              "tokens": 2293
+            },
+            "tree": {
+              "chars": 2987,
+              "tokens": 804
+            },
+            "text": {
+              "chars": 615,
+              "tokens": 152
+            }
+          }
+        },
+        {
+          "label": "before step 5: click link \"Back to Pipelines\"",
+          "url": "http://localhost:5194/pipelines/customer-import/upload",
+          "sizes": {
+            "html": {
+              "chars": 5065,
+              "tokens": 1320
+            },
+            "cleanedHtml": {
+              "chars": 4560,
+              "tokens": 1180
+            },
+            "tree": {
+              "chars": 1000,
+              "tokens": 303
+            },
+            "text": {
+              "chars": 170,
+              "tokens": 44
+            }
+          }
+        },
+        {
+          "label": "before step 6: see \"Choose a pipeline to upload data into.\"",
+          "url": "http://localhost:5194/pipelines",
+          "sizes": {
+            "html": {
+              "chars": 8814,
+              "tokens": 2429
+            },
+            "cleanedHtml": {
+              "chars": 8330,
+              "tokens": 2293
+            },
+            "tree": {
+              "chars": 3036,
+              "tokens": 804
+            },
+            "text": {
+              "chars": 615,
+              "tokens": 152
+            }
+          }
+        },
+        {
+          "label": "before step 7: see \"analyst@example.com\"",
+          "url": "http://localhost:5194/pipelines",
+          "sizes": {
+            "html": {
+              "chars": 8814,
+              "tokens": 2429
+            },
+            "cleanedHtml": {
+              "chars": 8330,
+              "tokens": 2293
+            },
+            "tree": {
+              "chars": 3036,
+              "tokens": 804
+            },
+            "text": {
+              "chars": 615,
+              "tokens": 152
+            }
+          }
+        },
+        {
+          "label": "after the last step",
+          "url": "http://localhost:5194/pipelines",
+          "sizes": {
+            "html": {
+              "chars": 8814,
+              "tokens": 2429
+            },
+            "cleanedHtml": {
+              "chars": 8330,
+              "tokens": 2293
+            },
+            "tree": {
+              "chars": 3036,
+              "tokens": 804
+            },
+            "text": {
+              "chars": 615,
+              "tokens": 152
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "goal": "Sign in as analyst@example.com with the wrong password not-the-password. The sign-in must fail with an error, and the login page must stay open.",
+      "states": [
+        {
+          "label": "before step 1: fill textbox \"Email\"",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 4829,
+              "tokens": 1211
+            },
+            "cleanedHtml": {
+              "chars": 4347,
+              "tokens": 1074
+            },
+            "tree": {
+              "chars": 424,
+              "tokens": 132
+            },
+            "text": {
+              "chars": 59,
+              "tokens": 15
+            }
+          }
+        },
+        {
+          "label": "before step 2: click button \"Sign in\"",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 4848,
+              "tokens": 1216
+            },
+            "cleanedHtml": {
+              "chars": 4366,
+              "tokens": 1079
+            },
+            "tree": {
+              "chars": 454,
+              "tokens": 139
+            },
+            "text": {
+              "chars": 59,
+              "tokens": 15
+            }
+          }
+        },
+        {
+          "label": "before step 3: fill textbox \"Password\"",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 4994,
+              "tokens": 1249
+            },
+            "cleanedHtml": {
+              "chars": 4512,
+              "tokens": 1112
+            },
+            "tree": {
+              "chars": 516,
+              "tokens": 154
+            },
+            "text": {
+              "chars": 82,
+              "tokens": 19
+            }
+          }
+        },
+        {
+          "label": "before step 4: click button \"Sign in\"",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 5010,
+              "tokens": 1253
+            },
+            "cleanedHtml": {
+              "chars": 4528,
+              "tokens": 1116
+            },
+            "tree": {
+              "chars": 534,
+              "tokens": 158
+            },
+            "text": {
+              "chars": 82,
+              "tokens": 19
+            }
+          }
+        },
+        {
+          "label": "before step 5: see \"Invalid email or password\"",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 5582,
+              "tokens": 1443
+            },
+            "cleanedHtml": {
+              "chars": 5100,
+              "tokens": 1306
+            },
+            "tree": {
+              "chars": 543,
+              "tokens": 161
+            },
+            "text": {
+              "chars": 85,
+              "tokens": 20
+            }
+          }
+        },
+        {
+          "label": "before step 6: see \"Sign in to Pipeline Console.\"",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 5582,
+              "tokens": 1443
+            },
+            "cleanedHtml": {
+              "chars": 5100,
+              "tokens": 1306
+            },
+            "tree": {
+              "chars": 543,
+              "tokens": 161
+            },
+            "text": {
+              "chars": 85,
+              "tokens": 20
+            }
+          }
+        },
+        {
+          "label": "after the last step",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 5582,
+              "tokens": 1443
+            },
+            "cleanedHtml": {
+              "chars": 5100,
+              "tokens": 1306
+            },
+            "tree": {
+              "chars": 543,
+              "tokens": 161
+            },
+            "text": {
+              "chars": 85,
+              "tokens": 20
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "goal": "Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page lists the required columns of the Customer Import pipeline and of the Sales Transactions pipeline.",
+      "states": [
+        {
+          "label": "before step 1: fill textbox \"Email\"",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 4829,
+              "tokens": 1211
+            },
+            "cleanedHtml": {
+              "chars": 4347,
+              "tokens": 1074
+            },
+            "tree": {
+              "chars": 424,
+              "tokens": 132
+            },
+            "text": {
+              "chars": 59,
+              "tokens": 15
+            }
+          }
+        },
+        {
+          "label": "before step 2: fill textbox \"Password\"",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 4848,
+              "tokens": 1216
+            },
+            "cleanedHtml": {
+              "chars": 4366,
+              "tokens": 1079
+            },
+            "tree": {
+              "chars": 454,
+              "tokens": 139
+            },
+            "text": {
+              "chars": 59,
+              "tokens": 15
+            }
+          }
+        },
+        {
+          "label": "before step 3: click button \"Sign in\"",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 4861,
+              "tokens": 1221
+            },
+            "cleanedHtml": {
+              "chars": 4379,
+              "tokens": 1084
+            },
+            "tree": {
+              "chars": 469,
+              "tokens": 144
+            },
+            "text": {
+              "chars": 59,
+              "tokens": 15
+            }
+          }
+        },
+        {
+          "label": "before step 4: see \"customer_id\"",
+          "url": "http://localhost:5194/pipelines",
+          "sizes": {
+            "html": {
+              "chars": 8814,
+              "tokens": 2429
+            },
+            "cleanedHtml": {
+              "chars": 8330,
+              "tokens": 2293
+            },
+            "tree": {
+              "chars": 2987,
+              "tokens": 804
+            },
+            "text": {
+              "chars": 615,
+              "tokens": 152
+            }
+          }
+        },
+        {
+          "label": "before step 5: see \"signup_date\"",
+          "url": "http://localhost:5194/pipelines",
+          "sizes": {
+            "html": {
+              "chars": 8814,
+              "tokens": 2429
+            },
+            "cleanedHtml": {
+              "chars": 8330,
+              "tokens": 2293
+            },
+            "tree": {
+              "chars": 2987,
+              "tokens": 804
+            },
+            "text": {
+              "chars": 615,
+              "tokens": 152
+            }
+          }
+        },
+        {
+          "label": "before step 6: see \"order_id\"",
+          "url": "http://localhost:5194/pipelines",
+          "sizes": {
+            "html": {
+              "chars": 8814,
+              "tokens": 2429
+            },
+            "cleanedHtml": {
+              "chars": 8330,
+              "tokens": 2293
+            },
+            "tree": {
+              "chars": 2987,
+              "tokens": 804
+            },
+            "text": {
+              "chars": 615,
+              "tokens": 152
+            }
+          }
+        },
+        {
+          "label": "before step 7: see \"amount\"",
+          "url": "http://localhost:5194/pipelines",
+          "sizes": {
+            "html": {
+              "chars": 8814,
+              "tokens": 2429
+            },
+            "cleanedHtml": {
+              "chars": 8330,
+              "tokens": 2293
+            },
+            "tree": {
+              "chars": 2987,
+              "tokens": 804
+            },
+            "text": {
+              "chars": 615,
+              "tokens": 152
+            }
+          }
+        },
+        {
+          "label": "before step 8: see \"currency\"",
+          "url": "http://localhost:5194/pipelines",
+          "sizes": {
+            "html": {
+              "chars": 8814,
+              "tokens": 2429
+            },
+            "cleanedHtml": {
+              "chars": 8330,
+              "tokens": 2293
+            },
+            "tree": {
+              "chars": 2987,
+              "tokens": 804
+            },
+            "text": {
+              "chars": 615,
+              "tokens": 152
+            }
+          }
+        },
+        {
+          "label": "before step 9: see \"order_date\"",
+          "url": "http://localhost:5194/pipelines",
+          "sizes": {
+            "html": {
+              "chars": 8814,
+              "tokens": 2429
+            },
+            "cleanedHtml": {
+              "chars": 8330,
+              "tokens": 2293
+            },
+            "tree": {
+              "chars": 2987,
+              "tokens": 804
+            },
+            "text": {
+              "chars": 615,
+              "tokens": 152
+            }
+          }
+        },
+        {
+          "label": "after the last step",
+          "url": "http://localhost:5194/pipelines",
+          "sizes": {
+            "html": {
+              "chars": 8814,
+              "tokens": 2429
+            },
+            "cleanedHtml": {
+              "chars": 8330,
+              "tokens": 2293
+            },
+            "tree": {
+              "chars": 2987,
+              "tokens": 804
+            },
+            "text": {
+              "chars": 615,
+              "tokens": 152
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "goal": "Sign in as analyst@example.com with the password {{password}}. Upload the file sales-warnings.csv to the Sales Transactions pipeline. Accept the warnings and run the pipeline anyway. Then open the run history and find the new run.",
+      "states": [
+        {
+          "label": "before step 1: fill textbox \"Email\"",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 4829,
+              "tokens": 1211
+            },
+            "cleanedHtml": {
+              "chars": 4347,
+              "tokens": 1074
+            },
+            "tree": {
+              "chars": 424,
+              "tokens": 132
+            },
+            "text": {
+              "chars": 59,
+              "tokens": 15
+            }
+          }
+        },
+        {
+          "label": "before step 2: fill textbox \"Password\"",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 4848,
+              "tokens": 1216
+            },
+            "cleanedHtml": {
+              "chars": 4366,
+              "tokens": 1079
+            },
+            "tree": {
+              "chars": 454,
+              "tokens": 139
+            },
+            "text": {
+              "chars": 59,
+              "tokens": 15
+            }
+          }
+        },
+        {
+          "label": "before step 3: click button \"Sign in\"",
+          "url": "http://localhost:5194/login",
+          "sizes": {
+            "html": {
+              "chars": 4861,
+              "tokens": 1221
+            },
+            "cleanedHtml": {
+              "chars": 4379,
+              "tokens": 1084
+            },
+            "tree": {
+              "chars": 469,
+              "tokens": 144
+            },
+            "text": {
+              "chars": 59,
+              "tokens": 15
+            }
+          }
+        },
+        {
+          "label": "before step 4: click link \"Upload data\" (number 2)",
+          "url": "http://localhost:5194/pipelines",
+          "sizes": {
+            "html": {
+              "chars": 8814,
+              "tokens": 2429
+            },
+            "cleanedHtml": {
+              "chars": 8330,
+              "tokens": 2293
+            },
+            "tree": {
+              "chars": 2987,
+              "tokens": 804
+            },
+            "text": {
+              "chars": 615,
+              "tokens": 152
+            }
+          }
+        },
+        {
+          "label": "before step 5: upload sales-warnings.csv with button \"CSV file\"",
+          "url": "http://localhost:5194/pipelines/sales-transactions/upload",
+          "sizes": {
+            "html": {
+              "chars": 5071,
+              "tokens": 1320
+            },
+            "cleanedHtml": {
+              "chars": 4563,
+              "tokens": 1180
+            },
+            "tree": {
+              "chars": 1003,
+              "tokens": 303
+            },
+            "text": {
+              "chars": 173,
+              "tokens": 44
+            }
+          }
+        },
+        {
+          "label": "before step 6: click button \"Upload\"",
+          "url": "http://localhost:5194/pipelines/sales-transactions/upload",
+          "sizes": {
+            "html": {
+              "chars": 5071,
+              "tokens": 1320
+            },
+            "cleanedHtml": {
+              "chars": 4563,
+              "tokens": 1180
+            },
+            "tree": {
+              "chars": 1003,
+              "tokens": 303
+            },
+            "text": {
+              "chars": 173,
+              "tokens": 44
+            }
+          }
+        },
+        {
+          "label": "before step 7: click button \"Run anyway\"",
+          "url": "http://localhost:5194/pipelines/sales-transactions/upload",
+          "sizes": {
+            "html": {
+              "chars": 10753,
+              "tokens": 2854
+            },
+            "cleanedHtml": {
+              "chars": 9386,
+              "tokens": 2478
+            },
+            "tree": {
+              "chars": 1578,
+              "tokens": 397
+            },
+            "text": {
+              "chars": 442,
+              "tokens": 119
+            }
+          }
+        },
+        {
+          "label": "before step 8: see \"Run succeeded with warnings\"",
+          "url": "http://localhost:5194/pipelines/sales-transactions/upload",
+          "sizes": {
+            "html": {
+              "chars": 6058,
+              "tokens": 1623
+            },
+            "cleanedHtml": {
+              "chars": 5541,
+              "tokens": 1482
+            },
+            "tree": {
+              "chars": 1354,
+              "tokens": 392
+            },
+            "text": {
+              "chars": 286,
+              "tokens": 68
+            }
+          }
+        },
+        {
+          "label": "before step 9: click link \"View runs\"",
+          "url": "http://localhost:5194/pipelines/sales-transactions/upload",
+          "sizes": {
+            "html": {
+              "chars": 6058,
+              "tokens": 1623
+            },
+            "cleanedHtml": {
+              "chars": 5541,
+              "tokens": 1482
+            },
+            "tree": {
+              "chars": 1354,
+              "tokens": 392
+            },
+            "text": {
+              "chars": 286,
+              "tokens": 68
+            }
+          }
+        },
+        {
+          "label": "before step 10: see \"History of pipeline runs, newest first.\"",
+          "url": "http://localhost:5194/runs",
+          "sizes": {
+            "html": {
+              "chars": 5026,
+              "tokens": 1388
+            },
+            "cleanedHtml": {
+              "chars": 4538,
+              "tokens": 1251
+            },
+            "tree": {
+              "chars": 1380,
+              "tokens": 399
+            },
+            "text": {
+              "chars": 262,
+              "tokens": 61
+            }
+          }
+        },
+        {
+          "label": "before step 11: see \"sales-warnings.csv\"",
+          "url": "http://localhost:5194/runs",
+          "sizes": {
+            "html": {
+              "chars": 5026,
+              "tokens": 1388
+            },
+            "cleanedHtml": {
+              "chars": 4538,
+              "tokens": 1251
+            },
+            "tree": {
+              "chars": 1380,
+              "tokens": 399
+            },
+            "text": {
+              "chars": 262,
+              "tokens": 61
+            }
+          }
+        },
+        {
+          "label": "after the last step",
+          "url": "http://localhost:5194/runs",
+          "sizes": {
+            "html": {
+              "chars": 5026,
+              "tokens": 1388
+            },
+            "cleanedHtml": {
+              "chars": 4538,
+              "tokens": 1251
+            },
+            "tree": {
+              "chars": 1380,
+              "tokens": 399
+            },
+            "text": {
+              "chars": 262,
+              "tokens": 61
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
