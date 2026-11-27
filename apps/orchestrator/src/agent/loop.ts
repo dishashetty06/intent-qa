@@ -39,6 +39,19 @@ export interface RunOptions {
   screenshotDir?: string
   /** Called after each step, for live logs. */
   onStep?: (step: RunStep) => void
+  /**
+   * Set when the agent takes over from a replay. The run starts on the page
+   * as the replay left it, instead of opening the target URL again.
+   */
+  handover?: Handover
+}
+
+/** What a replay did before the agent took over. */
+export interface Handover {
+  /** One line per replayed step, with its result, for the prompt. */
+  replayedSteps: string[]
+  /** The replay's asserts, so the checklist starts where the replay stopped. */
+  asserts: AssertRecord[]
 }
 
 /** One step of a run, as stored in the run log. */
@@ -108,7 +121,7 @@ export async function runIntent(options: RunOptions): Promise<RunReport> {
 
   const steps: RunStep[] = []
   const history: StepRecord[] = []
-  const asserts: AssertRecord[] = []
+  const asserts: AssertRecord[] = [...(options.handover?.asserts ?? [])]
   let usage: TokenUsage = NO_USAGE
   let finish: { verdict: 'PASS' | 'FAIL'; reason: string } | null = null
   let blockedReason: string | null = null
@@ -116,12 +129,14 @@ export async function runIntent(options: RunOptions): Promise<RunReport> {
   let invalidReply: string | undefined
 
   const settle = options.settle ?? DEFAULT_SETTLE
-  try {
-    await page.goto(targetUrl)
-    await waitForStablePage(page, settle)
-  } catch (error) {
-    // For example, the target app is not running.
-    blockedReason = `Cannot open ${targetUrl}: ${errorMessage(error).split('\n')[0] ?? ''}`
+  if (options.handover === undefined) {
+    try {
+      await page.goto(targetUrl)
+      await waitForStablePage(page, settle)
+    } catch (error) {
+      // For example, the target app is not running.
+      blockedReason = `Cannot open ${targetUrl}: ${errorMessage(error).split('\n')[0] ?? ''}`
+    }
   }
 
   while (finish === null && blockedReason === null) {
@@ -156,6 +171,7 @@ export async function runIntent(options: RunOptions): Promise<RunReport> {
           outcomes: evaluateChecklist(intent.expectedOutcomes, asserts),
           allowedFiles,
           history,
+          replayedSteps: options.handover?.replayedSteps ?? [],
           observation,
           invalidReply,
         }),

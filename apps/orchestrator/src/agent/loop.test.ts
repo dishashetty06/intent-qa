@@ -197,6 +197,26 @@ describe('runIntent', () => {
     })
   })
 
+  it('takes over from a replay on the current page', async () => {
+    await page.goto('http://app.test/where-the-replay-stopped')
+    const model = scriptedModel([finishPass])
+
+    const report = await run(model, {
+      handover: {
+        replayedSteps: ['click button "Sign in" -> OK: Clicked.'],
+        asserts: [{ text: 'Welcome', ok: true }],
+      },
+    })
+
+    // The replay already saw "Welcome", so the model may finish at once.
+    expect(report.verdict).toBe('PASS')
+    expect(model.prompts[0]).toContain('where-the-replay-stopped')
+    expect(model.prompts[0]).toContain(
+      '1. (replayed) click button "Sign in" -> OK: Clicked.',
+    )
+    expect(model.prompts[0]).toContain('[passed] Welcome')
+  })
+
   it('blocks a run that repeats the same action', async () => {
     const report = await run(scriptedModel([click('button "Sign in"')]))
 
