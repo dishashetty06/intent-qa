@@ -13,6 +13,7 @@ export default defineConfig([
     '**/dist',
     '**/coverage',
     'apps/baseline-e2e/results',
+    'apps/orchestrator/runs',
     'experiments/variants',
   ]),
 
