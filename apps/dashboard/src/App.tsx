@@ -12,6 +12,7 @@ import { applyEvent, EMPTY_RUN, isRunning, type RunState } from './run-state.ts'
 import { PastRuns } from './PastRuns.tsx'
 import { RunView } from './RunView.tsx'
 import { StartForm } from './StartForm.tsx'
+import { ThemeToggle } from './ThemeToggle.tsx'
 
 function App() {
   const [status, setStatus] = useState<Status | null>(null)
@@ -92,13 +93,16 @@ function App() {
           <h1>IntentQA</h1>
           <p>Plain-English tests, run live on the accessibility tree.</p>
         </div>
-        <span className={`pill ${status?.model ? 'on' : 'off'}`}>
-          {offline
-            ? 'Orchestrator offline'
-            : status === null
-              ? 'Connecting…'
-              : (status.model ?? 'No model: replay only')}
-        </span>
+        <div className="top-right">
+          <ThemeToggle />
+          <span className={`pill ${status?.model ? 'on' : 'off'}`}>
+            {offline
+              ? 'Orchestrator offline'
+              : status === null
+                ? 'Connecting…'
+                : (status.model ?? 'No model: replay only')}
+          </span>
+        </div>
       </header>
 
       {offline && (

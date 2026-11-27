@@ -21,8 +21,9 @@
   --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
 }
 
+/* Dark theme: follows the system unless the toggle picked one. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #111318;
     --panel: #1a1d24;
     --text: #e8eaef;
@@ -39,6 +40,29 @@
     --replay: #aab1bd;
     --replay-soft: #262a33;
   }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111318;
+  --panel: #1a1d24;
+  --text: #e8eaef;
+  --muted: #9aa1ad;
+  --line: #2c313b;
+  --accent: #8ea6ff;
+  --accent-soft: #232b45;
+  --pass: #6fd08c;
+  --pass-soft: #1c3324;
+  --fail: #ff8a80;
+  --fail-soft: #3a1f1d;
+  --blocked: #f2b45a;
+  --blocked-soft: #3a2d17;
+  --replay: #aab1bd;
+  --replay-soft: #262a33;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 * {
@@ -92,6 +116,24 @@ h3 {
   font-size: 0.85rem;
   border: 1px solid var(--line);
   background: var(--panel);
+  white-space: nowrap;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
   white-space: nowrap;
 }
 
@@ -268,9 +310,13 @@ h3 {
 }
 
 @media (prefers-color-scheme: dark) {
-  .primary {
+  :root:not([data-theme='light']) .primary {
     color: #10131a;
   }
+}
+
+:root[data-theme='dark'] .primary {
+  color: #10131a;
 }
 
 .primary:disabled {
