@@ -1,0 +1,288 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { createServer, type Server } from 'node:http'
+import type { AddressInfo } from 'node:net'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { chromium } from 'playwright'
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import {
+  assertText,
+  click,
+  fill,
+  finishPass,
+  scriptedModel,
+} from '../agent/test-helpers.ts'
+import type { Recording } from '../record/recording.ts'
+import {
+  RunService,
+  type RunEvent,
+  type RunServiceOptions,
+} from './run-service.ts'
+
+const PAGE = `<!doctype html>
+<title>Sign in</title>
+<main>
+  <label for="email">Email</label><input id="email">
+  <button onclick="document.getElementById('msg').textContent = 'Welcome'">Sign in</button>
+  <p id="msg"></p>
+</main>`
+
+const INTENT = {
+  id: 'S9',
+  goal: 'Sign in as ana@example.com.',
+  expectedOutcomes: ['Welcome'],
+}
+
+function recording(button: string): Recording {
+  return {
+    id: 'S9',
+    goal: INTENT.goal,
+    expectedOutcomes: ['Welcome'],
+    startPath: '/',
+    source: { run: 'run-1', model: 'test-model' },
+    steps: [
+      {
+        type: 'fill',
+        target: { role: 'textbox', name: 'Email' },
+        value: 'ana@example.com',
+      },
+      { type: 'click', target: { role: 'button', name: button } },
+      { type: 'assert', text: 'Welcome' },
+    ],
+  }
+}
+
+describe('RunService', () => {
+  let server: Server
+  let targetUrl: string
+  let root: string
+  let options: RunServiceOptions
+
+  beforeAll(async () => {
+    server = createServer((_request, response) => {
+      response.writeHead(200, { 'content-type': 'text/html' })
+      response.end(PAGE)
+    })
+    await new Promise<void>((resolve) => {
+      server.listen(0, '127.0.0.1', resolve)
+    })
+    targetUrl = `http://127.0.0.1:${String((server.address() as AddressInfo).port)}/`
+  })
+
+  afterAll(async () => {
+    await new Promise((resolve) => server.close(resolve))
+  })
+
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'run-service-'))
+    for (const dir of ['runs', 'intents', 'recorded', 'fixtures']) {
+      mkdirSync(join(root, dir))
+    }
+    writeFileSync(join(root, 'intents', 'S9.json'), JSON.stringify(INTENT))
+    writeFileSync(
+      join(root, 'recorded', 'S9.json'),
+      JSON.stringify(recording('Sign in')),
+    )
+    writeFileSync(
+      join(root, 'recorded', 'S10.json'),
+      JSON.stringify({ ...recording('Log in'), id: 'S10' }),
+    )
+    options = {
+      runsDir: join(root, 'runs'),
+      intentsDir: join(root, 'intents'),
+      recordingsDir: join(root, 'recorded'),
+      fixturesDir: join(root, 'fixtures'),
+      secrets: {},
+      model: null,
+      launchBrowser: () => chromium.launch(),
+      actionTimeoutMs: 500,
+      settle: { quietMs: 50, timeoutMs: 1_000, pollMs: 20 },
+      now: () => new Date('2026-11-27T10:00:00Z'),
+    }
+    return () => {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  async function events(service: RunService, id: string) {
+    await service.waitFor(id)
+    const seen: RunEvent[] = []
+    service.subscribe(id, (event) => seen.push(event))
+    return seen
+  }
+
+  it('lists the intents and recordings it offers', () => {
+    const service = new RunService(options)
+
+    expect(service.intents()).toEqual([INTENT])
+    expect(service.recordings().map((choice) => choice.id)).toEqual([
+      'S10',
+      'S9',
+    ])
+    expect(service.recordings()[1]).toMatchObject({ id: 'S9', steps: 3 })
+  })
+
+  it('replays a recording with no model and reports every step', async () => {
+    const service = new RunService(options)
+
+    const started = service.start({
+      kind: 'recording',
+      targetUrl,
+      recordingId: 'S9',
+    })
+
+    expect(started).toEqual({ ok: true, id: '2026-11-27T10-00-00-heal-S9' })
+    if (!started.ok) return
+    const seen = await events(service, started.id)
+    expect(seen.map((event) => event.type)).toEqual([
+      'started',
+      'step',
+      'step',
+      'step',
+      'finished',
+    ])
+    expect(seen[1]).toMatchObject({
+      type: 'step',
+      step: {
+        source: 'replay',
+        index: 1,
+        description: 'fill textbox "Email"',
+        ok: true,
+        screenshot: 'replay-01.png',
+      },
+    })
+    expect(seen.at(-1)).toMatchObject({
+      type: 'finished',
+      verdict: 'PASS',
+      tokens: 0,
+      outcomes: [{ text: 'Welcome', status: 'passed' }],
+      healed: null,
+    })
+    expect(service.activeRun).toBeNull()
+  })
+
+  it('heals a failed replay with the agent and names the healed test', async () => {
+    const model = scriptedModel([
+      click('button "Sign in"'),
+      assertText('Welcome'),
+      finishPass,
+    ])
+    const service = new RunService({
+      ...options,
+      model: { model, name: 'test-model' },
+    })
+
+    const started = service.start({
+      kind: 'recording',
+      targetUrl,
+      recordingId: 'S10',
+    })
+    if (!started.ok) throw new Error(started.error)
+    const seen = await events(service, started.id)
+
+    const steps = seen.flatMap((event) =>
+      event.type === 'step' ? [event.step] : [],
+    )
+    expect(steps.map((step) => `${step.source}:${String(step.ok)}`)).toEqual([
+      'replay:true',
+      'replay:false',
+      'agent:true',
+      'agent:true',
+      'agent:true',
+    ])
+    expect(steps[2]?.tokens).toBe(100)
+    expect(steps[2]?.thought).toBeTypeOf('string')
+    expect(seen.at(-1)).toMatchObject({
+      type: 'finished',
+      verdict: 'PASS',
+      healed: 'S10.spec.ts',
+    })
+  })
+
+  it('runs an intent with the agent', async () => {
+    const model = scriptedModel([
+      fill('textbox "Email"', 'ana@example.com'),
+      click('button "Sign in"'),
+      assertText('Welcome'),
+      finishPass,
+    ])
+    const service = new RunService({
+      ...options,
+      model: { model, name: 'test-model' },
+    })
+
+    const started = service.start({ kind: 'intent', targetUrl, intent: INTENT })
+    if (!started.ok) throw new Error(started.error)
+    const seen = await events(service, started.id)
+
+    expect(seen[0]).toMatchObject({
+      type: 'started',
+      run: { kind: 'intent', scenario: 'S9', model: 'test-model' },
+    })
+    expect(seen.at(-1)).toMatchObject({
+      type: 'finished',
+      verdict: 'PASS',
+      outcomes: [{ text: 'Welcome', status: 'passed' }],
+    })
+  })
+
+  it('refuses an intent when no model is set', () => {
+    const service = new RunService(options)
+
+    expect(
+      service.start({ kind: 'intent', targetUrl, intent: INTENT }),
+    ).toMatchObject({ ok: false, status: 400 })
+  })
+
+  it('refuses a second run while one is going', async () => {
+    const service = new RunService(options)
+    const first = service.start({
+      kind: 'recording',
+      targetUrl,
+      recordingId: 'S9',
+    })
+
+    expect(
+      service.start({ kind: 'recording', targetUrl, recordingId: 'S9' }),
+    ).toMatchObject({ ok: false, status: 409 })
+    if (first.ok) await service.waitFor(first.id)
+  })
+
+  it('refuses unknown recordings and bad input', () => {
+    const service = new RunService(options)
+
+    expect(
+      service.start({ kind: 'recording', targetUrl, recordingId: 'S404' }),
+    ).toMatchObject({ ok: false, status: 404 })
+    expect(
+      service.start({ kind: 'recording', targetUrl, recordingId: '../x' }),
+    ).toMatchObject({ ok: false, status: 400 })
+    expect(
+      service.start({
+        kind: 'recording',
+        targetUrl: 'not a url',
+        recordingId: 'S9',
+      }),
+    ).toMatchObject({ ok: false, status: 400 })
+  })
+
+  it('reports an error when the browser cannot start', async () => {
+    const service = new RunService({
+      ...options,
+      launchBrowser: () => Promise.reject(new Error('no browser')),
+    })
+
+    const started = service.start({
+      kind: 'recording',
+      targetUrl,
+      recordingId: 'S9',
+    })
+    if (!started.ok) throw new Error(started.error)
+
+    expect(await service.waitFor(started.id)).toEqual({
+      type: 'error',
+      message: 'no browser',
+    })
+    expect(service.activeRun).toBeNull()
+  })
+})
