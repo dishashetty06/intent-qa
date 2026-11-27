@@ -1,7 +1,16 @@
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { defineConfig, devices } from '@playwright/test'
 import type { LocatorStyleOptions } from './src/locator-style.ts'
 
 const PREVIEW_PORT = 5182
+
+// The agent-recorded suite reads secrets such as SECRET_PASSWORD from the root
+// .env, the same file that the agent uses.
+const ROOT_ENV = fileURLToPath(new URL('../../.env', import.meta.url))
+if (existsSync(ROOT_ENV)) {
+  process.loadEnvFile(ROOT_ENV)
+}
 
 // Set TARGET_URL to test an already running app, such as a mutated variant.
 // Without it, Playwright builds the target app and serves the production build.
@@ -33,6 +42,8 @@ export default defineConfig<LocatorStyleOptions>({
   projects: [
     { name: 'best-practice', use: { locatorStyle: 'best-practice' } },
     { name: 'legacy', use: { locatorStyle: 'legacy' } },
+    // Tests exported from passed agent runs by `pnpm agent:record`.
+    { name: 'agent-recorded', testDir: './recorded' },
   ],
 
   webServer: externalTargetUrl
