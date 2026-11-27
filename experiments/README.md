@@ -33,7 +33,7 @@ Run these commands from the repository root, in this order:
 
 ```sh
 pnpm experiment:variants   # build every variant (about 5 minutes)
-pnpm experiment:baseline   # run both baseline suites on every variant (about 10 minutes)
+pnpm experiment:baseline   # run the three suites on every variant (about 15 minutes)
 pnpm experiment:summary    # write results/baseline-summary.csv and .md
 ```
 

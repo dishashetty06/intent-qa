@@ -73,3 +73,15 @@ TARGET_URL=http://localhost:5181 pnpm e2e:baseline
 ```
 
 The JSON report goes to `apps/baseline-e2e/results/report.json`. Traces and screenshots of failed tests go to `apps/baseline-e2e/results/artifacts/`.
+
+## Record and Replay
+
+A passed agent run can become a normal Playwright test that needs no model. The test repeats the agent's steps and finds each element by its role and accessible name, which it reads from the snapshot that the agent saw:
+
+```sh
+pnpm agent:record --run apps/orchestrator/runs/<run folder>
+```
+
+The test goes to `apps/baseline-e2e/recorded/<scenario>.spec.ts`. `pnpm e2e:baseline` runs these tests as a third suite, `agent-recorded`, next to the two hand-written suites. They read `SECRET_PASSWORD` from the root `.env`, so the password is never in the file.
+
+The command checks each run against the current verdict rules first. A run that passed under older, looser rules is refused, with the reason.

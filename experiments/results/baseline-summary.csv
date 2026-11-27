@@ -1,4 +1,8 @@
 variant,suite,scenario,runs,passed,failed_step,error_kind,locator
+V0-original,agent-recorded,S1,3,3,,,
+V0-original,agent-recorded,S2,3,3,,,
+V0-original,agent-recorded,S4,3,3,,,
+V0-original,agent-recorded,S8,3,3,,,
 V0-original,best-practice,S1,3,3,,,
 V0-original,best-practice,S2,3,3,,,
 V0-original,best-practice,S3,3,3,,,
@@ -15,6 +19,10 @@ V0-original,legacy,S5,3,3,,,
 V0-original,legacy,S6,3,3,,,
 V0-original,legacy,S7,3,3,,,
 V0-original,legacy,S8,3,3,,,
+M1-rename-ids,agent-recorded,S1,1,1,,,
+M1-rename-ids,agent-recorded,S2,1,1,,,
+M1-rename-ids,agent-recorded,S4,1,1,,,
+M1-rename-ids,agent-recorded,S8,1,1,,,
 M1-rename-ids,best-practice,S1,1,1,,,
 M1-rename-ids,best-practice,S2,1,1,,,
 M1-rename-ids,best-practice,S3,1,1,,,
@@ -31,6 +39,10 @@ M1-rename-ids,legacy,S5,1,0,sign in as the analyst,action: element not found,loc
 M1-rename-ids,legacy,S6,1,0,sign in as the analyst,action: element not found,locator('#login-email')
 M1-rename-ids,legacy,S7,1,0,sign in as the analyst,action: element not found,locator('#login-email')
 M1-rename-ids,legacy,S8,1,0,sign in as the analyst,action: element not found,locator('#login-email')
+M2-restyle,agent-recorded,S1,1,1,,,
+M2-restyle,agent-recorded,S2,1,1,,,
+M2-restyle,agent-recorded,S4,1,1,,,
+M2-restyle,agent-recorded,S8,1,1,,,
 M2-restyle,best-practice,S1,1,1,,,
 M2-restyle,best-practice,S2,1,1,,,
 M2-restyle,best-practice,S3,1,1,,,
@@ -47,6 +59,10 @@ M2-restyle,legacy,S5,1,1,,,
 M2-restyle,legacy,S6,1,0,find no run in Runs,assertion: element not found,locator('main div.mt-6 > p')
 M2-restyle,legacy,S7,1,0,find no run in Runs,assertion: element not found,locator('main div.mt-6 > p')
 M2-restyle,legacy,S8,1,1,,,
+M3-reorder-dom,agent-recorded,S1,1,1,,,
+M3-reorder-dom,agent-recorded,S2,1,1,,,
+M3-reorder-dom,agent-recorded,S4,1,1,,,
+M3-reorder-dom,agent-recorded,S8,1,1,,,
 M3-reorder-dom,best-practice,S1,1,1,,,
 M3-reorder-dom,best-practice,S2,1,1,,,
 M3-reorder-dom,best-practice,S3,1,1,,,
@@ -63,6 +79,10 @@ M3-reorder-dom,legacy,S5,1,0,open the Customer Import upload page,action: elemen
 M3-reorder-dom,legacy,S6,1,0,open the Customer Import upload page,action: element not found,"locator('//h2[text()=""Customer Import""]/ancestor::li//a')"
 M3-reorder-dom,legacy,S7,1,0,open the Customer Import upload page,action: element not found,"locator('//h2[text()=""Customer Import""]/ancestor::li//a')"
 M3-reorder-dom,legacy,S8,1,0,open the Sales Transactions upload page,action: element not found,"locator('//h2[text()=""Sales Transactions""]/ancestor::li//a')"
+M4-retext,agent-recorded,S1,1,0,"fill textbox ""Email""",action: element not found,"getByRole('textbox', { name: 'Email', exact: true })"
+M4-retext,agent-recorded,S2,1,0,"fill textbox ""Email""",action: element not found,"getByRole('textbox', { name: 'Email', exact: true })"
+M4-retext,agent-recorded,S4,1,0,"fill textbox ""Email""",action: element not found,"getByRole('textbox', { name: 'Email', exact: true })"
+M4-retext,agent-recorded,S8,1,0,"fill textbox ""Email""",action: element not found,"getByRole('textbox', { name: 'Email', exact: true })"
 M4-retext,best-practice,S1,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
 M4-retext,best-practice,S2,1,0,sign in with a wrong password,action: element not found,"getByRole('button', { name: 'Sign in' })"
 M4-retext,best-practice,S3,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
@@ -79,6 +99,10 @@ M4-retext,legacy,S5,1,0,find the run in Runs,action: element not found,"locator(
 M4-retext,legacy,S6,1,1,,,
 M4-retext,legacy,S7,1,0,cancel,action: element not found,"locator('//button[text()=""Cancel""]')"
 M4-retext,legacy,S8,1,0,choose Run anyway,action: element not found,"locator('//button[text()=""Run anyway""]')"
+M5-release,agent-recorded,S1,1,0,"fill textbox ""Email""",action: element not found,"getByRole('textbox', { name: 'Email', exact: true })"
+M5-release,agent-recorded,S2,1,0,"fill textbox ""Email""",action: element not found,"getByRole('textbox', { name: 'Email', exact: true })"
+M5-release,agent-recorded,S4,1,0,"fill textbox ""Email""",action: element not found,"getByRole('textbox', { name: 'Email', exact: true })"
+M5-release,agent-recorded,S8,1,0,"fill textbox ""Email""",action: element not found,"getByRole('textbox', { name: 'Email', exact: true })"
 M5-release,best-practice,S1,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"
 M5-release,best-practice,S2,1,0,sign in with a wrong password,action: element not found,"getByRole('button', { name: 'Sign in' })"
 M5-release,best-practice,S3,1,0,sign in as the analyst,action: element not found,"getByRole('button', { name: 'Sign in' })"

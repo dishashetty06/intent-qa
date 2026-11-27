@@ -1,7 +1,7 @@
 {
   "config": {
     "argv": [
-      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\TCG\\AppData\\Local\\Author Software\\nvm\\installs\\v24.22.2\\node.exe",
       "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\node_modules\\@playwright\\test\\cli.js",
       "test",
       "--repeat-each=3"
@@ -48,6 +48,22 @@
         "id": "legacy",
         "name": "legacy",
         "testDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/results/artifacts",
+        "repeatEach": 3,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent-recorded",
+        "name": "agent-recorded",
+        "testDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/recorded",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -133,6 +149,44 @@
         "dependencies": [],
         "ignoreSnapshots": false,
         "__projectId": "legacy"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts",
+        "repeatEach": 3,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "agent-recorded",
+        "testDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded",
+        "snapshotDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:5190",
+          "actionTimeout": 5000,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "agent-recorded"
       }
     ],
     "quiet": false,
@@ -190,7 +244,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1318,
+                      "duration": 2181,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -198,22 +252,22 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 276
+                          "duration": 683
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 241
+                          "duration": 449
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 338
+                          "duration": 381
                         },
                         {
                           "title": "see the signed-in email in the header",
-                          "duration": 17
+                          "duration": 21
                         }
                       ],
-                      "startTime": "2026-10-09T14:26:38.078Z",
+                      "startTime": "2026-11-27T06:52:54.988Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -242,7 +296,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 976,
+                      "duration": 1037,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -250,18 +304,18 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 225
+                          "duration": 247
                         },
                         {
                           "title": "sign in with a wrong password",
-                          "duration": 206
+                          "duration": 209
                         },
                         {
                           "title": "see the error and stay on the login page",
-                          "duration": 354
+                          "duration": 371
                         }
                       ],
-                      "startTime": "2026-10-09T14:26:39.791Z",
+                      "startTime": "2026-11-27T06:52:57.487Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -290,7 +344,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1003,
+                      "duration": 1656,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -298,26 +352,26 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 190
+                          "duration": 252
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 186
+                          "duration": 613
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 356
+                          "duration": 400
                         },
                         {
                           "title": "sign out",
-                          "duration": 62
+                          "duration": 153
                         },
                         {
                           "title": "see the login page",
-                          "duration": 14
+                          "duration": 27
                         }
                       ],
-                      "startTime": "2026-10-09T14:26:40.787Z",
+                      "startTime": "2026-11-27T06:52:58.559Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -346,7 +400,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1136,
+                      "duration": 1242,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -354,11 +408,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 217
+                          "duration": 268
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 261
+                          "duration": 256
                         },
                         {
                           "title": "land on the Pipelines page",
@@ -366,10 +420,10 @@
                         },
                         {
                           "title": "see the signed-in email in the header",
-                          "duration": 19
+                          "duration": 26
                         }
                       ],
-                      "startTime": "2026-10-09T14:26:54.700Z",
+                      "startTime": "2026-11-27T06:53:12.492Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -398,7 +452,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 998,
+                      "duration": 1175,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -406,18 +460,18 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 220
+                          "duration": 263
                         },
                         {
                           "title": "sign in with a wrong password",
-                          "duration": 215
+                          "duration": 269
                         },
                         {
                           "title": "see the error and stay on the login page",
-                          "duration": 367
+                          "duration": 396
                         }
                       ],
-                      "startTime": "2026-10-09T14:26:56.090Z",
+                      "startTime": "2026-11-27T06:53:14.144Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -446,7 +500,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1017,
+                      "duration": 1585,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -454,26 +508,26 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 194
+                          "duration": 200
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 188
+                          "duration": 192
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 371
+                          "duration": 868
                         },
                         {
                           "title": "sign out",
-                          "duration": 50
+                          "duration": 132
                         },
                         {
                           "title": "see the login page",
-                          "duration": 26
+                          "duration": 12
                         }
                       ],
-                      "startTime": "2026-10-09T14:26:57.113Z",
+                      "startTime": "2026-11-27T06:53:15.358Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -502,7 +556,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1430,
+                      "duration": 1034,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -510,22 +564,22 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 331
+                          "duration": 186
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 324
+                          "duration": 204
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 376
+                          "duration": 359
                         },
                         {
                           "title": "see the signed-in email in the header",
-                          "duration": 15
+                          "duration": 19
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:10.266Z",
+                      "startTime": "2026-11-27T06:53:27.110Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -554,7 +608,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1024,
+                      "duration": 1207,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -562,18 +616,18 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 223
+                          "duration": 268
                         },
                         {
                           "title": "sign in with a wrong password",
-                          "duration": 190
+                          "duration": 322
                         },
                         {
                           "title": "see the error and stay on the login page",
-                          "duration": 364
+                          "duration": 408
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:12.023Z",
+                      "startTime": "2026-11-27T06:53:28.325Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -602,7 +656,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1327,
+                      "duration": 1295,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -610,26 +664,26 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 236
+                          "duration": 297
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 462
+                          "duration": 266
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 322
+                          "duration": 349
                         },
                         {
                           "title": "sign out",
-                          "duration": 96
+                          "duration": 85
                         },
                         {
                           "title": "see the login page",
-                          "duration": 32
+                          "duration": 19
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:13.091Z",
+                      "startTime": "2026-11-27T06:53:29.571Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -658,7 +712,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1522,
+                      "duration": 1162,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -666,22 +720,22 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 455
+                          "duration": 197
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 322
+                          "duration": 293
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 374
+                          "duration": 380
                         },
                         {
                           "title": "see the signed-in email in the header",
-                          "duration": 18
+                          "duration": 23
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:25.280Z",
+                      "startTime": "2026-11-27T06:53:41.152Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -710,7 +764,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1503,
+                      "duration": 955,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -718,18 +772,18 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 244
+                          "duration": 189
                         },
                         {
                           "title": "sign in with a wrong password",
-                          "duration": 227
+                          "duration": 203
                         },
                         {
                           "title": "see the error and stay on the login page",
-                          "duration": 799
+                          "duration": 374
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:27.041Z",
+                      "startTime": "2026-11-27T06:53:42.548Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -758,7 +812,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1245,
+                      "duration": 879,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -766,26 +820,26 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 299
+                          "duration": 162
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 278
+                          "duration": 156
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 350
+                          "duration": 349
                         },
                         {
                           "title": "sign out",
-                          "duration": 97
+                          "duration": 57
                         },
                         {
                           "title": "see the login page",
-                          "duration": 14
+                          "duration": 18
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:28.574Z",
+                      "startTime": "2026-11-27T06:53:43.531Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -814,7 +868,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1123,
+                      "duration": 1225,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -822,22 +876,22 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 224
+                          "duration": 227
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 223
+                          "duration": 236
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 354
+                          "duration": 437
                         },
                         {
                           "title": "see the signed-in email in the header",
-                          "duration": 18
+                          "duration": 21
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:39.681Z",
+                      "startTime": "2026-11-27T06:53:54.620Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -866,7 +920,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 964,
+                      "duration": 1130,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -874,18 +928,18 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 209
+                          "duration": 240
                         },
                         {
                           "title": "sign in with a wrong password",
-                          "duration": 198
+                          "duration": 228
                         },
                         {
                           "title": "see the error and stay on the login page",
-                          "duration": 369
+                          "duration": 398
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:41.047Z",
+                      "startTime": "2026-11-27T06:53:56.093Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -914,7 +968,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1122,
+                      "duration": 1103,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -922,26 +976,26 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 226
+                          "duration": 246
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 193
+                          "duration": 184
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 350
+                          "duration": 341
                         },
                         {
                           "title": "sign out",
-                          "duration": 83
+                          "duration": 79
                         },
                         {
                           "title": "see the login page",
-                          "duration": 30
+                          "duration": 17
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:42.036Z",
+                      "startTime": "2026-11-27T06:53:57.256Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -970,7 +1024,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1158,
+                      "duration": 1283,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -978,22 +1032,22 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 228
+                          "duration": 273
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 263
+                          "duration": 283
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 361
+                          "duration": 379
                         },
                         {
                           "title": "see the signed-in email in the header",
-                          "duration": 17
+                          "duration": 26
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:55.142Z",
+                      "startTime": "2026-11-27T06:54:09.870Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1022,7 +1076,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 993,
+                      "duration": 1369,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1030,18 +1084,18 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 205
+                          "duration": 272
                         },
                         {
                           "title": "sign in with a wrong password",
-                          "duration": 195
+                          "duration": 317
                         },
                         {
                           "title": "see the error and stay on the login page",
-                          "duration": 394
+                          "duration": 450
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:56.570Z",
+                      "startTime": "2026-11-27T06:54:11.537Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1070,7 +1124,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1038,
+                      "duration": 1444,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1078,26 +1132,26 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 214
+                          "duration": 263
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 201
+                          "duration": 242
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 360
+                          "duration": 371
                         },
                         {
                           "title": "sign out",
-                          "duration": 52
+                          "duration": 157
                         },
                         {
                           "title": "see the login page",
-                          "duration": 26
+                          "duration": 28
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:57.588Z",
+                      "startTime": "2026-11-27T06:54:12.941Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1143,7 +1197,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1558,
+                      "duration": 1603,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1151,26 +1205,26 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 209
+                          "duration": 526
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 176
+                          "duration": 231
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 872
+                          "duration": 360
                         },
                         {
                           "title": "see the required columns of Customer Import",
-                          "duration": 52
+                          "duration": 75
                         },
                         {
                           "title": "see the required columns of Sales Transactions",
-                          "duration": 61
+                          "duration": 79
                         }
                       ],
-                      "startTime": "2026-10-09T14:26:41.826Z",
+                      "startTime": "2026-11-27T06:53:00.272Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1199,7 +1253,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1668,
+                      "duration": 1362,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1207,26 +1261,26 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 212
+                          "duration": 146
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 209
+                          "duration": 159
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 871
+                          "duration": 836
                         },
                         {
                           "title": "see the required columns of Customer Import",
-                          "duration": 52
+                          "duration": 51
                         },
                         {
                           "title": "see the required columns of Sales Transactions",
-                          "duration": 57
+                          "duration": 47
                         }
                       ],
-                      "startTime": "2026-10-09T14:26:58.174Z",
+                      "startTime": "2026-11-27T06:53:16.997Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1255,7 +1309,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1559,
+                      "duration": 1295,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1263,26 +1317,26 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 234
+                          "duration": 231
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 184
+                          "duration": 233
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 842
+                          "duration": 372
                         },
                         {
                           "title": "see the required columns of Customer Import",
-                          "duration": 51
+                          "duration": 70
                         },
                         {
                           "title": "see the required columns of Sales Transactions",
-                          "duration": 54
+                          "duration": 80
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:14.476Z",
+                      "startTime": "2026-11-27T06:53:30.933Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1311,7 +1365,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1028,
+                      "duration": 895,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1319,26 +1373,26 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 191
+                          "duration": 151
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 170
+                          "duration": 162
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 378
+                          "duration": 343
                         },
                         {
                           "title": "see the required columns of Customer Import",
-                          "duration": 59
+                          "duration": 55
                         },
                         {
                           "title": "see the required columns of Sales Transactions",
                           "duration": 48
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:29.871Z",
+                      "startTime": "2026-11-27T06:53:44.436Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1367,7 +1421,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1509,
+                      "duration": 1255,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1375,26 +1429,26 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 201
+                          "duration": 237
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 227
+                          "duration": 244
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 631
+                          "duration": 399
                         },
                         {
                           "title": "see the required columns of Customer Import",
-                          "duration": 122
+                          "duration": 94
                         },
                         {
                           "title": "see the required columns of Sales Transactions",
-                          "duration": 104
+                          "duration": 96
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:43.210Z",
+                      "startTime": "2026-11-27T06:53:58.385Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1423,7 +1477,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1006,
+                      "duration": 1393,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1431,26 +1485,26 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 185
+                          "duration": 252
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 202
+                          "duration": 233
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 346
+                          "duration": 404
                         },
                         {
                           "title": "see the required columns of Customer Import",
-                          "duration": 43
+                          "duration": 67
                         },
                         {
                           "title": "see the required columns of Sales Transactions",
-                          "duration": 46
+                          "duration": 99
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:58.683Z",
+                      "startTime": "2026-11-27T06:54:14.429Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1496,7 +1550,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2517,
+                      "duration": 2578,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1504,34 +1558,34 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 248
+                          "duration": 230
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 200
+                          "duration": 212
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 340
+                          "duration": 847
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 81
+                          "duration": 87
                         },
                         {
                           "title": "upload the clean file",
-                          "duration": 206
+                          "duration": 129
                         },
                         {
                           "title": "see the success message",
-                          "duration": 297
+                          "duration": 375
                         },
                         {
                           "title": "find the run in Runs",
-                          "duration": 953
+                          "duration": 457
                         }
                       ],
-                      "startTime": "2026-10-09T14:26:43.419Z",
+                      "startTime": "2026-11-27T06:53:01.914Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1560,7 +1614,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2280,
+                      "duration": 1769,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1568,34 +1622,34 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 276
+                          "duration": 215
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 252
+                          "duration": 201
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 847
+                          "duration": 350
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 98
+                          "duration": 70
                         },
                         {
                           "title": "upload the file with errors",
-                          "duration": 145
+                          "duration": 130
                         },
                         {
                           "title": "see the rejection",
-                          "duration": 24
+                          "duration": 38
                         },
                         {
                           "title": "find no run in Runs",
-                          "duration": 403
+                          "duration": 562
                         }
                       ],
-                      "startTime": "2026-10-09T14:26:45.959Z",
+                      "startTime": "2026-11-27T06:53:04.529Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1624,7 +1678,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2438,
+                      "duration": 2030,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1632,38 +1686,38 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 184
+                          "duration": 185
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 169
+                          "duration": 193
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 852
+                          "duration": 343
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 91
+                          "duration": 89
                         },
                         {
                           "title": "upload the file with warnings",
-                          "duration": 222
+                          "duration": 231
                         },
                         {
                           "title": "see each warning with its row number",
-                          "duration": 82
+                          "duration": 79
                         },
                         {
                           "title": "cancel",
-                          "duration": 253
+                          "duration": 218
                         },
                         {
                           "title": "find no run in Runs",
-                          "duration": 406
+                          "duration": 495
                         }
                       ],
-                      "startTime": "2026-10-09T14:26:48.264Z",
+                      "startTime": "2026-11-27T06:53:06.343Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1692,7 +1746,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2692,
+                      "duration": 2487,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1700,38 +1754,38 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 179
+                          "duration": 245
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 179
+                          "duration": 258
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 893
+                          "duration": 406
                         },
                         {
                           "title": "open the Sales Transactions upload page",
-                          "duration": 82
+                          "duration": 98
                         },
                         {
                           "title": "upload the file with warnings",
-                          "duration": 181
+                          "duration": 135
                         },
                         {
                           "title": "choose Run anyway",
-                          "duration": 584
+                          "duration": 540
                         },
                         {
                           "title": "see the success message",
-                          "duration": 13
+                          "duration": 18
                         },
                         {
                           "title": "find the run in Runs",
-                          "duration": 401
+                          "duration": 474
                         }
                       ],
-                      "startTime": "2026-10-09T14:26:50.726Z",
+                      "startTime": "2026-11-27T06:53:08.415Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1760,7 +1814,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1925,
+                      "duration": 1762,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1768,34 +1822,34 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 202
+                          "duration": 176
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 211
+                          "duration": 198
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 351
+                          "duration": 337
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 66
+                          "duration": 53
                         },
                         {
                           "title": "upload the clean file",
-                          "duration": 111
+                          "duration": 84
                         },
                         {
                           "title": "see the success message",
-                          "duration": 352
+                          "duration": 337
                         },
                         {
                           "title": "find the run in Runs",
-                          "duration": 417
+                          "duration": 414
                         }
                       ],
-                      "startTime": "2026-10-09T14:26:59.880Z",
+                      "startTime": "2026-11-27T06:53:18.384Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1824,7 +1878,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2057,
+                      "duration": 1920,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1832,34 +1886,34 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 310
+                          "duration": 167
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 286
+                          "duration": 160
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 345
+                          "duration": 845
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 132
+                          "duration": 55
                         },
                         {
                           "title": "upload the file with errors",
-                          "duration": 142
+                          "duration": 68
                         },
                         {
                           "title": "see the rejection",
-                          "duration": 31
+                          "duration": 73
                         },
                         {
                           "title": "find no run in Runs",
-                          "duration": 474
+                          "duration": 398
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:01.825Z",
+                      "startTime": "2026-11-27T06:53:20.167Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1888,7 +1942,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2636,
+                      "duration": 1919,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1896,38 +1950,38 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 272
+                          "duration": 250
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 259
+                          "duration": 204
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 922
+                          "duration": 371
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 82
+                          "duration": 119
                         },
                         {
                           "title": "upload the file with warnings",
-                          "duration": 170
+                          "duration": 124
                         },
                         {
                           "title": "see each warning with its row number",
-                          "duration": 76
+                          "duration": 34
                         },
                         {
                           "title": "cancel",
-                          "duration": 226
+                          "duration": 270
                         },
                         {
                           "title": "find no run in Runs",
-                          "duration": 385
+                          "duration": 407
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:03.916Z",
+                      "startTime": "2026-11-27T06:53:22.108Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1956,7 +2010,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2485,
+                      "duration": 2030,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -1964,38 +2018,38 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 276
+                          "duration": 141
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 246
+                          "duration": 141
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 388
+                          "duration": 344
                         },
                         {
                           "title": "open the Sales Transactions upload page",
-                          "duration": 134
+                          "duration": 114
                         },
                         {
                           "title": "upload the file with warnings",
-                          "duration": 176
+                          "duration": 94
                         },
                         {
                           "title": "choose Run anyway",
-                          "duration": 560
+                          "duration": 603
                         },
                         {
                           "title": "see the success message",
-                          "duration": 32
+                          "duration": 13
                         },
                         {
                           "title": "find the run in Runs",
-                          "duration": 464
+                          "duration": 441
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:06.585Z",
+                      "startTime": "2026-11-27T06:53:24.041Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2024,7 +2078,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1878,
+                      "duration": 2005,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2032,34 +2086,34 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 186
+                          "duration": 224
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 208
+                          "duration": 244
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 351
+                          "duration": 349
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 66
+                          "duration": 77
                         },
                         {
                           "title": "upload the clean file",
-                          "duration": 102
+                          "duration": 108
                         },
                         {
                           "title": "see the success message",
-                          "duration": 365
+                          "duration": 379
                         },
                         {
                           "title": "find the run in Runs",
-                          "duration": 423
+                          "duration": 430
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:16.076Z",
+                      "startTime": "2026-11-27T06:53:32.283Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2088,7 +2142,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1485,
+                      "duration": 1474,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2096,34 +2150,34 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 181
+                          "duration": 183
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 182
+                          "duration": 181
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 349
+                          "duration": 339
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 68
+                          "duration": 70
                         },
                         {
                           "title": "upload the file with errors",
-                          "duration": 105
+                          "duration": 93
                         },
                         {
                           "title": "see the rejection",
-                          "duration": 25
+                          "duration": 26
                         },
                         {
                           "title": "find no run in Runs",
-                          "duration": 402
+                          "duration": 439
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:17.973Z",
+                      "startTime": "2026-11-27T06:53:34.316Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2152,7 +2206,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1823,
+                      "duration": 1610,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2160,38 +2214,38 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 245
+                          "duration": 170
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 169
+                          "duration": 164
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 372
+                          "duration": 343
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 77
+                          "duration": 51
                         },
                         {
                           "title": "upload the file with warnings",
-                          "duration": 113
+                          "duration": 84
                         },
                         {
                           "title": "see each warning with its row number",
-                          "duration": 32
+                          "duration": 66
                         },
                         {
                           "title": "cancel",
-                          "duration": 197
+                          "duration": 155
                         },
                         {
                           "title": "find no run in Runs",
-                          "duration": 390
+                          "duration": 426
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:19.495Z",
+                      "startTime": "2026-11-27T06:53:35.815Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2220,7 +2274,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2757,
+                      "duration": 2235,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2228,38 +2282,38 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 213
+                          "duration": 150
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 202
+                          "duration": 159
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 890
+                          "duration": 339
                         },
                         {
                           "title": "open the Sales Transactions upload page",
-                          "duration": 59
+                          "duration": 137
                         },
                         {
                           "title": "upload the file with warnings",
-                          "duration": 125
+                          "duration": 258
                         },
                         {
                           "title": "choose Run anyway",
-                          "duration": 627
+                          "duration": 565
                         },
                         {
                           "title": "see the success message",
-                          "duration": 12
+                          "duration": 19
                         },
                         {
                           "title": "find the run in Runs",
-                          "duration": 429
+                          "duration": 457
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:21.347Z",
+                      "startTime": "2026-11-27T06:53:37.454Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2288,7 +2342,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1909,
+                      "duration": 2041,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2296,34 +2350,34 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 181
+                          "duration": 203
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 210
+                          "duration": 221
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 356
+                          "duration": 364
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 65
+                          "duration": 96
                         },
                         {
                           "title": "upload the clean file",
-                          "duration": 112
+                          "duration": 133
                         },
                         {
                           "title": "see the success message",
-                          "duration": 353
+                          "duration": 380
                         },
                         {
                           "title": "find the run in Runs",
-                          "duration": 439
+                          "duration": 464
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:30.935Z",
+                      "startTime": "2026-11-27T06:53:45.370Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2352,7 +2406,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1508,
+                      "duration": 1581,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2360,34 +2414,34 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 207
+                          "duration": 178
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 181
+                          "duration": 173
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 345
+                          "duration": 369
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 48
+                          "duration": 111
                         },
                         {
                           "title": "upload the file with errors",
-                          "duration": 84
+                          "duration": 122
                         },
                         {
                           "title": "see the rejection",
-                          "duration": 26
+                          "duration": 31
                         },
                         {
                           "title": "find no run in Runs",
                           "duration": 398
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:32.870Z",
+                      "startTime": "2026-11-27T06:53:47.434Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2416,7 +2470,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1759,
+                      "duration": 1811,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2424,38 +2478,38 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 184
+                          "duration": 176
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 179
+                          "duration": 261
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 360
+                          "duration": 347
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 59
+                          "duration": 79
                         },
                         {
                           "title": "upload the file with warnings",
-                          "duration": 126
+                          "duration": 99
                         },
                         {
                           "title": "see each warning with its row number",
-                          "duration": 36
+                          "duration": 62
                         },
                         {
                           "title": "cancel",
-                          "duration": 182
+                          "duration": 188
                         },
                         {
                           "title": "find no run in Runs",
-                          "duration": 408
+                          "duration": 431
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:34.421Z",
+                      "startTime": "2026-11-27T06:53:49.036Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2484,7 +2538,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2197,
+                      "duration": 2114,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2492,38 +2546,38 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 196
+                          "duration": 155
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 163
+                          "duration": 138
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 356
+                          "duration": 349
                         },
                         {
                           "title": "open the Sales Transactions upload page",
-                          "duration": 102
+                          "duration": 61
                         },
                         {
                           "title": "upload the file with warnings",
-                          "duration": 89
+                          "duration": 127
                         },
                         {
                           "title": "choose Run anyway",
-                          "duration": 649
+                          "duration": 603
                         },
                         {
                           "title": "see the success message",
-                          "duration": 17
+                          "duration": 20
                         },
                         {
                           "title": "find the run in Runs",
-                          "duration": 435
+                          "duration": 464
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:36.200Z",
+                      "startTime": "2026-11-27T06:53:50.865Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2552,7 +2606,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2495,
+                      "duration": 2378,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2560,34 +2614,34 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 253
+                          "duration": 255
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 242
+                          "duration": 251
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 866
+                          "duration": 368
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 56
+                          "duration": 100
                         },
                         {
                           "title": "upload the clean file",
-                          "duration": 106
+                          "duration": 170
                         },
                         {
                           "title": "see the success message",
-                          "duration": 355
+                          "duration": 417
                         },
                         {
                           "title": "find the run in Runs",
-                          "duration": 420
+                          "duration": 538
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:44.793Z",
+                      "startTime": "2026-11-27T06:53:59.678Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2616,7 +2670,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1514,
+                      "duration": 1976,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2624,34 +2678,34 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 195
+                          "duration": 275
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 166
+                          "duration": 274
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 364
+                          "duration": 380
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 57
+                          "duration": 110
                         },
                         {
                           "title": "upload the file with errors",
-                          "duration": 101
+                          "duration": 125
                         },
                         {
                           "title": "see the rejection",
-                          "duration": 27
+                          "duration": 59
                         },
                         {
                           "title": "find no run in Runs",
-                          "duration": 427
+                          "duration": 487
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:47.316Z",
+                      "startTime": "2026-11-27T06:54:02.096Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2680,7 +2734,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2370,
+                      "duration": 2099,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2688,38 +2742,38 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 184
+                          "duration": 266
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 201
+                          "duration": 261
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 866
+                          "duration": 418
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 92
+                          "duration": 68
                         },
                         {
                           "title": "upload the file with warnings",
-                          "duration": 174
+                          "duration": 107
                         },
                         {
                           "title": "see each warning with its row number",
-                          "duration": 59
+                          "duration": 124
                         },
                         {
                           "title": "cancel",
-                          "duration": 190
+                          "duration": 216
                         },
                         {
                           "title": "find no run in Runs",
-                          "duration": 387
+                          "duration": 450
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:48.871Z",
+                      "startTime": "2026-11-27T06:54:04.108Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2748,7 +2802,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2390,
+                      "duration": 2290,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2756,38 +2810,38 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 217
+                          "duration": 231
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 255
+                          "duration": 217
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 361
+                          "duration": 360
                         },
                         {
                           "title": "open the Sales Transactions upload page",
-                          "duration": 106
+                          "duration": 73
                         },
                         {
                           "title": "upload the file with warnings",
-                          "duration": 199
+                          "duration": 217
                         },
                         {
                           "title": "choose Run anyway",
-                          "duration": 555
+                          "duration": 552
                         },
                         {
                           "title": "see the success message",
-                          "duration": 18
+                          "duration": 15
                         },
                         {
                           "title": "find the run in Runs",
-                          "duration": 453
+                          "duration": 448
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:51.268Z",
+                      "startTime": "2026-11-27T06:54:06.233Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2816,7 +2870,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2170,
+                      "duration": 2965,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2824,34 +2878,34 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 243
+                          "duration": 270
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 271
+                          "duration": 523
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 454
+                          "duration": 360
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 86
+                          "duration": 193
                         },
                         {
                           "title": "upload the clean file",
-                          "duration": 133
+                          "duration": 205
                         },
                         {
                           "title": "see the success message",
-                          "duration": 361
+                          "duration": 488
                         },
                         {
                           "title": "find the run in Runs",
-                          "duration": 442
+                          "duration": 601
                         }
                       ],
-                      "startTime": "2026-10-09T14:27:59.719Z",
+                      "startTime": "2026-11-27T06:54:15.890Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2880,7 +2934,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1604,
+                      "duration": 2069,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2888,34 +2942,34 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 222
+                          "duration": 263
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 182
+                          "duration": 241
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 363
+                          "duration": 380
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 89
+                          "duration": 115
                         },
                         {
                           "title": "upload the file with errors",
-                          "duration": 100
+                          "duration": 178
                         },
                         {
                           "title": "see the rejection",
-                          "duration": 35
+                          "duration": 37
                         },
                         {
                           "title": "find no run in Runs",
-                          "duration": 416
+                          "duration": 462
                         }
                       ],
-                      "startTime": "2026-10-09T14:28:01.908Z",
+                      "startTime": "2026-11-27T06:54:18.890Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2944,7 +2998,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2004,
+                      "duration": 2587,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2952,38 +3006,38 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 213
+                          "duration": 273
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 217
+                          "duration": 222
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 374
+                          "duration": 388
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 107
+                          "duration": 150
                         },
                         {
                           "title": "upload the file with warnings",
-                          "duration": 149
+                          "duration": 346
                         },
                         {
                           "title": "see each warning with its row number",
-                          "duration": 42
+                          "duration": 72
                         },
                         {
                           "title": "cancel",
-                          "duration": 196
+                          "duration": 304
                         },
                         {
                           "title": "find no run in Runs",
-                          "duration": 494
+                          "duration": 528
                         }
                       ],
-                      "startTime": "2026-10-09T14:28:03.548Z",
+                      "startTime": "2026-11-27T06:54:20.992Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3012,7 +3066,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2259,
+                      "duration": 2862,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -3020,38 +3074,38 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 236
+                          "duration": 273
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 204
+                          "duration": 337
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 351
+                          "duration": 377
                         },
                         {
                           "title": "open the Sales Transactions upload page",
-                          "duration": 62
+                          "duration": 154
                         },
                         {
                           "title": "upload the file with warnings",
-                          "duration": 152
+                          "duration": 286
                         },
                         {
                           "title": "choose Run anyway",
-                          "duration": 536
+                          "duration": 621
                         },
                         {
                           "title": "see the success message",
-                          "duration": 15
+                          "duration": 32
                         },
                         {
                           "title": "find the run in Runs",
-                          "duration": 450
+                          "duration": 491
                         }
                       ],
-                      "startTime": "2026-10-09T14:28:05.573Z",
+                      "startTime": "2026-11-27T06:54:23.617Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3067,13 +3121,945 @@
           ]
         }
       ]
+    },
+    {
+      "title": "..\\recorded\\S1.spec.ts",
+      "file": "../recorded/S1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1: Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page opens and shows the signed-in user.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1654,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 234
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 179
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 59
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 118
+                    },
+                    {
+                      "title": "click link \"Upload data\" (number 1)",
+                      "duration": 435
+                    },
+                    {
+                      "title": "click link \"Back to Pipelines\"",
+                      "duration": 113
+                    },
+                    {
+                      "title": "see \"Choose a pipeline to upload data into.\"",
+                      "duration": 39
+                    },
+                    {
+                      "title": "see \"analyst@example.com\"",
+                      "duration": 21
+                    }
+                  ],
+                  "startTime": "2026-11-27T06:54:28.770Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4bcc566808364be5f63a-3dd39a2131f1145bc98a",
+          "file": "../recorded/S1.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "S1: Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page opens and shows the signed-in user.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1536,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 212
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 156
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 49
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 119
+                    },
+                    {
+                      "title": "click link \"Upload data\" (number 1)",
+                      "duration": 423
+                    },
+                    {
+                      "title": "click link \"Back to Pipelines\"",
+                      "duration": 63
+                    },
+                    {
+                      "title": "see \"Choose a pipeline to upload data into.\"",
+                      "duration": 35
+                    },
+                    {
+                      "title": "see \"analyst@example.com\"",
+                      "duration": 17
+                    }
+                  ],
+                  "startTime": "2026-11-27T06:54:38.415Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4bcc566808364be5f63a-8ab788bec531db9de9c1",
+          "file": "../recorded/S1.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "S1: Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page opens and shows the signed-in user.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1755,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 250
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 168
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 167
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 174
+                    },
+                    {
+                      "title": "click link \"Upload data\" (number 1)",
+                      "duration": 466
+                    },
+                    {
+                      "title": "click link \"Back to Pipelines\"",
+                      "duration": 126
+                    },
+                    {
+                      "title": "see \"Choose a pipeline to upload data into.\"",
+                      "duration": 39
+                    },
+                    {
+                      "title": "see \"analyst@example.com\"",
+                      "duration": 20
+                    }
+                  ],
+                  "startTime": "2026-11-27T06:54:47.440Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4bcc566808364be5f63a-44e480ca0db376d67353",
+          "file": "../recorded/S1.spec.ts",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "..\\recorded\\S2.spec.ts",
+      "file": "../recorded/S2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S2: Sign in as analyst@example.com with the wrong password not-the-password. The sign-in must fail with an error, and the login page must stay open.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1467,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 212
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 162
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 181
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 83
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 105
+                    },
+                    {
+                      "title": "see \"Invalid email or password\"",
+                      "duration": 385
+                    },
+                    {
+                      "title": "see \"Sign in to Pipeline Console.\"",
+                      "duration": 23
+                    }
+                  ],
+                  "startTime": "2026-11-27T06:54:30.844Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "74fe19601381a89b9c11-e56e0b9205296205f4f0",
+          "file": "../recorded/S2.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "S2: Sign in as analyst@example.com with the wrong password not-the-password. The sign-in must fail with an error, and the login page must stay open.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1279,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 211
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 142
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 110
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 41
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 101
+                    },
+                    {
+                      "title": "see \"Invalid email or password\"",
+                      "duration": 373
+                    },
+                    {
+                      "title": "see \"Sign in to Pipeline Console.\"",
+                      "duration": 20
+                    }
+                  ],
+                  "startTime": "2026-11-27T06:54:40.305Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "74fe19601381a89b9c11-8a149c094e28fb5dfea8",
+          "file": "../recorded/S2.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "S2: Sign in as analyst@example.com with the wrong password not-the-password. The sign-in must fail with an error, and the login page must stay open.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1295,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 198
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 146
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 119
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 42
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 101
+                    },
+                    {
+                      "title": "see \"Invalid email or password\"",
+                      "duration": 392
+                    },
+                    {
+                      "title": "see \"Sign in to Pipeline Console.\"",
+                      "duration": 25
+                    }
+                  ],
+                  "startTime": "2026-11-27T06:54:49.521Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "74fe19601381a89b9c11-9b88ff7a85c381373731",
+          "file": "../recorded/S2.spec.ts",
+          "line": 6,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "..\\recorded\\S4.spec.ts",
+      "file": "../recorded/S4.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S4: Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page lists the required columns of the Customer Import pipeline and of the Sales Transactions pipeline.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1199,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 199
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 146
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 66
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 95
+                    },
+                    {
+                      "title": "see \"customer_id\"",
+                      "duration": 379
+                    },
+                    {
+                      "title": "see \"signup_date\"",
+                      "duration": 18
+                    },
+                    {
+                      "title": "see \"order_id\"",
+                      "duration": 18
+                    },
+                    {
+                      "title": "see \"amount\"",
+                      "duration": 18
+                    },
+                    {
+                      "title": "see \"currency\"",
+                      "duration": 17
+                    },
+                    {
+                      "title": "see \"order_date\"",
+                      "duration": 17
+                    }
+                  ],
+                  "startTime": "2026-11-27T06:54:32.369Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "89bd2ee82db1c5d89594-34f8688fa223fd077f12",
+          "file": "../recorded/S4.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "S4: Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page lists the required columns of the Customer Import pipeline and of the Sales Transactions pipeline.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1209,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 198
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 147
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 56
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 94
+                    },
+                    {
+                      "title": "see \"customer_id\"",
+                      "duration": 369
+                    },
+                    {
+                      "title": "see \"signup_date\"",
+                      "duration": 19
+                    },
+                    {
+                      "title": "see \"order_id\"",
+                      "duration": 22
+                    },
+                    {
+                      "title": "see \"amount\"",
+                      "duration": 21
+                    },
+                    {
+                      "title": "see \"currency\"",
+                      "duration": 18
+                    },
+                    {
+                      "title": "see \"order_date\"",
+                      "duration": 19
+                    }
+                  ],
+                  "startTime": "2026-11-27T06:54:41.632Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "89bd2ee82db1c5d89594-c3adecc97c03d3d1375a",
+          "file": "../recorded/S4.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "S4: Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page lists the required columns of the Customer Import pipeline and of the Sales Transactions pipeline.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1342,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 210
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 159
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 89
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 143
+                    },
+                    {
+                      "title": "see \"customer_id\"",
+                      "duration": 394
+                    },
+                    {
+                      "title": "see \"signup_date\"",
+                      "duration": 22
+                    },
+                    {
+                      "title": "see \"order_id\"",
+                      "duration": 20
+                    },
+                    {
+                      "title": "see \"amount\"",
+                      "duration": 22
+                    },
+                    {
+                      "title": "see \"currency\"",
+                      "duration": 20
+                    },
+                    {
+                      "title": "see \"order_date\"",
+                      "duration": 20
+                    }
+                  ],
+                  "startTime": "2026-11-27T06:54:50.866Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "89bd2ee82db1c5d89594-22f8c585ce4b68fdeb08",
+          "file": "../recorded/S4.spec.ts",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "..\\recorded\\S8.spec.ts",
+      "file": "../recorded/S8.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S8: Sign in as analyst@example.com with the password {{password}}. Upload the file sales-warnings.csv to the Sales Transactions pipeline. Accept the warnings and run the pipeline anyway. Then open the run history and find the new run.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3099,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 203
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 203
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 71
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 115
+                    },
+                    {
+                      "title": "click link \"Upload data\" (number 2)",
+                      "duration": 906
+                    },
+                    {
+                      "title": "upload sales-warnings.csv with button \"CSV file\"",
+                      "duration": 58
+                    },
+                    {
+                      "title": "click button \"Upload\"",
+                      "duration": 115
+                    },
+                    {
+                      "title": "click button \"Run anyway\"",
+                      "duration": 328
+                    },
+                    {
+                      "title": "see \"Run succeeded with warnings\"",
+                      "duration": 385
+                    },
+                    {
+                      "title": "click link \"View runs\"",
+                      "duration": 111
+                    },
+                    {
+                      "title": "see \"History of pipeline runs, newest first.\"",
+                      "duration": 18
+                    },
+                    {
+                      "title": "see \"sales-warnings.csv\"",
+                      "duration": 362
+                    }
+                  ],
+                  "startTime": "2026-11-27T06:54:33.619Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "13ec60cebabcdb4bdbc8-696dad49ffe0e8a9e8f7",
+          "file": "../recorded/S8.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "S8: Sign in as analyst@example.com with the password {{password}}. Upload the file sales-warnings.csv to the Sales Transactions pipeline. Accept the warnings and run the pipeline anyway. Then open the run history and find the new run.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2646,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 194
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 138
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 45
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 107
+                    },
+                    {
+                      "title": "click link \"Upload data\" (number 2)",
+                      "duration": 435
+                    },
+                    {
+                      "title": "upload sales-warnings.csv with button \"CSV file\"",
+                      "duration": 76
+                    },
+                    {
+                      "title": "click button \"Upload\"",
+                      "duration": 126
+                    },
+                    {
+                      "title": "click button \"Run anyway\"",
+                      "duration": 365
+                    },
+                    {
+                      "title": "see \"Run succeeded with warnings\"",
+                      "duration": 370
+                    },
+                    {
+                      "title": "click link \"View runs\"",
+                      "duration": 161
+                    },
+                    {
+                      "title": "see \"History of pipeline runs, newest first.\"",
+                      "duration": 19
+                    },
+                    {
+                      "title": "see \"sales-warnings.csv\"",
+                      "duration": 354
+                    }
+                  ],
+                  "startTime": "2026-11-27T06:54:42.881Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "13ec60cebabcdb4bdbc8-1c79fca6204b21e2f1ba",
+          "file": "../recorded/S8.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "S8: Sign in as analyst@example.com with the password {{password}}. Upload the file sales-warnings.csv to the Sales Transactions pipeline. Accept the warnings and run the pipeline anyway. Then open the run history and find the new run.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3010,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 197
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 182
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 93
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 204
+                    },
+                    {
+                      "title": "click link \"Upload data\" (number 2)",
+                      "duration": 387
+                    },
+                    {
+                      "title": "upload sales-warnings.csv with button \"CSV file\"",
+                      "duration": 42
+                    },
+                    {
+                      "title": "click button \"Upload\"",
+                      "duration": 133
+                    },
+                    {
+                      "title": "click button \"Run anyway\"",
+                      "duration": 283
+                    },
+                    {
+                      "title": "see \"Run succeeded with warnings\"",
+                      "duration": 405
+                    },
+                    {
+                      "title": "click link \"View runs\"",
+                      "duration": 405
+                    },
+                    {
+                      "title": "see \"History of pipeline runs, newest first.\"",
+                      "duration": 21
+                    },
+                    {
+                      "title": "see \"sales-warnings.csv\"",
+                      "duration": 299
+                    }
+                  ],
+                  "startTime": "2026-11-27T06:54:52.260Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "13ec60cebabcdb4bdbc8-9a3442dbd3398d590bc4",
+          "file": "../recorded/S8.spec.ts",
+          "line": 22,
+          "column": 1
+        }
+      ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-10-09T14:26:37.043Z",
-    "duration": 91146.51100000001,
-    "expected": 48,
+    "startTime": "2026-11-27T06:52:53.203Z",
+    "duration": 126514.84,
+    "expected": 60,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
