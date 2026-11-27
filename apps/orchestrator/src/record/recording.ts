@@ -1,6 +1,10 @@
 import { z } from 'zod'
 import { decideVerdict } from '../agent/verdict.ts'
-import { ACTIONABLE_ROLES, targetOf } from './snapshot-target.ts'
+import {
+  ACTIONABLE_ROLES,
+  describeTarget,
+  targetOf,
+} from './snapshot-target.ts'
 
 const targetSchema = z.strictObject({
   role: z.enum(ACTIONABLE_ROLES),
@@ -25,6 +29,20 @@ const recordedStepSchema = z.discriminatedUnion('type', [
 ])
 
 export type RecordedStep = z.infer<typeof recordedStepSchema>
+
+/** One line for a step, such as `fill textbox "Email"`. Values stay out. */
+export function describeStep(step: RecordedStep): string {
+  switch (step.type) {
+    case 'click':
+      return `click ${describeTarget(step.target)}`
+    case 'fill':
+      return `fill ${describeTarget(step.target)}`
+    case 'upload':
+      return `upload ${step.file} with ${describeTarget(step.target)}`
+    case 'assert':
+      return `see "${step.text}"`
+  }
+}
 
 /**
  * A passed agent run, reduced to the steps that a script can repeat. It is

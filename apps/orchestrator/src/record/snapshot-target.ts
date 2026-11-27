@@ -1,3 +1,5 @@
+import type { Locator, Page } from 'playwright'
+
 /**
  * Roles that a recorded step may act on. Each is a role that Playwright's
  * `getByRole` accepts.
@@ -32,6 +34,21 @@ export interface ElementTarget {
    * Set only when the name is not unique, as Playwright's code generator does.
    */
   nth?: number
+}
+
+/** For example `link "Upload data" (number 2)`. */
+export function describeTarget({ role, name, nth }: ElementTarget): string {
+  const position = nth === undefined ? '' : ` (number ${String(nth + 1)})`
+  return `${role} "${name}"${position}`
+}
+
+/** Finds a recorded element again, as the exported Playwright test does. */
+export function locatorFor(
+  page: Page,
+  { role, name, nth }: ElementTarget,
+): Locator {
+  const locator = page.getByRole(role, { name, exact: true })
+  return nth === undefined ? locator : locator.nth(nth)
 }
 
 export type TargetResult =
