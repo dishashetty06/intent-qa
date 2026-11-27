@@ -7,5 +7,7 @@ export default defineConfig({
   server: {
     port: 5180,
     strictPort: true,
+    // The orchestrator (pnpm dev:orchestrator). Same origin, so no CORS.
+    proxy: { '/api': 'http://127.0.0.1:3100' },
   },
 })
