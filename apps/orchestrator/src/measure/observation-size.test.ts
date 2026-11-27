@@ -5,6 +5,7 @@ import {
   measurePage,
   ratioToTree,
   sizeOf,
+  sizeReport,
   summarize,
   type PageSizes,
 } from './observation-size.ts'
@@ -67,6 +68,30 @@ describe('summarize', () => {
     const summary = summarize([])
     expect(summary.meanTokens.tree).toBe(0)
     expect(ratioToTree(summary, 'html')).toBe(0)
+  })
+})
+
+describe('sizeReport', () => {
+  it('has a row per scenario and a row for all of them', () => {
+    const state = (tree: number) => ({
+      label: 'before step 1',
+      url: 'http://app.test/',
+      sizes: sizes({ html: tree * 10, cleanedHtml: tree * 4, tree, text: 1 }),
+    })
+    const report = sizeReport(
+      [
+        { id: 'S1', goal: 'a', states: [state(100), state(300)] },
+        { id: 'S2', goal: 'b', states: [state(200)] },
+      ],
+      'http://app.test/',
+    )
+
+    expect(report).toContain('| S1 | 2 | 2000 | 800 | 200 | 1 | 10× | 4× |')
+    expect(report).toContain('| S2 | 1 | 2000 | 800 | 200 | 1 | 10× | 4× |')
+    expect(report).toContain(
+      '| **All** | 3 | 2000 | 800 | 200 | 1 | 10× | 4× |',
+    )
+    expect(report).toContain('600 tree tokens, against 6000')
   })
 })
 

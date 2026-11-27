@@ -82,3 +82,84 @@ export function ratioToTree(summary: SizeSummary, view: View): number {
     ? 0
     : Math.round((summary.totalTokens[view] / tree) * 10) / 10
 }
+
+/** One page state that the agent would observe, for example before step 3. */
+export interface MeasuredState {
+  /** For example `before step 3: click button "Sign in"`, or `after the last step`. */
+  label: string
+  url: string
+  sizes: PageSizes
+}
+
+export interface ScenarioSizes {
+  id: string
+  goal: string
+  states: MeasuredState[]
+}
+
+const VIEW_HEADINGS: Record<View, string> = {
+  html: 'Full HTML',
+  cleanedHtml: 'Cleaned HTML',
+  tree: 'Accessibility tree',
+  text: 'Visible text',
+}
+
+function row(cells: readonly (string | number)[]): string {
+  return `| ${cells.map(String).join(' | ')} |`
+}
+
+function summaryRow(name: string, summary: SizeSummary): string {
+  return row([
+    name,
+    summary.states,
+    ...VIEWS.map((view) => summary.meanTokens[view]),
+    `${String(ratioToTree(summary, 'html'))}×`,
+    `${String(ratioToTree(summary, 'cleanedHtml'))}×`,
+  ])
+}
+
+/** The Markdown report: one row per scenario and one for all of them. */
+export function sizeReport(
+  scenarios: readonly ScenarioSizes[],
+  targetUrl: string,
+): string {
+  const all = summarize(
+    scenarios.flatMap((scenario) =>
+      scenario.states.map((state) => state.sizes),
+    ),
+  )
+  const header = row([
+    'Scenario',
+    'States',
+    ...VIEWS.map((view) => VIEW_HEADINGS[view]),
+    'HTML ÷ tree',
+    'Cleaned ÷ tree',
+  ])
+  const divider = row(['---', ...Array<string>(VIEWS.length + 3).fill('--:')])
+  const lines = [
+    '# Observation Size',
+    '',
+    `Written by \`pnpm agent:measure\` on ${targetUrl}. Each recorded test was replayed with no model. Before each step, and after the last one, the page was measured in four views. Tokens are counted with the gpt-oss-20b tokenizer (o200k_harmony).`,
+    '',
+    '- **Full HTML**: the document as `page.content()` returns it.',
+    '- **Cleaned HTML**: the body without scripts, styles and comments.',
+    '- **Accessibility tree**: what the IntentQA agent is sent, with refs.',
+    '- **Visible text**: text only. It is the smallest, but has no roles or refs, so an agent cannot act on it.',
+    '',
+    'Mean tokens per page state:',
+    '',
+    header,
+    divider,
+    ...scenarios.map((scenario) =>
+      summaryRow(
+        scenario.id,
+        summarize(scenario.states.map((state) => state.sizes)),
+      ),
+    ),
+    summaryRow('**All**', all),
+    '',
+    `Over all ${String(all.states)} states the agent would be sent ${String(all.totalTokens.tree)} tree tokens, against ${String(all.totalTokens.html)} for the full HTML and ${String(all.totalTokens.cleanedHtml)} for the cleaned HTML.`,
+    '',
+  ]
+  return lines.join('\n')
+}
