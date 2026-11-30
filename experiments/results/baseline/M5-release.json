@@ -1,7 +1,7 @@
 {
   "config": {
     "argv": [
-      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\TCG\\AppData\\Local\\Author Software\\nvm\\installs\\v24.22.2\\node.exe",
       "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\node_modules\\@playwright\\test\\cli.js",
       "test",
       "--repeat-each=1"
@@ -48,6 +48,22 @@
         "id": "legacy",
         "name": "legacy",
         "testDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent-recorded",
+        "name": "agent-recorded",
+        "testDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/recorded",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -133,6 +149,44 @@
         "dependencies": [],
         "ignoreSnapshots": false,
         "__projectId": "legacy"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "agent-recorded",
+        "testDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded",
+        "snapshotDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:5190",
+          "actionTimeout": 5000,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "agent-recorded"
       }
     ],
     "quiet": false,
@@ -190,7 +244,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5771,
+                      "duration": 11038,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:9:5",
@@ -199,7 +253,7 @@
                           "column": 63,
                           "line": 22
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                       },
                       "errors": [
                         {
@@ -217,11 +271,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 214
+                          "duration": 1928
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 5158,
+                          "duration": 6353,
                           "error": {
                             "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                             "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:9:5",
@@ -230,11 +284,11 @@
                               "column": 63,
                               "line": 22
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:33:29.652Z",
+                      "startTime": "2026-11-27T07:03:29.917Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -284,7 +338,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5811,
+                      "duration": 7226,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:23:7\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:22:5",
@@ -293,7 +347,7 @@
                           "column": 63,
                           "line": 22
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                       },
                       "errors": [
                         {
@@ -311,11 +365,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 191
+                          "duration": 587
                         },
                         {
                           "title": "sign in with a wrong password",
-                          "duration": 5130,
+                          "duration": 5543,
                           "error": {
                             "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                             "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:23:7\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:22:5",
@@ -324,11 +378,11 @@
                               "column": 63,
                               "line": 22
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:33:37.029Z",
+                      "startTime": "2026-11-27T07:03:47.350Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -378,7 +432,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5760,
+                      "duration": 8838,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:36:5",
@@ -387,7 +441,7 @@
                           "column": 63,
                           "line": 22
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                       },
                       "errors": [
                         {
@@ -405,11 +459,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 208
+                          "duration": 1370
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 5153,
+                          "duration": 5686,
                           "error": {
                             "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                             "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:36:5",
@@ -418,11 +472,11 @@
                               "column": 63,
                               "line": 22
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:33:44.347Z",
+                      "startTime": "2026-11-27T07:04:00.014Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -472,7 +526,7 @@
                       "workerIndex": 8,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5596,
+                      "duration": 6392,
                       "error": {
                         "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                         "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:21\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:9:5",
@@ -481,7 +535,7 @@
                           "column": 46,
                           "line": 20
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                       },
                       "errors": [
                         {
@@ -499,11 +553,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 196
+                          "duration": 409
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 5038,
+                          "duration": 5058,
                           "error": {
                             "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                             "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:21\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:9:5",
@@ -512,11 +566,11 @@
                               "column": 46,
                               "line": 20
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:34:27.728Z",
+                      "startTime": "2026-11-27T07:05:15.816Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -566,7 +620,7 @@
                       "workerIndex": 9,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5649,
+                      "duration": 6582,
                       "error": {
                         "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                         "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:23:23\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:22:5",
@@ -575,7 +629,7 @@
                           "column": 46,
                           "line": 20
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                       },
                       "errors": [
                         {
@@ -593,11 +647,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 207
+                          "duration": 441
                         },
                         {
                           "title": "sign in with a wrong password",
-                          "duration": 5036,
+                          "duration": 5054,
                           "error": {
                             "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                             "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:23:23\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:22:5",
@@ -606,11 +660,11 @@
                               "column": 46,
                               "line": 20
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:34:34.780Z",
+                      "startTime": "2026-11-27T07:05:27.014Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -660,7 +714,7 @@
                       "workerIndex": 10,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5737,
+                      "duration": 6332,
                       "error": {
                         "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                         "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:21\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:36:5",
@@ -669,7 +723,7 @@
                           "column": 46,
                           "line": 20
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                       },
                       "errors": [
                         {
@@ -687,11 +741,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 238
+                          "duration": 502
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 5040,
+                          "duration": 5047,
                           "error": {
                             "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                             "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:21\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:36:5",
@@ -700,11 +754,11 @@
                               "column": 46,
                               "line": 20
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:34:41.921Z",
+                      "startTime": "2026-11-27T07:05:37.601Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -771,7 +825,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5760,
+                      "duration": 7933,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:9:5",
@@ -780,7 +834,7 @@
                           "column": 63,
                           "line": 22
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                       },
                       "errors": [
                         {
@@ -798,11 +852,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 214
+                          "duration": 1170
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 5136,
+                          "duration": 5527,
                           "error": {
                             "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                             "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:9:5",
@@ -811,11 +865,11 @@
                               "column": 63,
                               "line": 22
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:33:51.651Z",
+                      "startTime": "2026-11-27T07:04:13.729Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -865,7 +919,7 @@
                       "workerIndex": 11,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5681,
+                      "duration": 6165,
                       "error": {
                         "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                         "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:21\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:9:5",
@@ -874,7 +928,7 @@
                           "column": 46,
                           "line": 20
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                       },
                       "errors": [
                         {
@@ -892,11 +946,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 200
+                          "duration": 431
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 5038,
+                          "duration": 5049,
                           "error": {
                             "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                             "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:21\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:9:5",
@@ -905,11 +959,11 @@
                               "column": 46,
                               "line": 20
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:34:49.103Z",
+                      "startTime": "2026-11-27T07:05:47.667Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -976,7 +1030,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5747,
+                      "duration": 6867,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:9:5",
@@ -985,7 +1039,7 @@
                           "column": 63,
                           "line": 22
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                       },
                       "errors": [
                         {
@@ -1003,11 +1057,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 199
+                          "duration": 480
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 5130,
+                          "duration": 5373,
                           "error": {
                             "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                             "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:9:5",
@@ -1016,11 +1070,11 @@
                               "column": 63,
                               "line": 22
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:33:58.867Z",
+                      "startTime": "2026-11-27T07:04:25.379Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1070,7 +1124,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5788,
+                      "duration": 6324,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:32:5",
@@ -1079,7 +1133,7 @@
                           "column": 63,
                           "line": 22
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                       },
                       "errors": [
                         {
@@ -1097,11 +1151,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 214
+                          "duration": 372
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 5148,
+                          "duration": 5254,
                           "error": {
                             "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                             "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:32:5",
@@ -1110,11 +1164,11 @@
                               "column": 63,
                               "line": 22
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:34:06.258Z",
+                      "startTime": "2026-11-27T07:04:36.996Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1164,7 +1218,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5899,
+                      "duration": 7568,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:53:5",
@@ -1173,7 +1227,7 @@
                           "column": 63,
                           "line": 22
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                       },
                       "errors": [
                         {
@@ -1191,11 +1245,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 222
+                          "duration": 390
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 5195,
+                          "duration": 5270,
                           "error": {
                             "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                             "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:53:5",
@@ -1204,11 +1258,11 @@
                               "column": 63,
                               "line": 22
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:34:13.541Z",
+                      "startTime": "2026-11-27T07:04:46.481Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1258,7 +1312,7 @@
                       "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5719,
+                      "duration": 7374,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:80:5",
@@ -1267,7 +1321,7 @@
                           "column": 63,
                           "line": 22
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                       },
                       "errors": [
                         {
@@ -1285,11 +1339,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 202
+                          "duration": 485
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 5135,
+                          "duration": 5309,
                           "error": {
                             "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n",
                             "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign in' })\u001b[22m\n\n    at BestPracticeLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\login-page.ts:22:63)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:5\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:80:5",
@@ -1298,11 +1352,11 @@
                               "column": 63,
                               "line": 22
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n  20 |     await this.#page.getByLabel('Email').fill(email)\n  21 |     await this.#page.getByLabel('Password').fill(password)\n> 22 |     await this.#page.getByRole('button', { name: 'Sign in' }).click()\n     |                                                               ^\n  23 |   }\n  24 |\n  25 |   errorMessage(): Locator {"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\login-page.ts:22\n\n\u001b[0m \u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Email'\u001b[39m)\u001b[33m.\u001b[39mfill(email)\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Password'\u001b[39m)\u001b[33m.\u001b[39mfill(password)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\n \u001b[90m 24 |\u001b[39m\n \u001b[90m 25 |\u001b[39m   errorMessage()\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:34:20.717Z",
+                      "startTime": "2026-11-27T07:05:04.262Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1352,7 +1406,7 @@
                       "workerIndex": 12,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5620,
+                      "duration": 6242,
                       "error": {
                         "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                         "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:21\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:9:5",
@@ -1361,7 +1415,7 @@
                           "column": 46,
                           "line": 20
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                       },
                       "errors": [
                         {
@@ -1379,11 +1433,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 195
+                          "duration": 464
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 5041,
+                          "duration": 5033,
                           "error": {
                             "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                             "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:21\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:9:5",
@@ -1392,11 +1446,11 @@
                               "column": 46,
                               "line": 20
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:34:56.300Z",
+                      "startTime": "2026-11-27T07:05:57.782Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1446,7 +1500,7 @@
                       "workerIndex": 13,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5841,
+                      "duration": 6535,
                       "error": {
                         "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                         "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:21\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:32:5",
@@ -1455,7 +1509,7 @@
                           "column": 46,
                           "line": 20
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                       },
                       "errors": [
                         {
@@ -1473,11 +1527,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 296
+                          "duration": 453
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 5039,
+                          "duration": 5049,
                           "error": {
                             "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                             "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:21\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:32:5",
@@ -1486,11 +1540,11 @@
                               "column": 46,
                               "line": 20
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:35:03.521Z",
+                      "startTime": "2026-11-27T07:06:07.406Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1540,7 +1594,7 @@
                       "workerIndex": 14,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5656,
+                      "duration": 6160,
                       "error": {
                         "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                         "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:21\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:53:5",
@@ -1549,7 +1603,7 @@
                           "column": 46,
                           "line": 20
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                       },
                       "errors": [
                         {
@@ -1567,11 +1621,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 209
+                          "duration": 407
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 5044,
+                          "duration": 5046,
                           "error": {
                             "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                             "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:21\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:53:5",
@@ -1580,11 +1634,11 @@
                               "column": 46,
                               "line": 20
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:35:10.936Z",
+                      "startTime": "2026-11-27T07:06:17.767Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1634,7 +1688,7 @@
                       "workerIndex": 15,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5628,
+                      "duration": 6168,
                       "error": {
                         "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                         "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:21\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:80:5",
@@ -1643,7 +1697,7 @@
                           "column": 46,
                           "line": 20
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                       },
                       "errors": [
                         {
@@ -1661,11 +1715,11 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 214
+                          "duration": 435
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 5035,
+                          "duration": 5053,
                           "error": {
                             "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n",
                             "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n\n    at LegacyLoginPage.signIn (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\login-page.ts:20:46)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:11:21\n    at signInAsAnalyst (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\steps.ts:10:3)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:80:5",
@@ -1674,11 +1728,11 @@
                               "column": 46,
                               "line": 20
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n  18 |\n  19 |   async signIn(email: string, password: string): Promise<void> {\n> 20 |     await this.#page.locator('#login-email').fill(email) // id\n     |                                              ^\n  21 |     await this.#page.locator('#login-password').fill(password) // id\n  22 |     await this.#page.locator('button[type=\"submit\"]').click() // attribute\n  23 |   }"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\login-page.ts:20\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36masync\u001b[39m signIn(email\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[36mvoid\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-email'\u001b[39m)\u001b[33m.\u001b[39mfill(email) \u001b[90m// id\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-password'\u001b[39m)\u001b[33m.\u001b[39mfill(password) \u001b[90m// id\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=\"submit\"]'\u001b[39m)\u001b[33m.\u001b[39mclick() \u001b[90m// attribute\u001b[39m\n \u001b[90m 23 |\u001b[39m   }\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:35:18.111Z",
+                      "startTime": "2026-11-27T07:06:27.734Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1715,15 +1769,431 @@
           ]
         }
       ]
+    },
+    {
+      "title": "..\\recorded\\S1.spec.ts",
+      "file": "../recorded/S1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1: Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page opens and shows the signed-in user.",
+          "ok": false,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 16,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6250,
+                  "error": {
+                    "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S1.spec.ts:25:8\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S1.spec.ts:22:3",
+                    "location": {
+                      "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S1.spec.ts",
+                      "column": 8,
+                      "line": 25
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m page\n \u001b[90m 24 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'textbox'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Email'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 25 |\u001b[39m       \u001b[33m.\u001b[39mfill(\u001b[32m'analyst@example.com'\u001b[39m)\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 26 |\u001b[39m   })\n \u001b[90m 27 |\u001b[39m   \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39mstep(\u001b[32m'fill textbox \"Password\"'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 28 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S1.spec.ts",
+                        "column": 8,
+                        "line": 25
+                      },
+                      "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n\n\n  23 |     await page\n  24 |       .getByRole('textbox', { name: 'Email', exact: true })\n> 25 |       .fill('analyst@example.com')\n     |        ^\n  26 |   })\n  27 |   await test.step('fill textbox \"Password\"', async () => {\n  28 |     await page\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S1.spec.ts:25:8\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S1.spec.ts:22:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 422
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 5053,
+                      "error": {
+                        "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S1.spec.ts:25:8\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S1.spec.ts:22:3",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S1.spec.ts",
+                          "column": 8,
+                          "line": 25
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m page\n \u001b[90m 24 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'textbox'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Email'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 25 |\u001b[39m       \u001b[33m.\u001b[39mfill(\u001b[32m'analyst@example.com'\u001b[39m)\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 26 |\u001b[39m   })\n \u001b[90m 27 |\u001b[39m   \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39mstep(\u001b[32m'fill textbox \"Password\"'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 28 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[0m"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-11-27T07:06:37.718Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\S1-S1-Sign-in-as-analyst-e-3b39e-d-shows-the-signed-in-user--agent-recorded\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\S1-S1-Sign-in-as-analyst-e-3b39e-d-shows-the-signed-in-user--agent-recorded\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\S1-S1-Sign-in-as-analyst-e-3b39e-d-shows-the-signed-in-user--agent-recorded\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S1.spec.ts",
+                    "column": 8,
+                    "line": 25
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4bcc566808364be5f63a-3dd39a2131f1145bc98a",
+          "file": "../recorded/S1.spec.ts",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "..\\recorded\\S2.spec.ts",
+      "file": "../recorded/S2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S2: Sign in as analyst@example.com with the wrong password not-the-password. The sign-in must fail with an error, and the login page must stay open.",
+          "ok": false,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 17,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6010,
+                  "error": {
+                    "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S2.spec.ts:15:8\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S2.spec.ts:12:3",
+                    "location": {
+                      "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S2.spec.ts",
+                      "column": 8,
+                      "line": 15
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 13 |\u001b[39m     \u001b[36mawait\u001b[39m page\n \u001b[90m 14 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'textbox'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Email'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 15 |\u001b[39m       \u001b[33m.\u001b[39mfill(\u001b[32m'analyst@example.com'\u001b[39m)\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 16 |\u001b[39m   })\n \u001b[90m 17 |\u001b[39m   \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39mstep(\u001b[32m'click button \"Sign in\"'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 18 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S2.spec.ts",
+                        "column": 8,
+                        "line": 15
+                      },
+                      "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n\n\n  13 |     await page\n  14 |       .getByRole('textbox', { name: 'Email', exact: true })\n> 15 |       .fill('analyst@example.com')\n     |        ^\n  16 |   })\n  17 |   await test.step('click button \"Sign in\"', async () => {\n  18 |     await page.getByRole('button', { name: 'Sign in', exact: true }).click()\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S2.spec.ts:15:8\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S2.spec.ts:12:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 316
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 5040,
+                      "error": {
+                        "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S2.spec.ts:15:8\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S2.spec.ts:12:3",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S2.spec.ts",
+                          "column": 8,
+                          "line": 15
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 13 |\u001b[39m     \u001b[36mawait\u001b[39m page\n \u001b[90m 14 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'textbox'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Email'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 15 |\u001b[39m       \u001b[33m.\u001b[39mfill(\u001b[32m'analyst@example.com'\u001b[39m)\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 16 |\u001b[39m   })\n \u001b[90m 17 |\u001b[39m   \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39mstep(\u001b[32m'click button \"Sign in\"'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 18 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Sign in'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[0m"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-11-27T07:06:47.558Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\S2-S2-Sign-in-as-analyst-e-42708--login-page-must-stay-open--agent-recorded\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\S2-S2-Sign-in-as-analyst-e-42708--login-page-must-stay-open--agent-recorded\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\S2-S2-Sign-in-as-analyst-e-42708--login-page-must-stay-open--agent-recorded\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S2.spec.ts",
+                    "column": 8,
+                    "line": 15
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "74fe19601381a89b9c11-e56e0b9205296205f4f0",
+          "file": "../recorded/S2.spec.ts",
+          "line": 6,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "..\\recorded\\S4.spec.ts",
+      "file": "../recorded/S4.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S4: Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page lists the required columns of the Customer Import pipeline and of the Sales Transactions pipeline.",
+          "ok": false,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 18,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6072,
+                  "error": {
+                    "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S4.spec.ts:25:8\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S4.spec.ts:22:3",
+                    "location": {
+                      "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S4.spec.ts",
+                      "column": 8,
+                      "line": 25
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m page\n \u001b[90m 24 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'textbox'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Email'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 25 |\u001b[39m       \u001b[33m.\u001b[39mfill(\u001b[32m'analyst@example.com'\u001b[39m)\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 26 |\u001b[39m   })\n \u001b[90m 27 |\u001b[39m   \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39mstep(\u001b[32m'fill textbox \"Password\"'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 28 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S4.spec.ts",
+                        "column": 8,
+                        "line": 25
+                      },
+                      "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n\n\n  23 |     await page\n  24 |       .getByRole('textbox', { name: 'Email', exact: true })\n> 25 |       .fill('analyst@example.com')\n     |        ^\n  26 |   })\n  27 |   await test.step('fill textbox \"Password\"', async () => {\n  28 |     await page\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S4.spec.ts:25:8\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S4.spec.ts:22:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 349
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 5051,
+                      "error": {
+                        "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S4.spec.ts:25:8\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S4.spec.ts:22:3",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S4.spec.ts",
+                          "column": 8,
+                          "line": 25
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m page\n \u001b[90m 24 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'textbox'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Email'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 25 |\u001b[39m       \u001b[33m.\u001b[39mfill(\u001b[32m'analyst@example.com'\u001b[39m)\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 26 |\u001b[39m   })\n \u001b[90m 27 |\u001b[39m   \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39mstep(\u001b[32m'fill textbox \"Password\"'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 28 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[0m"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-11-27T07:06:57.127Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\S4-S4-Sign-in-as-analyst-e-a0a43-ales-Transactions-pipeline--agent-recorded\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\S4-S4-Sign-in-as-analyst-e-a0a43-ales-Transactions-pipeline--agent-recorded\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\S4-S4-Sign-in-as-analyst-e-a0a43-ales-Transactions-pipeline--agent-recorded\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S4.spec.ts",
+                    "column": 8,
+                    "line": 25
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "89bd2ee82db1c5d89594-34f8688fa223fd077f12",
+          "file": "../recorded/S4.spec.ts",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "..\\recorded\\S8.spec.ts",
+      "file": "../recorded/S8.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S8: Sign in as analyst@example.com with the password {{password}}. Upload the file sales-warnings.csv to the Sales Transactions pipeline. Accept the warnings and run the pipeline anyway. Then open the run history and find the new run.",
+          "ok": false,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6205,
+                  "error": {
+                    "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S8.spec.ts:31:8\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S8.spec.ts:28:3",
+                    "location": {
+                      "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S8.spec.ts",
+                      "column": 8,
+                      "line": 31
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 29 |\u001b[39m     \u001b[36mawait\u001b[39m page\n \u001b[90m 30 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'textbox'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Email'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 31 |\u001b[39m       \u001b[33m.\u001b[39mfill(\u001b[32m'analyst@example.com'\u001b[39m)\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 32 |\u001b[39m   })\n \u001b[90m 33 |\u001b[39m   \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39mstep(\u001b[32m'fill textbox \"Password\"'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 34 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S8.spec.ts",
+                        "column": 8,
+                        "line": 31
+                      },
+                      "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n\n\n  29 |     await page\n  30 |       .getByRole('textbox', { name: 'Email', exact: true })\n> 31 |       .fill('analyst@example.com')\n     |        ^\n  32 |   })\n  33 |   await test.step('fill textbox \"Password\"', async () => {\n  34 |     await page\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S8.spec.ts:31:8\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S8.spec.ts:28:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 313
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 5046,
+                      "error": {
+                        "message": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n",
+                        "stack": "TimeoutError: locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Email', exact: true })\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S8.spec.ts:31:8\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S8.spec.ts:28:3",
+                        "location": {
+                          "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S8.spec.ts",
+                          "column": 8,
+                          "line": 31
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 29 |\u001b[39m     \u001b[36mawait\u001b[39m page\n \u001b[90m 30 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'textbox'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Email'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 31 |\u001b[39m       \u001b[33m.\u001b[39mfill(\u001b[32m'analyst@example.com'\u001b[39m)\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 32 |\u001b[39m   })\n \u001b[90m 33 |\u001b[39m   \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39mstep(\u001b[32m'fill textbox \"Password\"'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 34 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[0m"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-11-27T07:07:06.168Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\S8-S8-Sign-in-as-analyst-e-18537-story-and-find-the-new-run--agent-recorded\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\S8-S8-Sign-in-as-analyst-e-18537-story-and-find-the-new-run--agent-recorded\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts\\S8-S8-Sign-in-as-analyst-e-18537-story-and-find-the-new-run--agent-recorded\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded\\S8.spec.ts",
+                    "column": 8,
+                    "line": 31
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "13ec60cebabcdb4bdbc8-696dad49ffe0e8a9e8f7",
+          "file": "../recorded/S8.spec.ts",
+          "line": 22,
+          "column": 1
+        }
+      ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-10-09T14:33:28.665Z",
-    "duration": 115571.01999999999,
+    "startTime": "2026-11-27T07:03:23.308Z",
+    "duration": 229969.08000000002,
     "expected": 0,
     "skipped": 0,
-    "unexpected": 16,
+    "unexpected": 20,
     "flaky": 0
   }
 }

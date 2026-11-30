@@ -1,0 +1,66 @@
+{
+  "id": "S4",
+  "goal": "Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page lists the required columns of the Customer Import pipeline and of the Sales Transactions pipeline.",
+  "expectedOutcomes": [
+    "customer_id",
+    "signup_date",
+    "order_id",
+    "amount",
+    "currency",
+    "order_date"
+  ],
+  "startPath": "/",
+  "source": {
+    "run": "2026-10-09T16-53-58-S4",
+    "model": "openai/gpt-oss-20b"
+  },
+  "steps": [
+    {
+      "type": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Email"
+      },
+      "value": "analyst@example.com"
+    },
+    {
+      "type": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Password"
+      },
+      "value": "{{password}}"
+    },
+    {
+      "type": "click",
+      "target": {
+        "role": "button",
+        "name": "Sign in"
+      }
+    },
+    {
+      "type": "assert",
+      "text": "customer_id"
+    },
+    {
+      "type": "assert",
+      "text": "signup_date"
+    },
+    {
+      "type": "assert",
+      "text": "order_id"
+    },
+    {
+      "type": "assert",
+      "text": "amount"
+    },
+    {
+      "type": "assert",
+      "text": "currency"
+    },
+    {
+      "type": "assert",
+      "text": "order_date"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "config": {
     "argv": [
-      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\TCG\\AppData\\Local\\Author Software\\nvm\\installs\\v24.22.2\\node.exe",
       "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\node_modules\\@playwright\\test\\cli.js",
       "test",
       "--repeat-each=1"
@@ -48,6 +48,22 @@
         "id": "legacy",
         "name": "legacy",
         "testDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent-recorded",
+        "name": "agent-recorded",
+        "testDir": "C:/Users/TCG/Desktop/ojt-project/apps/baseline-e2e/recorded",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -133,6 +149,44 @@
         "dependencies": [],
         "ignoreSnapshots": false,
         "__projectId": "legacy"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\results\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "agent-recorded",
+        "testDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded",
+        "snapshotDir": "C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\recorded",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:5190",
+          "actionTimeout": 5000,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "agent-recorded"
       }
     ],
     "quiet": false,
@@ -190,7 +244,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1460,
+                      "duration": 1653,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -198,22 +252,22 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 365
+                          "duration": 361
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 241
+                          "duration": 337
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 356
+                          "duration": 375
                         },
                         {
                           "title": "see the signed-in email in the header",
-                          "duration": 20
+                          "duration": 22
                         }
                       ],
-                      "startTime": "2026-10-09T14:30:23.088Z",
+                      "startTime": "2026-11-27T06:58:09.858Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -242,7 +296,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 958,
+                      "duration": 1234,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -250,18 +304,18 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 208
+                          "duration": 267
                         },
                         {
                           "title": "sign in with a wrong password",
-                          "duration": 183
+                          "duration": 245
                         },
                         {
                           "title": "see the error and stay on the login page",
-                          "duration": 370
+                          "duration": 410
                         }
                       ],
-                      "startTime": "2026-10-09T14:30:24.787Z",
+                      "startTime": "2026-11-27T06:58:11.990Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -290,7 +344,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1050,
+                      "duration": 1328,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -298,26 +352,26 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 203
+                          "duration": 252
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 204
+                          "duration": 515
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 345
+                          "duration": 90
                         },
                         {
                           "title": "sign out",
-                          "duration": 72
+                          "duration": 148
                         },
                         {
                           "title": "see the login page",
-                          "duration": 26
+                          "duration": 40
                         }
                       ],
-                      "startTime": "2026-10-09T14:30:25.765Z",
+                      "startTime": "2026-11-27T06:58:13.265Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -346,7 +400,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1168,
+                      "duration": 1624,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -354,22 +408,22 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 230
+                          "duration": 484
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 213
+                          "duration": 302
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 363
+                          "duration": 430
                         },
                         {
                           "title": "see the signed-in email in the header",
-                          "duration": 19
+                          "duration": 26
                         }
                       ],
-                      "startTime": "2026-10-09T14:31:05.554Z",
+                      "startTime": "2026-11-27T06:59:03.033Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -398,7 +452,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 5725,
+                      "duration": 6138,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('form > div.text-destructive')\nExpected: \u001b[32m\"Invalid email or password\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('form > div.text-destructive') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('form > div.text-destructive')\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('form > div.text-destructive')\nExpected: \u001b[32m\"Invalid email or password\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('form > div.text-destructive') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('form > div.text-destructive')\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:26:46\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:25:5",
@@ -407,7 +461,7 @@
                           "column": 46,
                           "line": 26
                         },
-                        "snippet": "  24 |     })\n  25 |     await test.step('see the error and stay on the login page', async () => {\n> 26 |       await expect(app.login.errorMessage()).toHaveText(\n     |                                              ^\n  27 |         TEXTS.invalidCredentials,\n  28 |       )\n  29 |       await expect(app.login.heading()).toHaveText(TEXTS.signInHeading)"
+                        "snippet": "\u001b[0m \u001b[90m 24 |\u001b[39m     })\n \u001b[90m 25 |\u001b[39m     \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39mstep(\u001b[32m'see the error and stay on the login page'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 26 |\u001b[39m       \u001b[36mawait\u001b[39m expect(app\u001b[33m.\u001b[39mlogin\u001b[33m.\u001b[39merrorMessage())\u001b[33m.\u001b[39mtoHaveText(\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 27 |\u001b[39m         \u001b[33mTEXTS\u001b[39m\u001b[33m.\u001b[39minvalidCredentials\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m       )\n \u001b[90m 29 |\u001b[39m       \u001b[36mawait\u001b[39m expect(app\u001b[33m.\u001b[39mlogin\u001b[33m.\u001b[39mheading())\u001b[33m.\u001b[39mtoHaveText(\u001b[33mTEXTS\u001b[39m\u001b[33m.\u001b[39msignInHeading)\u001b[0m"
                       },
                       "errors": [
                         {
@@ -425,15 +479,15 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 191
+                          "duration": 267
                         },
                         {
                           "title": "sign in with a wrong password",
-                          "duration": 167
+                          "duration": 259
                         },
                         {
                           "title": "see the error and stay on the login page",
-                          "duration": 5033,
+                          "duration": 5032,
                           "error": {
                             "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('form > div.text-destructive')\nExpected: \u001b[32m\"Invalid email or password\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('form > div.text-destructive') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('form > div.text-destructive')\u001b[22m\n",
                             "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('form > div.text-destructive')\nExpected: \u001b[32m\"Invalid email or password\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('form > div.text-destructive') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('form > div.text-destructive')\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:26:46\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\auth.spec.ts:25:5",
@@ -442,11 +496,11 @@
                               "column": 46,
                               "line": 26
                             },
-                            "snippet": "  24 |     })\n  25 |     await test.step('see the error and stay on the login page', async () => {\n> 26 |       await expect(app.login.errorMessage()).toHaveText(\n     |                                              ^\n  27 |         TEXTS.invalidCredentials,\n  28 |       )\n  29 |       await expect(app.login.heading()).toHaveText(TEXTS.signInHeading)"
+                            "snippet": "\u001b[0m \u001b[90m 24 |\u001b[39m     })\n \u001b[90m 25 |\u001b[39m     \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39mstep(\u001b[32m'see the error and stay on the login page'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 26 |\u001b[39m       \u001b[36mawait\u001b[39m expect(app\u001b[33m.\u001b[39mlogin\u001b[33m.\u001b[39merrorMessage())\u001b[33m.\u001b[39mtoHaveText(\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 27 |\u001b[39m         \u001b[33mTEXTS\u001b[39m\u001b[33m.\u001b[39minvalidCredentials\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m       )\n \u001b[90m 29 |\u001b[39m       \u001b[36mawait\u001b[39m expect(app\u001b[33m.\u001b[39mlogin\u001b[33m.\u001b[39mheading())\u001b[33m.\u001b[39mtoHaveText(\u001b[33mTEXTS\u001b[39m\u001b[33m.\u001b[39msignInHeading)\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:31:06.976Z",
+                      "startTime": "2026-11-27T06:59:05.093Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -496,7 +550,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1239,
+                      "duration": 1462,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -504,26 +558,26 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 206
+                          "duration": 275
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 204
+                          "duration": 299
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 390
+                          "duration": 396
                         },
                         {
                           "title": "sign out",
-                          "duration": 95
+                          "duration": 104
                         },
                         {
                           "title": "see the login page",
-                          "duration": 19
+                          "duration": 23
                         }
                       ],
-                      "startTime": "2026-10-09T14:31:13.956Z",
+                      "startTime": "2026-11-27T06:59:13.644Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -569,7 +623,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 6114,
+                      "duration": 6411,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:16:13\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:12:7",
@@ -578,7 +632,7 @@
                           "column": 13,
                           "line": 16
                         },
-                        "snippet": "  14 |           await expect(\n  15 |             app.pipelines.requiredColumn(pipeline.name, column),\n> 16 |           ).toBeVisible()\n     |             ^\n  17 |         }\n  18 |       })\n  19 |     }"
+                        "snippet": "\u001b[0m \u001b[90m 14 |\u001b[39m           \u001b[36mawait\u001b[39m expect(\n \u001b[90m 15 |\u001b[39m             app\u001b[33m.\u001b[39mpipelines\u001b[33m.\u001b[39mrequiredColumn(pipeline\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39m column)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m           )\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m    |\u001b[39m             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m         }\n \u001b[90m 18 |\u001b[39m       })\n \u001b[90m 19 |\u001b[39m     }\u001b[0m"
                       },
                       "errors": [
                         {
@@ -596,19 +650,19 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 203
+                          "duration": 285
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 188
+                          "duration": 238
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 361
+                          "duration": 378
                         },
                         {
                           "title": "see the required columns of Customer Import",
-                          "duration": 5025,
+                          "duration": 5027,
                           "error": {
                             "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\u001b[22m\n",
                             "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('table', { name: 'Required columns' }).getByRole('cell', { name: 'customer_id', exact: true })\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:16:13\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:12:7",
@@ -617,11 +671,11 @@
                               "column": 13,
                               "line": 16
                             },
-                            "snippet": "  14 |           await expect(\n  15 |             app.pipelines.requiredColumn(pipeline.name, column),\n> 16 |           ).toBeVisible()\n     |             ^\n  17 |         }\n  18 |       })\n  19 |     }"
+                            "snippet": "\u001b[0m \u001b[90m 14 |\u001b[39m           \u001b[36mawait\u001b[39m expect(\n \u001b[90m 15 |\u001b[39m             app\u001b[33m.\u001b[39mpipelines\u001b[33m.\u001b[39mrequiredColumn(pipeline\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39m column)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m           )\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m    |\u001b[39m             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m         }\n \u001b[90m 18 |\u001b[39m       })\n \u001b[90m 19 |\u001b[39m     }\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:30:26.863Z",
+                      "startTime": "2026-11-27T06:58:14.664Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -671,7 +725,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 6072,
+                      "duration": 6325,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:16:13\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:12:7",
@@ -680,7 +734,7 @@
                           "column": 13,
                           "line": 16
                         },
-                        "snippet": "  14 |           await expect(\n  15 |             app.pipelines.requiredColumn(pipeline.name, column),\n> 16 |           ).toBeVisible()\n     |             ^\n  17 |         }\n  18 |       })\n  19 |     }"
+                        "snippet": "\u001b[0m \u001b[90m 14 |\u001b[39m           \u001b[36mawait\u001b[39m expect(\n \u001b[90m 15 |\u001b[39m             app\u001b[33m.\u001b[39mpipelines\u001b[33m.\u001b[39mrequiredColumn(pipeline\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39m column)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m           )\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m    |\u001b[39m             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m         }\n \u001b[90m 18 |\u001b[39m       })\n \u001b[90m 19 |\u001b[39m     }\u001b[0m"
                       },
                       "errors": [
                         {
@@ -698,19 +752,19 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 221
+                          "duration": 257
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 175
+                          "duration": 239
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 365
+                          "duration": 384
                         },
                         {
                           "title": "see the required columns of Customer Import",
-                          "duration": 5018,
+                          "duration": 5030,
                           "error": {
                             "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\u001b[22m\n",
                             "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//tbody/tr/td[1][text()=\"customer_id\"]')\u001b[22m\n\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:16:13\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\pipelines.spec.ts:12:7",
@@ -719,11 +773,11 @@
                               "column": 13,
                               "line": 16
                             },
-                            "snippet": "  14 |           await expect(\n  15 |             app.pipelines.requiredColumn(pipeline.name, column),\n> 16 |           ).toBeVisible()\n     |             ^\n  17 |         }\n  18 |       })\n  19 |     }"
+                            "snippet": "\u001b[0m \u001b[90m 14 |\u001b[39m           \u001b[36mawait\u001b[39m expect(\n \u001b[90m 15 |\u001b[39m             app\u001b[33m.\u001b[39mpipelines\u001b[33m.\u001b[39mrequiredColumn(pipeline\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39m column)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m           )\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m    |\u001b[39m             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m         }\n \u001b[90m 18 |\u001b[39m       })\n \u001b[90m 19 |\u001b[39m     }\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:31:15.455Z",
+                      "startTime": "2026-11-27T06:59:15.465Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -790,7 +844,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 6243,
+                      "duration": 6654,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:12:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:11:5",
@@ -799,7 +853,7 @@
                           "column": 8,
                           "line": 24
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n\u001b[0m \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpipeline(pipelineName)\n \u001b[90m 23 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Upload data'\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 25 |\u001b[39m   }\n \u001b[90m 26 |\u001b[39m\n \u001b[90m 27 |\u001b[39m   \u001b[33m#\u001b[39mpipeline(name\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                       },
                       "errors": [
                         {
@@ -817,19 +871,19 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 217
+                          "duration": 271
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 196
+                          "duration": 275
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 356
+                          "duration": 364
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 5031,
+                          "duration": 5025,
                           "error": {
                             "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n",
                             "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:12:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:11:5",
@@ -838,11 +892,11 @@
                               "column": 8,
                               "line": 24
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n\u001b[0m \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpipeline(pipelineName)\n \u001b[90m 23 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Upload data'\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 25 |\u001b[39m   }\n \u001b[90m 26 |\u001b[39m\n \u001b[90m 27 |\u001b[39m   \u001b[33m#\u001b[39mpipeline(name\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:30:34.448Z",
+                      "startTime": "2026-11-27T06:58:23.633Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -892,7 +946,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 6407,
+                      "duration": 6698,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:35:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:34:5",
@@ -901,7 +955,7 @@
                           "column": 8,
                           "line": 24
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n\u001b[0m \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpipeline(pipelineName)\n \u001b[90m 23 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Upload data'\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 25 |\u001b[39m   }\n \u001b[90m 26 |\u001b[39m\n \u001b[90m 27 |\u001b[39m   \u001b[33m#\u001b[39mpipeline(name\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                       },
                       "errors": [
                         {
@@ -919,19 +973,19 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 279
+                          "duration": 284
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 237
+                          "duration": 312
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 349
+                          "duration": 378
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 5024,
+                          "duration": 5035,
                           "error": {
                             "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n",
                             "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:35:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:34:5",
@@ -940,11 +994,11 @@
                               "column": 8,
                               "line": 24
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n\u001b[0m \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpipeline(pipelineName)\n \u001b[90m 23 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Upload data'\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 25 |\u001b[39m   }\n \u001b[90m 26 |\u001b[39m\n \u001b[90m 27 |\u001b[39m   \u001b[33m#\u001b[39mpipeline(name\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:30:42.079Z",
+                      "startTime": "2026-11-27T06:58:34.029Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -994,7 +1048,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 6232,
+                      "duration": 6858,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:56:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:55:5",
@@ -1003,7 +1057,7 @@
                           "column": 8,
                           "line": 24
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n\u001b[0m \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpipeline(pipelineName)\n \u001b[90m 23 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Upload data'\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 25 |\u001b[39m   }\n \u001b[90m 26 |\u001b[39m\n \u001b[90m 27 |\u001b[39m   \u001b[33m#\u001b[39mpipeline(name\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                       },
                       "errors": [
                         {
@@ -1021,19 +1075,19 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 197
+                          "duration": 367
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 201
+                          "duration": 283
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 356
+                          "duration": 409
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 5033,
+                          "duration": 5031,
                           "error": {
                             "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n",
                             "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Customer Import', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:56:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:55:5",
@@ -1042,11 +1096,11 @@
                               "column": 8,
                               "line": 24
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n\u001b[0m \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpipeline(pipelineName)\n \u001b[90m 23 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Upload data'\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 25 |\u001b[39m   }\n \u001b[90m 26 |\u001b[39m\n \u001b[90m 27 |\u001b[39m   \u001b[33m#\u001b[39mpipeline(name\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:30:50.161Z",
+                      "startTime": "2026-11-27T06:58:44.173Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1096,7 +1150,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 6232,
+                      "duration": 6607,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Sales Transactions', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { name: 'Sales Transactions', level: 2 }) }).getByRole('link', { name: 'Upload data' })\u001b[22m\n\n    at BestPracticePipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\best-practice\\pipelines-page.ts:24:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:83:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:82:5",
@@ -1105,7 +1159,7 @@
                           "column": 8,
                           "line": 24
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n\u001b[0m \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpipeline(pipelineName)\n \u001b[90m 23 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Upload data'\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 25 |\u001b[39m   }\n \u001b[90m 26 |\u001b[39m\n \u001b[90m 27 |\u001b[39m   \u001b[33m#\u001b[39mpipeline(name\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                       },
                       "errors": [
                         {
@@ -1123,15 +1177,15 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 213
+                          "duration": 290
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 201
+                          "duration": 263
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 351
+                          "duration": 375
                         },
                         {
                           "title": "open the Sales Transactions upload page",
@@ -1144,11 +1198,11 @@
                               "column": 8,
                               "line": 24
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n  22 |     await this.#pipeline(pipelineName)\n  23 |       .getByRole('link', { name: 'Upload data' })\n> 24 |       .click()\n     |        ^\n  25 |   }\n  26 |\n  27 |   #pipeline(name: string): Locator {"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\best-practice\\pipelines-page.ts:24\n\n\u001b[0m \u001b[90m 22 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpipeline(pipelineName)\n \u001b[90m 23 |\u001b[39m       \u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Upload data'\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 25 |\u001b[39m   }\n \u001b[90m 26 |\u001b[39m\n \u001b[90m 27 |\u001b[39m   \u001b[33m#\u001b[39mpipeline(name\u001b[33m:\u001b[39m string)\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m {\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:30:57.868Z",
+                      "startTime": "2026-11-27T06:58:53.947Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1198,7 +1252,7 @@
                       "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 6260,
+                      "duration": 6792,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:12:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:11:5",
@@ -1207,7 +1261,7 @@
                           "column": 8,
                           "line": 26
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n\u001b[0m \u001b[90m 24 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\n \u001b[90m 25 |\u001b[39m       \u001b[33m.\u001b[39mlocator(\u001b[32m`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 26 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 27 |\u001b[39m   }\n \u001b[90m 28 |\u001b[39m }\n \u001b[90m 29 |\u001b[39m\u001b[0m"
                       },
                       "errors": [
                         {
@@ -1225,19 +1279,19 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 209
+                          "duration": 289
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 192
+                          "duration": 382
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 358
+                          "duration": 400
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 5025,
+                          "duration": 5020,
                           "error": {
                             "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n",
                             "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:12:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:11:5",
@@ -1246,11 +1300,11 @@
                               "column": 8,
                               "line": 26
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n\u001b[0m \u001b[90m 24 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\n \u001b[90m 25 |\u001b[39m       \u001b[33m.\u001b[39mlocator(\u001b[32m`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 26 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 27 |\u001b[39m   }\n \u001b[90m 28 |\u001b[39m }\n \u001b[90m 29 |\u001b[39m\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:31:22.897Z",
+                      "startTime": "2026-11-27T06:59:24.053Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1300,7 +1354,7 @@
                       "workerIndex": 8,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 6287,
+                      "duration": 6574,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:35:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:34:5",
@@ -1309,7 +1363,7 @@
                           "column": 8,
                           "line": 26
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n\u001b[0m \u001b[90m 24 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\n \u001b[90m 25 |\u001b[39m       \u001b[33m.\u001b[39mlocator(\u001b[32m`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 26 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 27 |\u001b[39m   }\n \u001b[90m 28 |\u001b[39m }\n \u001b[90m 29 |\u001b[39m\u001b[0m"
                       },
                       "errors": [
                         {
@@ -1327,19 +1381,19 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 217
+                          "duration": 302
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 214
+                          "duration": 292
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 358
+                          "duration": 367
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 5017,
+                          "duration": 5033,
                           "error": {
                             "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n",
                             "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:35:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:34:5",
@@ -1348,11 +1402,11 @@
                               "column": 8,
                               "line": 26
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n\u001b[0m \u001b[90m 24 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\n \u001b[90m 25 |\u001b[39m       \u001b[33m.\u001b[39mlocator(\u001b[32m`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 26 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 27 |\u001b[39m   }\n \u001b[90m 28 |\u001b[39m }\n \u001b[90m 29 |\u001b[39m\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:31:30.594Z",
+                      "startTime": "2026-11-27T06:59:33.551Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1402,7 +1456,7 @@
                       "workerIndex": 9,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 6929,
+                      "duration": 7037,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:56:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:55:5",
@@ -1411,7 +1465,7 @@
                           "column": 8,
                           "line": 26
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n\u001b[0m \u001b[90m 24 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\n \u001b[90m 25 |\u001b[39m       \u001b[33m.\u001b[39mlocator(\u001b[32m`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 26 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 27 |\u001b[39m   }\n \u001b[90m 28 |\u001b[39m }\n \u001b[90m 29 |\u001b[39m\u001b[0m"
                       },
                       "errors": [
                         {
@@ -1429,19 +1483,19 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 225
+                          "duration": 279
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 231
+                          "duration": 442
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 908
+                          "duration": 361
                         },
                         {
                           "title": "open the Customer Import upload page",
-                          "duration": 5052,
+                          "duration": 5068,
                           "error": {
                             "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n",
                             "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Customer Import\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:56:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:55:5",
@@ -1450,11 +1504,11 @@
                               "column": 8,
                               "line": 26
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n\u001b[0m \u001b[90m 24 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\n \u001b[90m 25 |\u001b[39m       \u001b[33m.\u001b[39mlocator(\u001b[32m`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 26 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 27 |\u001b[39m   }\n \u001b[90m 28 |\u001b[39m }\n \u001b[90m 29 |\u001b[39m\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:31:38.407Z",
+                      "startTime": "2026-11-27T06:59:42.808Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1504,7 +1558,7 @@
                       "workerIndex": 10,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 6260,
+                      "duration": 6678,
                       "error": {
                         "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Sales Transactions\"]/ancestor::li//a')\u001b[22m\n",
                         "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Sales Transactions\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:83:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:82:5",
@@ -1513,7 +1567,7 @@
                           "column": 8,
                           "line": 26
                         },
-                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                        "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n\u001b[0m \u001b[90m 24 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\n \u001b[90m 25 |\u001b[39m       \u001b[33m.\u001b[39mlocator(\u001b[32m`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 26 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 27 |\u001b[39m   }\n \u001b[90m 28 |\u001b[39m }\n \u001b[90m 29 |\u001b[39m\u001b[0m"
                       },
                       "errors": [
                         {
@@ -1531,19 +1585,19 @@
                       "steps": [
                         {
                           "title": "open the login page",
-                          "duration": 205
+                          "duration": 291
                         },
                         {
                           "title": "sign in as the analyst",
-                          "duration": 187
+                          "duration": 260
                         },
                         {
                           "title": "land on the Pipelines page",
-                          "duration": 347
+                          "duration": 372
                         },
                         {
                           "title": "open the Sales Transactions upload page",
-                          "duration": 5019,
+                          "duration": 5020,
                           "error": {
                             "message": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Sales Transactions\"]/ancestor::li//a')\u001b[22m\n",
                             "stack": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('//h2[text()=\"Sales Transactions\"]/ancestor::li//a')\u001b[22m\n\n    at LegacyPipelinesPage.openUpload (C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\src\\pages\\legacy\\pipelines-page.ts:26:8)\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:83:27\n    at C:\\Users\\TCG\\Desktop\\ojt-project\\apps\\baseline-e2e\\tests\\upload.spec.ts:82:5",
@@ -1552,11 +1606,11 @@
                               "column": 8,
                               "line": 26
                             },
-                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n  24 |     await this.#page\n  25 |       .locator(`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`)\n> 26 |       .click()\n     |        ^\n  27 |   }\n  28 | }\n  29 |"
+                            "snippet": "\u001b[90m   at \u001b[39m..\\src\\pages\\legacy\\pipelines-page.ts:26\n\n\u001b[0m \u001b[90m 24 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39m\u001b[33m#\u001b[39mpage\n \u001b[90m 25 |\u001b[39m       \u001b[33m.\u001b[39mlocator(\u001b[32m`xpath=//h2[text()=\"${pipelineName}\"]/ancestor::li//a`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 26 |\u001b[39m       \u001b[33m.\u001b[39mclick()\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 27 |\u001b[39m   }\n \u001b[90m 28 |\u001b[39m }\n \u001b[90m 29 |\u001b[39m\u001b[0m"
                           }
                         }
                       ],
-                      "startTime": "2026-10-09T14:31:46.739Z",
+                      "startTime": "2026-11-27T06:59:52.626Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -1593,13 +1647,345 @@
           ]
         }
       ]
+    },
+    {
+      "title": "..\\recorded\\S1.spec.ts",
+      "file": "../recorded/S1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1: Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page opens and shows the signed-in user.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2883,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 440
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 255
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 60
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 168
+                    },
+                    {
+                      "title": "click link \"Upload data\" (number 1)",
+                      "duration": 959
+                    },
+                    {
+                      "title": "click link \"Back to Pipelines\"",
+                      "duration": 114
+                    },
+                    {
+                      "title": "see \"Choose a pipeline to upload data into.\"",
+                      "duration": 39
+                    },
+                    {
+                      "title": "see \"analyst@example.com\"",
+                      "duration": 21
+                    }
+                  ],
+                  "startTime": "2026-11-27T07:00:01.749Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4bcc566808364be5f63a-3dd39a2131f1145bc98a",
+          "file": "../recorded/S1.spec.ts",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "..\\recorded\\S2.spec.ts",
+      "file": "../recorded/S2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S2: Sign in as analyst@example.com with the wrong password not-the-password. The sign-in must fail with an error, and the login page must stay open.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1486,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 233
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 146
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 101
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 47
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 110
+                    },
+                    {
+                      "title": "see \"Invalid email or password\"",
+                      "duration": 398
+                    },
+                    {
+                      "title": "see \"Sign in to Pipeline Console.\"",
+                      "duration": 19
+                    }
+                  ],
+                  "startTime": "2026-11-27T07:00:05.035Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "74fe19601381a89b9c11-e56e0b9205296205f4f0",
+          "file": "../recorded/S2.spec.ts",
+          "line": 6,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "..\\recorded\\S4.spec.ts",
+      "file": "../recorded/S4.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S4: Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page lists the required columns of the Customer Import pipeline and of the Sales Transactions pipeline.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1520,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 215
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 163
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 59
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 115
+                    },
+                    {
+                      "title": "see \"customer_id\"",
+                      "duration": 372
+                    },
+                    {
+                      "title": "see \"signup_date\"",
+                      "duration": 21
+                    },
+                    {
+                      "title": "see \"order_id\"",
+                      "duration": 21
+                    },
+                    {
+                      "title": "see \"amount\"",
+                      "duration": 26
+                    },
+                    {
+                      "title": "see \"currency\"",
+                      "duration": 29
+                    },
+                    {
+                      "title": "see \"order_date\"",
+                      "duration": 23
+                    }
+                  ],
+                  "startTime": "2026-11-27T07:00:06.581Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "89bd2ee82db1c5d89594-34f8688fa223fd077f12",
+          "file": "../recorded/S4.spec.ts",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "..\\recorded\\S8.spec.ts",
+      "file": "../recorded/S8.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S8: Sign in as analyst@example.com with the password {{password}}. Upload the file sales-warnings.csv to the Sales Transactions pipeline. Accept the warnings and run the pipeline anyway. Then open the run history and find the new run.",
+          "ok": true,
+          "tags": [
+            "example.com"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "agent-recorded",
+              "projectName": "agent-recorded",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3085,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "open /",
+                      "duration": 211
+                    },
+                    {
+                      "title": "fill textbox \"Email\"",
+                      "duration": 162
+                    },
+                    {
+                      "title": "fill textbox \"Password\"",
+                      "duration": 64
+                    },
+                    {
+                      "title": "click button \"Sign in\"",
+                      "duration": 123
+                    },
+                    {
+                      "title": "click link \"Upload data\" (number 2)",
+                      "duration": 505
+                    },
+                    {
+                      "title": "upload sales-warnings.csv with button \"CSV file\"",
+                      "duration": 120
+                    },
+                    {
+                      "title": "click button \"Upload\"",
+                      "duration": 163
+                    },
+                    {
+                      "title": "click button \"Run anyway\"",
+                      "duration": 425
+                    },
+                    {
+                      "title": "see \"Run succeeded with warnings\"",
+                      "duration": 429
+                    },
+                    {
+                      "title": "click link \"View runs\"",
+                      "duration": 113
+                    },
+                    {
+                      "title": "see \"History of pipeline runs, newest first.\"",
+                      "duration": 18
+                    },
+                    {
+                      "title": "see \"sales-warnings.csv\"",
+                      "duration": 369
+                    }
+                  ],
+                  "startTime": "2026-11-27T07:00:08.151Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "13ec60cebabcdb4bdbc8-696dad49ffe0e8a9e8f7",
+          "file": "../recorded/S8.spec.ts",
+          "line": 22,
+          "column": 1
+        }
+      ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-10-09T14:30:21.809Z",
-    "duration": 91696.632,
-    "expected": 5,
+    "startTime": "2026-11-27T06:58:07.408Z",
+    "duration": 124292.981,
+    "expected": 9,
     "skipped": 0,
     "unexpected": 11,
     "flaky": 0

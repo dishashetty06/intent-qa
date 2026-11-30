@@ -3,11 +3,15 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import type { ModelReply } from './actions.ts'
 import { InvalidModelReplyError, type ChatModel } from './llm.ts'
 import { runIntent, type RunOptions, type RunStep } from './loop.ts'
-import type { ChatMessage } from './prompt.ts'
-import { refOf } from './test-helpers.ts'
+import {
+  assertText,
+  click,
+  fill,
+  finishPass,
+  scriptedModel,
+} from './test-helpers.ts'
 
 const TARGET_URL = 'http://app.test/'
 const SECRET = 'p4ss-secret'
@@ -23,58 +27,6 @@ const APP_PAGE = `<!doctype html>
   <p id="msg"></p>
   <a href="http://evil.test/">Leave</a>
 </main>`
-
-type Step = (prompt: string) => Partial<ModelReply>
-
-/** A fake model that follows a script and records every prompt it got. */
-function scriptedModel(script: Step[]): ChatModel & { prompts: string[] } {
-  const prompts: string[] = []
-  return {
-    prompts,
-    complete(messages: readonly ChatMessage[]) {
-      const prompt = messages.map((message) => message.content).join('\n')
-      prompts.push(prompt)
-      const step = script[Math.min(prompts.length - 1, script.length - 1)]
-      const reply: ModelReply = {
-        thought: 'Next step.',
-        action: 'click',
-        ref: null,
-        value: null,
-        file: null,
-        text: null,
-        verdict: null,
-        reason: null,
-        ...step?.(prompt),
-      }
-      return Promise.resolve({
-        content: JSON.stringify(reply),
-        usage: { promptTokens: 90, completionTokens: 10, totalTokens: 100 },
-      })
-    },
-  }
-}
-
-const fill =
-  (element: string, value: string): Step =>
-  (prompt) => ({
-    action: 'fill',
-    ref: refOf(prompt, element),
-    value,
-  })
-const click =
-  (element: string): Step =>
-  (prompt) => ({
-    action: 'click',
-    ref: refOf(prompt, element),
-  })
-const assertText =
-  (text: string): Step =>
-  () => ({ action: 'assert', text })
-const finishPass: Step = () => ({
-  action: 'finish',
-  verdict: 'PASS',
-  reason: 'Signed in.',
-})
 
 describe('runIntent', () => {
   let browser: Browser
@@ -243,6 +195,26 @@ describe('runIntent', () => {
       verdict: 'BLOCKED',
       reason: 'The page left the target site: http://evil.test/',
     })
+  })
+
+  it('takes over from a replay on the current page', async () => {
+    await page.goto('http://app.test/where-the-replay-stopped')
+    const model = scriptedModel([finishPass])
+
+    const report = await run(model, {
+      handover: {
+        replayedSteps: ['click button "Sign in" -> OK: Clicked.'],
+        asserts: [{ text: 'Welcome', ok: true }],
+      },
+    })
+
+    // The replay already saw "Welcome", so the model may finish at once.
+    expect(report.verdict).toBe('PASS')
+    expect(model.prompts[0]).toContain('where-the-replay-stopped')
+    expect(model.prompts[0]).toContain(
+      '1. (replayed) click button "Sign in" -> OK: Clicked.',
+    )
+    expect(model.prompts[0]).toContain('[passed] Welcome')
   })
 
   it('blocks a run that repeats the same action', async () => {

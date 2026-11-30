@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Page } from 'playwright'
+import type { Locator, Page } from 'playwright'
 import type { Action } from './actions.ts'
 import { resolveSecrets, type Secrets } from './secrets.ts'
 
@@ -32,22 +32,27 @@ function firstLine(error: unknown): string {
   return message.split('\n')[0] ?? message
 }
 
+/** Finds the element that an action names in its ref field. */
+export type Locate = (ref: string) => Locator
+
 /**
  * Carries out one action. A failure, such as a missing element, is a result
  * and not an exception, so that the agent can see it and try something else.
  * `finish` needs no browser work: the agent loop handles it.
+ * By default a ref is a snapshot ref. A replay passes its own `locate`.
  */
 export async function execute(
   page: Page,
   action: Action,
   options: ExecutorOptions,
+  locate: Locate = (ref) => page.getByRef(ref),
 ): Promise<ActionResult> {
   const timeout = options.actionTimeoutMs
 
   try {
     switch (action.type) {
       case 'click':
-        await page.getByRef(action.ref).click({ timeout })
+        await locate(action.ref).click({ timeout })
         return { ok: true, message: `Clicked ${action.ref}.` }
 
       case 'fill': {
@@ -55,7 +60,7 @@ export async function execute(
         if (!resolved.ok) {
           return { ok: false, message: resolved.error }
         }
-        await page.getByRef(action.ref).fill(resolved.value, { timeout })
+        await locate(action.ref).fill(resolved.value, { timeout })
         return { ok: true, message: `Filled ${action.ref}.` }
       }
 
@@ -67,7 +72,7 @@ export async function execute(
             message: `File "${action.file}" is not in the allowed fixture files.`,
           }
         }
-        await page.getByRef(action.ref).setInputFiles(path, { timeout })
+        await locate(action.ref).setInputFiles(path, { timeout })
         return { ok: true, message: `Chose ${action.file} in ${action.ref}.` }
       }
 

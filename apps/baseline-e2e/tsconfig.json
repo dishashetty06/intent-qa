@@ -7,5 +7,5 @@
     "types": ["node"],
     "allowImportingTsExtensions": true
   },
-  "include": ["playwright.config.ts", "src", "tests"]
+  "include": ["playwright.config.ts", "src", "tests", "recorded"]
 }

@@ -1,0 +1,53 @@
+{
+  "id": "S2",
+  "goal": "Sign in as analyst@example.com with the wrong password not-the-password. The sign-in must fail with an error, and the login page must stay open.",
+  "expectedOutcomes": [
+    "Invalid email or password",
+    "Sign in to Pipeline Console."
+  ],
+  "startPath": "/",
+  "source": {
+    "run": "2026-10-10T07-58-52-S2",
+    "model": "openai/gpt-oss-20b"
+  },
+  "steps": [
+    {
+      "type": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Email"
+      },
+      "value": "analyst@example.com"
+    },
+    {
+      "type": "click",
+      "target": {
+        "role": "button",
+        "name": "Sign in"
+      }
+    },
+    {
+      "type": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Password"
+      },
+      "value": "not-the-password"
+    },
+    {
+      "type": "click",
+      "target": {
+        "role": "button",
+        "name": "Sign in"
+      }
+    },
+    {
+      "type": "assert",
+      "text": "Invalid email or password"
+    },
+    {
+      "type": "assert",
+      "text": "Sign in to Pipeline Console."
+    }
+  ]
+}

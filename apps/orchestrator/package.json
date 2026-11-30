@@ -7,11 +7,15 @@
     "dev": "node --watch --env-file-if-exists=../../.env src/index.ts",
     "start": "node --env-file-if-exists=../../.env src/index.ts",
     "agent:run": "node --env-file-if-exists=../../.env src/cli/run-intent.ts",
+    "agent:record": "node src/cli/record-run.ts",
+    "agent:heal": "node --env-file-if-exists=../../.env src/cli/heal-run.ts",
+    "agent:measure": "node --env-file-if-exists=../../.env src/cli/measure-run.ts",
     "typecheck": "tsc",
     "test": "vitest run"
   },
   "dependencies": {
     "fastify": "^5.12.5",
+    "gpt-tokenizer": "4.1.0",
     "playwright": "1.64.0",
     "zod": "^4.6.5"
   },

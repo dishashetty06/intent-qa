@@ -27,6 +27,11 @@ export interface PromptInput {
   outcomes: readonly OutcomeState[]
   allowedFiles: readonly string[]
   history: readonly StepRecord[]
+  /**
+   * Steps that a recorded test did before the agent took over, each as one
+   * line with its result. Shown before the agent's own steps.
+   */
+  replayedSteps?: readonly string[]
   observation: Observation
   /** Why the model's previous reply was rejected, if it was. */
   invalidReply?: string
@@ -68,16 +73,21 @@ export function describeAction(action: Action): string {
   }
 }
 
-function describeHistory(history: readonly StepRecord[]): string {
-  if (history.length === 0) {
+function describeHistory(
+  replayed: readonly string[],
+  history: readonly StepRecord[],
+): string {
+  const lines = [
+    ...replayed.map((line) => `(replayed) ${line}`),
+    ...history.map(
+      (step) =>
+        `${describeAction(step.action)} -> ${step.result.ok ? 'OK' : 'FAILED'}: ${step.result.message}`,
+    ),
+  ]
+  if (lines.length === 0) {
     return 'None yet.'
   }
-  return history
-    .map(
-      (step, index) =>
-        `${String(index + 1)}. ${describeAction(step.action)} -> ${step.result.ok ? 'OK' : 'FAILED'}: ${step.result.message}`,
-    )
-    .join('\n')
+  return lines.map((line, index) => `${String(index + 1)}. ${line}`).join('\n')
 }
 
 function bulletList(items: readonly string[]): string {
@@ -116,6 +126,7 @@ export function buildMessages({
   outcomes,
   allowedFiles,
   history,
+  replayedSteps = [],
   observation,
   invalidReply,
 }: PromptInput): ChatMessage[] {
@@ -136,8 +147,10 @@ export function buildMessages({
     'Allowed files:',
     bulletList(allowedFiles),
     '',
-    'Steps so far:',
-    describeHistory(history),
+    replayedSteps.length === 0
+      ? 'Steps so far:'
+      : 'Steps so far. A recorded test did the replayed steps. It stopped when a step failed, so continue from the current page:',
+    describeHistory(replayedSteps, history),
     '',
     `Current page: ${observation.title} (${observation.url})`,
     observation.snapshot,

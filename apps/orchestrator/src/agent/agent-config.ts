@@ -21,7 +21,8 @@ export interface AgentConfig {
 
 const SECRET_PREFIX = 'SECRET_'
 
-function secretsFromEnv(env: NodeJS.ProcessEnv): Secrets {
+/** Secrets from `SECRET_*` variables: SECRET_PASSWORD fills {{password}}. */
+export function secretsFromEnv(env: NodeJS.ProcessEnv): Secrets {
   return Object.fromEntries(
     Object.entries(env)
       .filter(

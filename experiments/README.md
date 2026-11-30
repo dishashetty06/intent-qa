@@ -33,7 +33,7 @@ Run these commands from the repository root, in this order:
 
 ```sh
 pnpm experiment:variants   # build every variant (about 5 minutes)
-pnpm experiment:baseline   # run both baseline suites on every variant (about 10 minutes)
+pnpm experiment:baseline   # run the three suites on every variant (about 15 minutes)
 pnpm experiment:summary    # write results/baseline-summary.csv and .md
 ```
 
@@ -43,4 +43,5 @@ The variants build from the committed `HEAD`. Commit changes to the target app o
 
 - [results/baseline-findings.md](results/baseline-findings.md) compares the results with the predictions in `apps/baseline-e2e/LOCATORS.md`.
 - [results/baseline-summary.md](results/baseline-summary.md) has the tables. `baseline-summary.csv` has the same data for analysis.
+- [results/observation-size/](results/observation-size/README.md) compares the tokens of the page as HTML and as the accessibility tree.
 - `results/baseline/` has the raw Playwright JSON report of each variant.

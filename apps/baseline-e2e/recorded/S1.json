@@ -1,0 +1,61 @@
+{
+  "id": "S1",
+  "goal": "Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page opens and shows the signed-in user.",
+  "expectedOutcomes": [
+    "Choose a pipeline to upload data into.",
+    "analyst@example.com"
+  ],
+  "startPath": "/",
+  "source": {
+    "run": "2026-10-09T16-37-57-S1",
+    "model": "openai/gpt-oss-20b"
+  },
+  "steps": [
+    {
+      "type": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Email"
+      },
+      "value": "analyst@example.com"
+    },
+    {
+      "type": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Password"
+      },
+      "value": "{{password}}"
+    },
+    {
+      "type": "click",
+      "target": {
+        "role": "button",
+        "name": "Sign in"
+      }
+    },
+    {
+      "type": "click",
+      "target": {
+        "role": "link",
+        "name": "Upload data",
+        "nth": 0
+      }
+    },
+    {
+      "type": "click",
+      "target": {
+        "role": "link",
+        "name": "Back to Pipelines"
+      }
+    },
+    {
+      "type": "assert",
+      "text": "Choose a pipeline to upload data into."
+    },
+    {
+      "type": "assert",
+      "text": "analyst@example.com"
+    }
+  ]
+}
