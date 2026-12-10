@@ -178,6 +178,23 @@ describe('replay and self-heal', () => {
     })
   })
 
+  it('calls beforeAgentObserve only once the agent takes over', async () => {
+    await serve('Log in')
+    let observed = 0
+    const model = scriptedModel([click('button "Log in"'), finishPass])
+
+    await replayWithHeal({
+      ...options(model),
+      beforeAgentObserve: () => {
+        observed += 1
+        return Promise.resolve()
+      },
+    })
+
+    expect(observed).toBe(model.prompts.length)
+    expect(observed).toBeGreaterThan(0)
+  })
+
   it('blocks a failed replay when no model is set', async () => {
     await serve('Log in')
 
