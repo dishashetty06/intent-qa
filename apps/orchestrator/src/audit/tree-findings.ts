@@ -75,10 +75,14 @@ export function findTreeIssues(snapshot: string): TreeFinding[] {
   const findings: TreeFinding[] = []
   const controls = nodes.filter((node) => isActionableRole(node.role))
 
+  const unnamed = new Map<string, number>()
   for (const node of controls) {
     if (node.name === null || node.name.trim() === '') {
-      findings.push({ rule: 'unnamed-control', element: node.role, count: 1 })
+      unnamed.set(node.role, (unnamed.get(node.role) ?? 0) + 1)
     }
+  }
+  for (const [element, count] of unnamed) {
+    findings.push({ rule: 'unnamed-control', element, count })
   }
 
   const sameName = new Map<string, number>()

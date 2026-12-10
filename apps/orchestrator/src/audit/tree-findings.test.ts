@@ -22,6 +22,20 @@ describe('findTreeIssues', () => {
     ])
   })
 
+  it('counts unnamed controls of the same role once', () => {
+    const snapshot = [
+      '- main [ref=e3]:',
+      '  - textbox [ref=e4]',
+      '  - textbox [ref=e5]',
+      '  - button [ref=e6]',
+    ].join('\n')
+
+    expect(findTreeIssues(snapshot)).toEqual([
+      { rule: 'unnamed-control', element: 'textbox', count: 2 },
+      { rule: 'unnamed-control', element: 'button', count: 1 },
+    ])
+  })
+
   it('finds controls that share a role and name', () => {
     const snapshot = [
       '- list [ref=e35]:',
