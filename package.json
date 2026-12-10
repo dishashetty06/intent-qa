@@ -19,6 +19,8 @@
     "experiment:variants": "pnpm --filter @intentqa/experiments variants:build",
     "experiment:baseline": "pnpm --filter @intentqa/experiments baseline:run",
     "experiment:summary": "pnpm --filter @intentqa/experiments baseline:summary",
+    "experiment:agent": "pnpm --filter @intentqa/experiments agent:run",
+    "experiment:summary-agent": "pnpm --filter @intentqa/experiments agent:summary",
     "build": "pnpm -r run --if-present build",
     "typecheck": "pnpm -r run --if-present typecheck",
     "test": "pnpm -r --workspace-concurrency=1 run --if-present test",
