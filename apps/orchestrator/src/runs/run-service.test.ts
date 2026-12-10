@@ -1,4 +1,10 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -159,6 +165,35 @@ describe('RunService', () => {
       healed: null,
     })
     expect(service.activeRun).toBeNull()
+  })
+
+  it('audits each replayed page and saves the issues', async () => {
+    const service = new RunService({ ...options, audit: true })
+
+    const started = service.start({
+      kind: 'recording',
+      targetUrl,
+      recordingId: 'S9',
+    })
+    if (!started.ok) throw new Error(started.error)
+    const seen = await events(service, started.id)
+
+    // One audit before each of the three replayed steps.
+    const audits = seen.filter((event) => event.type === 'accessibility')
+    expect(audits.map((event) => event.states)).toEqual([1, 2, 3])
+    // The test page has no lang attribute, which axe-core reports.
+    expect(audits.at(-1)?.issues).toContainEqual(
+      expect.objectContaining({ source: 'axe', rule: 'html-has-lang' }),
+    )
+    expect(seen.at(-1)).toMatchObject({ type: 'finished', verdict: 'PASS' })
+    expect(
+      JSON.parse(
+        readFileSync(
+          join(root, 'runs', started.id, 'accessibility.json'),
+          'utf8',
+        ),
+      ),
+    ).toMatchObject({ issues: audits.at(-1)?.issues })
   })
 
   it('shows a finished run again after a restart', async () => {

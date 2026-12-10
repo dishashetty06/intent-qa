@@ -1,6 +1,6 @@
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
-import type { Browser } from 'playwright'
+import type { Browser, Page } from 'playwright'
 import { evaluateChecklist, type OutcomeState } from '../agent/checklist.ts'
 import type { GuardrailLimits } from '../agent/guardrails.ts'
 import { loadIntentFile, type IntentFile } from '../agent/intent-file.ts'
@@ -9,6 +9,12 @@ import { runIntent, type RunStep } from '../agent/loop.ts'
 import type { SettleOptions } from '../agent/observer.ts'
 import type { Secrets } from '../agent/secrets.ts'
 import type { Verdict } from '../agent/verdict.ts'
+import {
+  summarizeIssues,
+  type AuditedState,
+  type IssueSummary,
+} from '../audit/audit-report.ts'
+import { auditPage } from '../audit/page-audit.ts'
 import { replayWithHeal } from '../record/heal.ts'
 import type { ReplayStep } from '../record/replay.ts'
 import { loadRecording, saveRecording } from '../record/save.ts'
@@ -51,6 +57,13 @@ export type RunEvent =
   | { type: 'started'; run: RunInfo }
   | { type: 'step'; step: StepEvent }
   | {
+      /** The accessibility issues so far, sent after each audited page. */
+      type: 'accessibility'
+      issues: IssueSummary[]
+      /** How many page states were audited. */
+      states: number
+    }
+  | {
       type: 'finished'
       verdict: Verdict
       reason: string
@@ -87,7 +100,19 @@ export interface RunServiceOptions {
   actionTimeoutMs?: number
   settle?: SettleOptions
   limits?: Partial<Omit<GuardrailLimits, 'allowedOrigin'>>
+  /**
+   * Audits the accessibility of each page state the run sees, with axe-core
+   * and the tree rules. It costs no tokens, but takes about a second a page.
+   */
+  audit?: boolean
   now?: () => Date
+}
+
+/** Audits the pages of one run and keeps the issues. */
+interface RunAudit {
+  visit: (page: Page, label: string) => Promise<void>
+  /** Saves accessibility.json in the run folder. */
+  save: () => void
 }
 
 export type StartResult =
@@ -400,6 +425,38 @@ export class RunService {
     }
   }
 
+  /** Null when auditing is off. */
+  private audit(record: RunRecord): RunAudit | null {
+    if (this.options.audit !== true) {
+      return null
+    }
+    const states: AuditedState[] = []
+    return {
+      visit: async (page, label) => {
+        let issues
+        try {
+          issues = await auditPage(page)
+        } catch {
+          // An audit must never fail the test run, for example when the page
+          // navigates while axe-core reads it. The state is left out.
+          return
+        }
+        states.push({ label, url: page.url(), issues })
+        this.emit(record, {
+          type: 'accessibility',
+          issues: summarizeIssues(states),
+          states: states.length,
+        })
+      },
+      save: () => {
+        writeFileSync(
+          join(record.dir, 'accessibility.json'),
+          JSON.stringify({ issues: summarizeIssues(states), states }, null, 2),
+        )
+      },
+    }
+  }
+
   private executor() {
     return {
       fixturesDir: this.options.fixturesDir,
@@ -414,7 +471,10 @@ export class RunService {
     intent: IntentFile,
     named: NamedModel,
   ): Promise<void> {
-    const page = await browser.newPage()
+    // A context, so that axe-core may open its helper page.
+    const page = await (await browser.newContext()).newPage()
+    const audit = this.audit(record)
+    let observed = 0
     const report = await runIntent({
       page,
       model: named.model,
@@ -425,6 +485,17 @@ export class RunService {
       onStep: (step) => {
         this.emit(record, { type: 'step', step: agentStep(step) })
       },
+      ...(audit === null
+        ? {}
+        : {
+            beforeObserve: (observedPage: Page) => {
+              observed += 1
+              return audit.visit(
+                observedPage,
+                `before agent step ${String(observed)}`,
+              )
+            },
+          }),
       ...(this.options.settle === undefined
         ? {}
         : { settle: this.options.settle }),
@@ -436,6 +507,7 @@ export class RunService {
       join(record.dir, 'report.json'),
       JSON.stringify({ id: intent.id, model: named.name, ...report }, null, 2),
     )
+    audit?.save()
     this.emit(record, {
       type: 'finished',
       verdict: report.verdict,
@@ -452,7 +524,10 @@ export class RunService {
     browser: Browser,
     recording: ReturnType<typeof loadRecording>,
   ): Promise<void> {
-    const page = await browser.newPage()
+    // A context, so that axe-core may open its helper page.
+    const page = await (await browser.newContext()).newPage()
+    const audit = this.audit(record)
+    let observed = 0
     const report = await replayWithHeal({
       page,
       recording,
@@ -468,6 +543,19 @@ export class RunService {
       onAgentStep: (step) => {
         this.emit(record, { type: 'step', step: agentStep(step) })
       },
+      ...(audit === null
+        ? {}
+        : {
+            beforeStep: (index: number) =>
+              audit.visit(page, `before replayed step ${String(index)}`),
+            beforeAgentObserve: (observedPage: Page) => {
+              observed += 1
+              return audit.visit(
+                observedPage,
+                `before agent step ${String(observed)}`,
+              )
+            },
+          }),
       ...(this.options.settle === undefined
         ? {}
         : { settle: this.options.settle }),
@@ -489,6 +577,7 @@ export class RunService {
         2,
       ),
     )
+    audit?.save()
     let healed: string | null = null
     if (report.healed !== null) {
       healed = basename(
