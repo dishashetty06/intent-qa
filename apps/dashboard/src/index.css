@@ -625,3 +625,86 @@ h3 {
   padding: 8px 0 0;
   cursor: pointer;
 }
+
+/* Accessibility audit */
+
+.a11y {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.a11y-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.impact-counts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.impact {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.impact.critical {
+  color: var(--fail);
+  background: var(--fail-soft);
+}
+
+.impact.serious {
+  color: var(--blocked);
+  background: var(--blocked-soft);
+}
+
+.impact.moderate {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.impact.minor {
+  color: var(--replay);
+  background: var(--replay-soft);
+}
+
+.issues {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.issues th,
+.issues td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.issues th {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.issues code {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.issues .rule {
+  color: var(--muted);
+}

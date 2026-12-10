@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
+import { AccessibilityPanel } from './AccessibilityPanel.tsx'
 import { api, type OutcomeState, type StepEvent } from './api.ts'
 import {
   isRunning,
@@ -201,6 +202,10 @@ export function RunView({ state }: { state: RunState }) {
           </figcaption>
         </figure>
       </div>
+
+      {state.accessibility && (
+        <AccessibilityPanel audit={state.accessibility} running={running} />
+      )}
     </section>
   )
 }
