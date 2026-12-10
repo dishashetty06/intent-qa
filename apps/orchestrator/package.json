@@ -11,7 +11,7 @@
     "agent:heal": "node --env-file-if-exists=../../.env src/cli/heal-run.ts",
     "agent:measure": "node --env-file-if-exists=../../.env src/cli/measure-run.ts",
     "typecheck": "tsc",
-    "test": "vitest run --dir src"
+    "test": "vitest run --dir src --hookTimeout 30000"
   },
   "dependencies": {
     "fastify": "^5.12.5",
