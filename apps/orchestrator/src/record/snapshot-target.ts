@@ -54,10 +54,12 @@ export function locatorFor(
 export type TargetResult =
   { ok: true; target: ElementTarget } | { ok: false; error: string }
 
-interface SnapshotNode {
+export interface SnapshotNode {
   role: string
   name: string | null
   ref: string | null
+  /** The bracketed flags, for example `level=1` or `cursor=pointer`. */
+  attributes: string[]
 }
 
 /** `role "name" [attribute] [ref=e7]`, the start of a snapshot key. */
@@ -98,11 +100,15 @@ export function parseSnapshotLine(line: string): SnapshotNode | null {
   if (quotedName !== undefined && name === null) {
     return null
   }
-  const ref = /\[ref=([^\]]+)\]/.exec(attributes)?.[1] ?? null
-  return { role, name, ref }
+  const flags = [...attributes.matchAll(/\[([^\]]+)\]/g)].map(
+    ([, flag = '']) => flag,
+  )
+  const ref =
+    flags.find((flag) => flag.startsWith('ref='))?.slice('ref='.length) ?? null
+  return { role, name, ref, attributes: flags }
 }
 
-function isActionableRole(role: string): role is ActionableRole {
+export function isActionableRole(role: string): role is ActionableRole {
   return (ACTIONABLE_ROLES as readonly string[]).includes(role)
 }
 

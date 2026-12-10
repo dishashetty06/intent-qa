@@ -25,13 +25,25 @@ describe('parseSnapshotLine', () => {
       role: 'button',
       name: 'Sign in',
       ref: 'e17',
+      attributes: ['ref=e17'],
     })
   })
 
   it('reads the ref after other attributes', () => {
     expect(
       parseSnapshotLine('- textbox "Password" [active] [invalid] [ref=e16]'),
-    ).toEqual({ role: 'textbox', name: 'Password', ref: 'e16' })
+    ).toEqual({
+      role: 'textbox',
+      name: 'Password',
+      ref: 'e16',
+      attributes: ['active', 'invalid', 'ref=e16'],
+    })
+  })
+
+  it('reads attributes after the ref', () => {
+    expect(
+      parseSnapshotLine('- generic [ref=e9] [cursor=pointer]: Open'),
+    ).toMatchObject({ ref: 'e9', attributes: ['ref=e9', 'cursor=pointer'] })
   })
 
   it('reads a name with escaped quotes', () => {
@@ -39,13 +51,19 @@ describe('parseSnapshotLine', () => {
       role: 'link',
       name: 'Say "hi"',
       ref: 'e3',
+      attributes: ['ref=e3'],
     })
   })
 
   it('reads a key that YAML had to quote as a whole', () => {
     expect(
       parseSnapshotLine('- "button \\"Step 1: start\\" [ref=e91]"'),
-    ).toEqual({ role: 'button', name: 'Step 1: start', ref: 'e91' })
+    ).toEqual({
+      role: 'button',
+      name: 'Step 1: start',
+      ref: 'e91',
+      attributes: ['ref=e91'],
+    })
   })
 
   it('reads an element without a name', () => {
@@ -53,6 +71,7 @@ describe('parseSnapshotLine', () => {
       role: 'paragraph',
       name: null,
       ref: 'e35',
+      attributes: ['ref=e35'],
     })
   })
 
