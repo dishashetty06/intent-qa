@@ -18,16 +18,8 @@ export const VARIANTS: readonly Variant[] = [
   { name: 'A1-a11y-regression', patch: 'A1-a11y-regression.patch' },
 ]
 
-/**
- * The variants named with `--variant <name>`, which may repeat, or every
- * variant when none is named. Throws for an unknown name.
- */
-export function selectVariants(argv: readonly string[]): readonly Variant[] {
-  const { values } = parseArgs({
-    args: [...argv],
-    options: { variant: { type: 'string', multiple: true } },
-  })
-  const names = values.variant ?? []
+/** The variants with these names, or every variant for no names. */
+export function variantsNamed(names: readonly string[]): readonly Variant[] {
   if (names.length === 0) {
     return VARIANTS
   }
@@ -40,6 +32,18 @@ export function selectVariants(argv: readonly string[]): readonly Variant[] {
     }
     return variant
   })
+}
+
+/**
+ * The variants named with `--variant <name>`, which may repeat, or every
+ * variant when none is named. Throws for an unknown name.
+ */
+export function selectVariants(argv: readonly string[]): readonly Variant[] {
+  const { values } = parseArgs({
+    args: [...argv],
+    options: { variant: { type: 'string', multiple: true } },
+  })
+  return variantsNamed(values.variant ?? [])
 }
 
 export const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url))
