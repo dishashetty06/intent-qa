@@ -18,6 +18,7 @@ const runs = new RunService({
   secrets: secretsFromEnv(process.env),
   model,
   launchBrowser: () => chromium.launch(),
+  audit: true,
 })
 const server = buildServer(config, runs)
 
