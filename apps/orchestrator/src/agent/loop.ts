@@ -40,6 +40,11 @@ export interface RunOptions {
   /** Called after each step, for live logs. */
   onStep?: (step: RunStep) => void
   /**
+   * Called on the settled page before each observation, for example to audit
+   * its accessibility. Its time does not count in the step's duration.
+   */
+  beforeObserve?: (page: Page) => Promise<void>
+  /**
    * Set when the agent takes over from a replay. The run starts on the page
    * as the replay left it, instead of opening the target URL again.
    */
@@ -152,6 +157,7 @@ export async function runIntent(options: RunOptions): Promise<RunReport> {
       break
     }
 
+    await options.beforeObserve?.(page)
     const stepStarted = Date.now()
     // Snapshots include input values, so a filled password must be hidden
     // before the snapshot reaches the model or the run log.

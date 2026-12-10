@@ -104,6 +104,20 @@ describe('runIntent', () => {
     expect(model.prompts[2]).toMatch(/textbox "Password".*: \{\{password\}\}/)
   })
 
+  it('calls beforeObserve on the page before each observation', async () => {
+    const seen: string[] = []
+    const model = scriptedModel([click('button "Sign in"'), finishPass])
+
+    await run(model, {
+      beforeObserve: async (observed) => {
+        seen.push(await observed.title())
+      },
+    })
+
+    expect(seen).toHaveLength(2)
+    expect(model.prompts).toHaveLength(2)
+  })
+
   it('fails when an outcome was checked but never seen, even if the model says PASS', async () => {
     const model = scriptedModel([
       fill('textbox "Password"', 'wrong'),
