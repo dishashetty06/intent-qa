@@ -1,0 +1,2 @@
+model,variant,scenario,repeat,verdict,steps,failedSteps,tokens,promptTokens,invalidReplies,durationMs,outcomesPassed,outcomes,run,reason
+openai/gpt-oss-120b,A1-a11y-regression,S2,1,PASS,6,0,8120,6561,1,10363,2,2,2026-12-10T12-12-43-A1-a11y-regression-S2,All expected outcomes passed
