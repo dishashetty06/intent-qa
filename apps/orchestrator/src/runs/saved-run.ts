@@ -85,6 +85,21 @@ const healReportSchema = z.object({
   expectedOutcomes: z.array(z.string()).optional(),
 })
 
+const issueSchema = z.object({
+  source: z.enum(['axe', 'tree']),
+  rule: z.string(),
+  impact: z.enum(['critical', 'serious', 'moderate', 'minor']),
+  help: z.string(),
+  element: z.string(),
+  pages: z.array(z.string()),
+})
+
+/** The accessibility.json that a run with auditing on saves. */
+const accessibilitySchema = z.object({
+  issues: z.array(issueSchema),
+  states: z.array(z.unknown()),
+})
+
 export interface SavedRun {
   info: RunInfo
   events: RunEvent[]
@@ -151,6 +166,24 @@ function scenarioOf(id: string): string {
   return id.slice(20).replace(/^heal-/, '')
 }
 
+/** The accessibility event of a run, or null when it was not audited. */
+function savedAccessibility(runDir: string): RunEvent | null {
+  let raw: unknown
+  try {
+    raw = JSON.parse(readFileSync(join(runDir, 'accessibility.json'), 'utf8'))
+  } catch {
+    return null
+  }
+  const parsed = accessibilitySchema.safeParse(raw)
+  return parsed.success
+    ? {
+        type: 'accessibility',
+        issues: parsed.data.issues,
+        states: parsed.data.states.length,
+      }
+    : null
+}
+
 /**
  * Reads one finished run. `goalOf` finds the goal of a recording, for older
  * replay reports that did not save it. Returns null when the folder has no
@@ -164,6 +197,20 @@ export function loadSavedRun(
   if (!isRunId(id)) {
     return null
   }
+  const run = readReport(runsDir, id, goalOf)
+  const accessibility = savedAccessibility(join(runsDir, id))
+  if (run !== null && accessibility !== null) {
+    // As in a live run, the issues come before the end of the run.
+    run.events.splice(-1, 0, accessibility)
+  }
+  return run
+}
+
+function readReport(
+  runsDir: string,
+  id: string,
+  goalOf: (scenario: string) => { goal: string; expectedOutcomes: string[] },
+): SavedRun | null {
   let raw: unknown
   try {
     raw = JSON.parse(readFileSync(join(runsDir, id, 'report.json'), 'utf8'))

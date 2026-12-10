@@ -118,6 +118,38 @@ describe('saved runs', () => {
     })
   })
 
+  it('adds the saved accessibility issues before the end of the run', () => {
+    const id = '2026-11-27T17-15-00-S5'
+    save(id, AGENT_REPORT)
+    const issue = {
+      source: 'tree',
+      rule: 'ambiguous-name',
+      impact: 'moderate',
+      help: 'Controls with the same role should have different names',
+      element: 'link "Upload data" (2 on the page)',
+      pages: ['/pipelines'],
+    }
+    writeFileSync(
+      join(runsDir, id, 'accessibility.json'),
+      JSON.stringify({ issues: [issue], states: [{}, {}] }),
+    )
+
+    const run = loadSavedRun(runsDir, id, goalOf)
+
+    expect(run?.events.map((event) => event.type)).toEqual([
+      'started',
+      'step',
+      'step',
+      'accessibility',
+      'finished',
+    ])
+    expect(run?.events[3]).toEqual({
+      type: 'accessibility',
+      issues: [issue],
+      states: 2,
+    })
+  })
+
   it('reads an old replay report and finds its goal', () => {
     save('2026-11-27T15-56-45-heal-S2', REPLAY_REPORT)
 
