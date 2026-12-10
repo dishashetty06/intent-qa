@@ -65,19 +65,23 @@ try {
   await browser.close()
 }
 
-for (const { id, reason } of visited.skipped) {
-  console.error(`${id}: skipped, the replay did not pass. ${reason}`)
-}
-const { scenarios } = visited
-for (const { id, states } of scenarios) {
+// A replay that stopped early still shows the pages before the failure,
+// which is often where the accessibility problem is.
+const scenarios = [...visited.scenarios, ...visited.skipped]
+for (const { id, states } of visited.scenarios) {
   const issues = summarizeIssues(states)
   console.log(
     `${id}: ${String(states.length)} states, ${String(issues.length)} issues`,
   )
 }
+for (const { id, states, reason } of visited.skipped) {
+  console.error(
+    `${id}: the replay stopped, so only ${String(states.length)} states were audited. ${reason}`,
+  )
+}
 
-if (scenarios.length === 0) {
-  console.error('No recording replayed, so nothing was audited.')
+if (scenarios.every((scenario) => scenario.states.length === 0)) {
+  console.error('No page was reached, so nothing was audited.')
   process.exit(1)
 }
 
@@ -90,7 +94,7 @@ writeFileSync(
   JSON.stringify(
     {
       targetUrl: url,
-      skipped: visited.skipped,
+      partial: visited.skipped.map(({ id, reason }) => ({ id, reason })),
       issues: summarizeIssues(states),
       scenarios,
     },
@@ -98,5 +102,12 @@ writeFileSync(
     2,
   ) + '\n',
 )
-writeFileSync(markdown, auditMarkdown(states, url))
+writeFileSync(
+  markdown,
+  auditMarkdown(
+    states,
+    url,
+    visited.skipped.map(({ id, reason }) => `${id}: ${reason}`),
+  ),
+)
 console.log(`\nSaved ${relative(startDir, markdown)} and accessibility.json`)

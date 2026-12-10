@@ -21,14 +21,18 @@ export interface VisitedScenario<State> {
 
 export interface VisitResult<State> {
   scenarios: VisitedScenario<State>[]
-  /** The recordings that did not replay, with the reason. */
-  skipped: { id: string; reason: string }[]
+  /**
+   * The recordings that did not replay, with the reason and the states
+   * visited before the replay stopped.
+   */
+  skipped: (VisitedScenario<State> & { reason: string })[]
 }
 
 /**
  * Replays each recording with no model calls and visits every page state
  * that the agent saw: before each step and after the last one. A recording
- * that does not replay is skipped, because it would visit fewer states.
+ * that does not replay is skipped, with the states it visited before it
+ * stopped.
  */
 export async function visitRecordedStates<State>(
   options: VisitOptions<State>,
@@ -52,7 +56,12 @@ export async function visitRecordedStates<State>(
         },
       })
       if (replay.outcome !== 'passed') {
-        result.skipped.push({ id: recording.id, reason: replay.reason })
+        result.skipped.push({
+          id: recording.id,
+          goal: recording.goal,
+          states,
+          reason: replay.reason,
+        })
         continue
       }
       states.push(await options.visit(page, 'after the last step'))

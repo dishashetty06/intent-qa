@@ -96,6 +96,14 @@ describe('auditMarkdown', () => {
     )
   })
 
+  it('lists the replays that stopped early', () => {
+    const markdown = auditMarkdown(STATES, 'http://localhost:5181', [
+      'S1: Step 1 failed: fill textbox "Email".',
+    ])
+
+    expect(markdown).toContain('- S1: Step 1 failed: fill textbox "Email".')
+  })
+
   it('says so when there are no issues', () => {
     expect(auditMarkdown([], 'http://localhost:5181')).toContain(
       'No issues found.',
