@@ -14,6 +14,7 @@
     "agent:record": "pnpm --filter @intentqa/orchestrator agent:record",
     "agent:heal": "pnpm --filter @intentqa/orchestrator agent:heal",
     "agent:measure": "pnpm --filter @intentqa/orchestrator agent:measure",
+    "agent:audit": "pnpm --filter @intentqa/orchestrator agent:audit",
     "e2e:baseline": "pnpm --filter @intentqa/baseline-e2e e2e",
     "experiment:variants": "pnpm --filter @intentqa/experiments variants:build",
     "experiment:baseline": "pnpm --filter @intentqa/experiments baseline:run",
