@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { parseArgs } from 'node:util'
 
 export interface Variant {
   name: string
@@ -14,7 +15,32 @@ export const VARIANTS: readonly Variant[] = [
   { name: 'M3-reorder-dom', patch: 'M3-reorder-dom.patch' },
   { name: 'M4-retext', patch: 'M4-retext.patch' },
   { name: 'M5-release', patch: 'M5-release.patch' },
+  { name: 'A1-a11y-regression', patch: 'A1-a11y-regression.patch' },
 ]
+
+/**
+ * The variants named with `--variant <name>`, which may repeat, or every
+ * variant when none is named. Throws for an unknown name.
+ */
+export function selectVariants(argv: readonly string[]): readonly Variant[] {
+  const { values } = parseArgs({
+    args: [...argv],
+    options: { variant: { type: 'string', multiple: true } },
+  })
+  const names = values.variant ?? []
+  if (names.length === 0) {
+    return VARIANTS
+  }
+  return names.map((name) => {
+    const variant = VARIANTS.find((candidate) => candidate.name === name)
+    if (variant === undefined) {
+      throw new Error(
+        `Unknown variant ${name}. Known: ${VARIANTS.map((known) => known.name).join(', ')}`,
+      )
+    }
+    return variant
+  })
+}
 
 export const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url))
 export const MUTATIONS_DIR = fileURLToPath(

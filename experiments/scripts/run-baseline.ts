@@ -6,13 +6,14 @@ import {
   pnpmExecutable,
   REPO_ROOT,
   RESULTS_DIR,
-  VARIANTS,
+  selectVariants,
   VARIANTS_DIR,
 } from './variants.ts'
 
-// Runs both baseline suites against every built variant and saves one
-// Playwright JSON report per variant in experiments/results/baseline/.
-// Build the variants first with `pnpm experiment:variants`.
+// Runs the baseline suites against every built variant, or those named with
+// --variant, and saves one Playwright JSON report per variant in
+// experiments/results/baseline/. Build the variants first with
+// `pnpm experiment:variants`.
 
 const PORT = 5190
 const TARGET_URL = `http://localhost:${String(PORT)}`
@@ -74,7 +75,7 @@ function runSuites(repeats: number): number | null {
 
 mkdirSync(OUT_DIR, { recursive: true })
 
-for (const variant of VARIANTS) {
+for (const variant of selectVariants(process.argv.slice(2))) {
   const distDir = join(VARIANTS_DIR, variant.name)
   if (!existsSync(distDir)) {
     throw new Error(
