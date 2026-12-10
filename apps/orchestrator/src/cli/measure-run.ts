@@ -1,18 +1,15 @@
-import { mkdirSync, readdirSync, writeFileSync } from 'node:fs'
-import { join, relative, resolve } from 'node:path'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parseArgs } from 'node:util'
 import { chromium } from 'playwright'
 import { secretsFromEnv } from '../agent/agent-config.ts'
 import {
   measurePage,
   sizeReport,
   type MeasuredState,
-  type ScenarioSizes,
 } from '../measure/observation-size.ts'
-import { describeStep } from '../record/recording.ts'
-import { replayRecording } from '../record/replay.ts'
-import { loadRecording } from '../record/save.ts'
+import { visitRecordedStates } from '../record/visit-states.ts'
+import { readReplayArgs, type ReplayArgs } from './replay-args.ts'
 
 // Measures how many tokens each view of the page costs: full HTML, cleaned
 // HTML, the accessibility tree and the visible text. It replays the recorded
@@ -27,103 +24,57 @@ const ACTION_TIMEOUT_MS = 5_000
 const FIXTURES_DIR = fileURLToPath(
   new URL('../../../target-app/fixtures/', import.meta.url),
 )
-const RECORDED_DIR = fileURLToPath(
-  new URL('../../../baseline-e2e/recorded/', import.meta.url),
-)
 const RESULTS_DIR = fileURLToPath(
   new URL('../../../../experiments/results/observation-size/', import.meta.url),
 )
 
 const startDir = process.env.INIT_CWD ?? process.cwd()
 
-function fail(message: string): never {
-  console.error(`${message}\n\n${USAGE}`)
+let args: ReplayArgs
+try {
+  args = readReplayArgs(process.argv.slice(2), startDir)
+} catch (error) {
+  console.error(
+    `${error instanceof Error ? error.message : String(error)}\n\n${USAGE}`,
+  )
   process.exit(EXIT_USAGE)
 }
-
-let values
-try {
-  ;({ values } = parseArgs({
-    args: process.argv.slice(2),
-    options: {
-      url: { type: 'string' },
-      recording: { type: 'string', multiple: true },
-      out: { type: 'string' },
-    },
-  }))
-} catch (error) {
-  fail(error instanceof Error ? error.message : String(error))
-}
-const { url } = values
-if (url === undefined || !URL.canParse(url)) {
-  fail('--url <target URL> is required.')
-}
-
-const paths =
-  values.recording?.map((path) => resolve(startDir, path)) ??
-  readdirSync(RECORDED_DIR)
-    .filter((name) => name.endsWith('.json'))
-    .sort()
-    .map((name) => join(RECORDED_DIR, name))
-if (paths.length === 0) {
-  fail(`No recordings found in ${RECORDED_DIR}.`)
-}
-
-let recordings
-try {
-  recordings = paths.map(loadRecording)
-} catch (error) {
-  fail(error instanceof Error ? error.message : String(error))
-}
-
-const outDir = values.out ? resolve(startDir, values.out) : RESULTS_DIR
-const scenarios: ScenarioSizes[] = []
+const { url, recordings } = args
+const outDir = args.out ?? RESULTS_DIR
 
 const browser = await chromium.launch()
+let visited
 try {
-  for (const recording of recordings) {
-    const page = await browser.newPage()
-    const states: MeasuredState[] = []
-    const measure = async (label: string) => {
-      states.push({ label, url: page.url(), sizes: await measurePage(page) })
-    }
-
-    const replay = await replayRecording({
-      page,
-      recording,
-      targetUrl: url,
-      executor: {
-        fixturesDir: FIXTURES_DIR,
-        secrets: secretsFromEnv(process.env),
-        actionTimeoutMs: ACTION_TIMEOUT_MS,
-      },
-      beforeStep: async (index) => {
-        const step = recording.steps[index - 1]
-        await measure(
-          `before step ${String(index)}${step ? `: ${describeStep(step)}` : ''}`,
-        )
-      },
-    })
-    if (replay.outcome !== 'passed') {
-      // A partial replay would measure fewer states than the agent sees.
-      console.error(
-        `${recording.id}: skipped, the replay did not pass. ${replay.reason}`,
-      )
-      await page.close()
-      continue
-    }
-    await measure('after the last step')
-    await page.close()
-
-    scenarios.push({ id: recording.id, goal: recording.goal, states })
-    const tree = states.reduce((sum, state) => sum + state.sizes.tree.tokens, 0)
-    const html = states.reduce((sum, state) => sum + state.sizes.html.tokens, 0)
-    console.log(
-      `${recording.id}: ${String(states.length)} states, ${String(tree)} tree tokens, ${String(html)} HTML tokens`,
-    )
-  }
+  visited = await visitRecordedStates<MeasuredState>({
+    browser,
+    recordings,
+    targetUrl: url,
+    executor: {
+      fixturesDir: FIXTURES_DIR,
+      secrets: secretsFromEnv(process.env),
+      actionTimeoutMs: ACTION_TIMEOUT_MS,
+    },
+    visit: async (page, label) => ({
+      label,
+      url: page.url(),
+      sizes: await measurePage(page),
+    }),
+  })
 } finally {
   await browser.close()
+}
+
+// A partial replay would measure fewer states than the agent sees.
+for (const { id, reason } of visited.skipped) {
+  console.error(`${id}: skipped, the replay did not pass. ${reason}`)
+}
+const { scenarios } = visited
+for (const { id, states } of scenarios) {
+  const tree = states.reduce((sum, state) => sum + state.sizes.tree.tokens, 0)
+  const html = states.reduce((sum, state) => sum + state.sizes.html.tokens, 0)
+  console.log(
+    `${id}: ${String(states.length)} states, ${String(tree)} tree tokens, ${String(html)} HTML tokens`,
+  )
 }
 
 if (scenarios.length === 0) {
