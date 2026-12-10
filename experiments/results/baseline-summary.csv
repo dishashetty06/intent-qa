@@ -119,3 +119,23 @@ M5-release,legacy,S5,1,0,sign in as the analyst,action: element not found,locato
 M5-release,legacy,S6,1,0,sign in as the analyst,action: element not found,locator('#login-email')
 M5-release,legacy,S7,1,0,sign in as the analyst,action: element not found,locator('#login-email')
 M5-release,legacy,S8,1,0,sign in as the analyst,action: element not found,locator('#login-email')
+A1-a11y-regression,agent-recorded,S1,1,0,"fill textbox ""Email""",action: element not found,"getByRole('textbox', { name: 'Email', exact: true })"
+A1-a11y-regression,agent-recorded,S2,1,0,"fill textbox ""Email""",action: element not found,"getByRole('textbox', { name: 'Email', exact: true })"
+A1-a11y-regression,agent-recorded,S4,1,0,"fill textbox ""Email""",action: element not found,"getByRole('textbox', { name: 'Email', exact: true })"
+A1-a11y-regression,agent-recorded,S8,1,0,"fill textbox ""Email""",action: element not found,"getByRole('textbox', { name: 'Email', exact: true })"
+A1-a11y-regression,best-practice,S1,1,0,sign in as the analyst,action: element not found,getByLabel('Email')
+A1-a11y-regression,best-practice,S2,1,0,sign in with a wrong password,action: element not found,getByLabel('Email')
+A1-a11y-regression,best-practice,S3,1,0,sign in as the analyst,action: element not found,getByLabel('Email')
+A1-a11y-regression,best-practice,S4,1,0,sign in as the analyst,action: element not found,getByLabel('Email')
+A1-a11y-regression,best-practice,S5,1,0,sign in as the analyst,action: element not found,getByLabel('Email')
+A1-a11y-regression,best-practice,S6,1,0,sign in as the analyst,action: element not found,getByLabel('Email')
+A1-a11y-regression,best-practice,S7,1,0,sign in as the analyst,action: element not found,getByLabel('Email')
+A1-a11y-regression,best-practice,S8,1,0,sign in as the analyst,action: element not found,getByLabel('Email')
+A1-a11y-regression,legacy,S1,1,1,,,
+A1-a11y-regression,legacy,S2,1,1,,,
+A1-a11y-regression,legacy,S3,1,1,,,
+A1-a11y-regression,legacy,S4,1,1,,,
+A1-a11y-regression,legacy,S5,1,1,,,
+A1-a11y-regression,legacy,S6,1,1,,,
+A1-a11y-regression,legacy,S7,1,1,,,
+A1-a11y-regression,legacy,S8,1,0,choose Run anyway,action: element not found,"locator('//button[text()=""Run anyway""]')"
