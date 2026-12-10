@@ -64,6 +64,8 @@ It runs two kinds of test against any app URL:
 - **Replay a recorded test.** This needs no model and uses no tokens. When a step fails and `LLM_API_KEY` is set, the agent takes over from that step (see [Self-Heal](#self-heal)).
 - **Run the agent.** You pick a scenario from `experiments/intents/` or write a goal and expected outcomes. This needs `LLM_API_KEY` and uses model tokens.
 
+Under each run the dashboard shows an **Accessibility** panel. Before each step it checks the page with axe-core (WCAG 2.2 A and AA) and with the tree rules (see [Accessibility Audit](#accessibility-audit)), and lists each issue once with the pages where it was seen. The audit uses no tokens. It is saved as `accessibility.json` in the run folder.
+
 One run goes at a time. The orchestrator sends the events to the browser as server-sent events (`GET /api/runs/<id>/events`), so it needs no extra service. Evidence goes to `apps/orchestrator/runs/`, the same as the command-line runs.
 
 ## Baseline E2E Suites
@@ -125,3 +127,41 @@ pnpm agent:measure --url http://localhost:5181
 ```
 
 It writes `observation-size.md` and `.json` to `experiments/results/observation-size/`. [The findings](experiments/results/observation-size/README.md) compare the original app with the variants.
+
+## Accessibility Audit
+
+The agent finds elements through the accessibility tree, as a screen reader does. A control that has no name or shares its name with another control is hard for the agent to find, and hard for a screen reader user too. `agent:audit` reports these problems on every page that the recorded tests visit. It replays the tests with no model calls:
+
+```sh
+pnpm agent:audit --url http://localhost:5181
+```
+
+Each page is checked in two ways:
+
+| Source     | What it checks                                                                                                                                                                                                            |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| axe-core   | The WCAG 2.2 A and AA rules, for example a field without a label or text with too little contrast                                                                                                                         |
+| Tree rules | The tree that the agent reads: a control without a name (`unnamed-control`), controls with the same role and name (`ambiguous-name`), and an element that looks clickable but is not a control (`clickable-without-role`) |
+
+It writes `accessibility.md` and `.json` to `experiments/results/accessibility/`. When a replay stops at a failed step, the pages before that step are still checked. [The findings](experiments/results/accessibility/README.md) compare the variants.
+
+## Agent Experiment
+
+`experiment:agent` runs the agent on the built variants and saves one result per run. It runs again where it stopped, so it can continue over several days on the free tier:
+
+```sh
+pnpm experiment:agent --model openai/gpt-oss-120b --variant M4-retext --repeats 3
+pnpm experiment:summary-agent
+```
+
+Without `--variant` it runs every variant, and without `--scenario` every intent in `experiments/intents/`. `--max-runs` limits the runs of one call. The command stops when the model API fails, for example when the daily tokens are used up, and does not save that run. The summary puts the agent's pass rate next to the baseline suites in `experiments/results/agent-summary.md`. [experiments/README.md](experiments/README.md) explains the variants.
+
+## Continuous Integration
+
+`.github/workflows/ci.yml` runs on every push and pull request:
+
+1. **check** runs `pnpm check` and the production builds.
+2. **baseline-e2e** runs the three Playwright suites.
+3. **self-heal** replays each recorded test with no model. When a replay fails and the repository has an `LLM_API_KEY` secret, the agent takes over and saves a repaired test in the uploaded `self-heal-runs` files. Without the secret, a failed replay fails the job.
+
+This is the cost model of the project: every run replays for free, and the model is called only when the app has changed under a test.
