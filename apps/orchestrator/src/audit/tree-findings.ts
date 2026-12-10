@@ -65,9 +65,13 @@ function readTree(snapshot: string): TreeNode[] {
   return nodes
 }
 
-/** Finds the problems of one page state, the snapshot the agent sees. */
+/**
+ * Finds the problems of one page state, the snapshot the agent sees. Only
+ * elements with a ref count: an element without one, such as the page behind
+ * a modal dialog, is hidden from the agent and from screen readers.
+ */
 export function findTreeIssues(snapshot: string): TreeFinding[] {
-  const nodes = readTree(snapshot)
+  const nodes = readTree(snapshot).filter((node) => node.ref !== null)
   const findings: TreeFinding[] = []
   const controls = nodes.filter((node) => isActionableRole(node.role))
 

@@ -58,6 +58,21 @@ describe('findTreeIssues', () => {
     ])
   })
 
+  it('ignores elements without a ref, such as the page behind a modal', () => {
+    const snapshot = [
+      '- generic:',
+      '  - main:',
+      '    - link:',
+      '      - /url: /pipelines',
+      '      - text: Back to Pipelines',
+      '    - button',
+      '- alertdialog "Pipeline warnings" [ref=e2]:',
+      '  - button "Run anyway" [ref=e9]',
+    ].join('\n')
+
+    expect(findTreeIssues(snapshot)).toEqual([])
+  })
+
   it('ignores clickable elements inside a control', () => {
     const snapshot = [
       '- link "Open" [ref=e4] [cursor=pointer]:',
