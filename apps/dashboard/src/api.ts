@@ -30,9 +30,23 @@ export type OutcomeState =
   | { text: string; status: 'next'; failedAttempts: number }
   | { text: string; status: 'pending' }
 
+export type Impact = 'critical' | 'serious' | 'moderate' | 'minor'
+
+/** An accessibility problem, from axe-core or from the tree the agent reads. */
+export interface Issue {
+  source: 'axe' | 'tree'
+  rule: string
+  impact: Impact
+  help: string
+  element: string
+  /** The URL paths where it was seen. */
+  pages: string[]
+}
+
 export type RunEvent =
   | { type: 'started'; run: RunInfo }
   | { type: 'step'; step: StepEvent }
+  | { type: 'accessibility'; issues: Issue[]; states: number }
   | {
       type: 'finished'
       verdict: Verdict
