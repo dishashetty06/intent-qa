@@ -85,6 +85,13 @@ interface RunRecord {
   done: boolean
 }
 
+/** A folder of tests, and the app they are written for. */
+export interface TestFolder {
+  dir: string
+  /** The app's URL, which the dashboard fills in when a test is picked. */
+  targetUrl?: string
+}
+
 export interface RunServiceOptions {
   /** Each run saves its evidence in a folder here. */
   runsDir: string
@@ -92,9 +99,9 @@ export interface RunServiceOptions {
    * Folders of intent files that the dashboard offers, such as
    * experiments/intents. When two folders have the same id, the first wins.
    */
-  intentsDirs: readonly string[]
+  intentsDirs: readonly TestFolder[]
   /** Folders of recorded tests that the dashboard can replay. */
-  recordingsDirs: readonly string[]
+  recordingsDirs: readonly TestFolder[]
   fixturesDir: string
   secrets: Secrets
   /** The agent's model, or null when no API key is set. */
@@ -126,6 +133,8 @@ export interface Choice {
   id: string
   goal: string
   expectedOutcomes: string[]
+  /** The app that the test is written for, when its folder names one. */
+  targetUrl?: string
 }
 
 function timestamp(date: Date): string {
@@ -142,26 +151,36 @@ function jsonFiles(dir: string): string[] {
   }
 }
 
-/** Reads every JSON file in the folders, skipping ids already read. */
+/**
+ * Reads every JSON file in the folders, skipping ids already read. Each item
+ * comes with its folder's target URL.
+ */
 function readChoices<T extends { id: string }>(
-  dirs: readonly string[],
+  folders: readonly TestFolder[],
   read: (path: string) => T,
-): T[] {
+): { item: T; targetUrl?: string }[] {
   const seen = new Set<string>()
-  return dirs.flatMap((dir) =>
+  return folders.flatMap(({ dir, targetUrl }) =>
     jsonFiles(dir).flatMap((name) => {
       try {
-        const choice = read(join(dir, name))
-        if (seen.has(choice.id)) {
+        const item = read(join(dir, name))
+        if (seen.has(item.id)) {
           return []
         }
-        seen.add(choice.id)
-        return [choice]
+        seen.add(item.id)
+        return [targetUrl === undefined ? { item } : { item, targetUrl }]
       } catch {
         return []
       }
     }),
   )
+}
+
+function withTarget<T extends object>(
+  choice: T,
+  targetUrl: string | undefined,
+): T & { targetUrl?: string } {
+  return targetUrl === undefined ? choice : { ...choice, targetUrl }
 }
 
 function errorMessage(error: unknown): string {
@@ -221,17 +240,23 @@ export class RunService {
   }
 
   intents(): Choice[] {
-    return readChoices(this.options.intentsDirs, loadIntentFile)
+    return readChoices(this.options.intentsDirs, loadIntentFile).map(
+      ({ item, targetUrl }) => withTarget(item, targetUrl),
+    )
   }
 
   recordings(): (Choice & { steps: number })[] {
     return readChoices(this.options.recordingsDirs, loadRecording).map(
-      (recording) => ({
-        id: recording.id,
-        goal: recording.goal,
-        expectedOutcomes: recording.expectedOutcomes,
-        steps: recording.steps.length,
-      }),
+      ({ item: recording, targetUrl }) =>
+        withTarget(
+          {
+            id: recording.id,
+            goal: recording.goal,
+            expectedOutcomes: recording.expectedOutcomes,
+            steps: recording.steps.length,
+          },
+          targetUrl,
+        ),
     )
   }
 
@@ -276,7 +301,7 @@ export class RunService {
       const recording = readChoices(
         this.options.recordingsDirs,
         loadRecording,
-      ).find((candidate) => candidate.id === request.recordingId)
+      ).find(({ item }) => item.id === request.recordingId)?.item
       if (recording === undefined) {
         return {
           ok: false,

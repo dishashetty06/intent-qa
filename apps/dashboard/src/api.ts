@@ -68,6 +68,8 @@ export interface Choice {
   id: string
   goal: string
   expectedOutcomes: string[]
+  /** The app that the test is written for, if known. */
+  targetUrl?: string
 }
 
 export interface RecordingChoice extends Choice {

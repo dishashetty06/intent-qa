@@ -26,6 +26,13 @@ export function StartForm({
   const [expected, setExpected] = useState('')
 
   const chosenRecording = recordingId || recordings[0]?.id || ''
+
+  // A test is written for one app, so picking it also picks that app's URL.
+  function applyTargetOf(choice: Choice | undefined) {
+    if (choice?.targetUrl !== undefined) {
+      setTargetUrl(choice.targetUrl)
+    }
+  }
   const outcomes = expected
     .split('\n')
     .map((line) => line.trim())
@@ -42,6 +49,7 @@ export function StartForm({
   function pickIntent(id: string) {
     setIntentId(id)
     const intent = intents.find((choice) => choice.id === id)
+    applyTargetOf(intent)
     if (intent) {
       setGoal(intent.goal)
       setExpected(intent.expectedOutcomes.join('\n'))
@@ -87,6 +95,9 @@ export function StartForm({
           aria-checked={mode === 'recording'}
           onClick={() => {
             setMode('recording')
+            applyTargetOf(
+              recordings.find((choice) => choice.id === chosenRecording),
+            )
           }}
         >
           <strong>Replay a recorded test</strong>
@@ -124,6 +135,7 @@ export function StartForm({
                 checked={chosenRecording === choice.id}
                 onChange={() => {
                   setRecordingId(choice.id)
+                  applyTargetOf(choice)
                 }}
               />
               <span>

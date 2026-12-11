@@ -95,8 +95,8 @@ describe('RunService', () => {
     )
     options = {
       runsDir: join(root, 'runs'),
-      intentsDirs: [join(root, 'intents')],
-      recordingsDirs: [join(root, 'recorded')],
+      intentsDirs: [{ dir: join(root, 'intents') }],
+      recordingsDirs: [{ dir: join(root, 'recorded') }],
       fixturesDir: join(root, 'fixtures'),
       secrets: {},
       model: null,
@@ -146,8 +146,11 @@ describe('RunService', () => {
     )
     const service = new RunService({
       ...options,
-      intentsDirs: [join(root, 'intents'), extra],
-      recordingsDirs: [join(root, 'recorded'), extra],
+      intentsDirs: [{ dir: join(root, 'intents') }, { dir: extra }],
+      recordingsDirs: [
+        { dir: join(root, 'recorded') },
+        { dir: extra, targetUrl: 'http://localhost:5193' },
+      ],
     })
 
     expect(service.intents().map((intent) => [intent.id, intent.goal])).toEqual(
@@ -160,6 +163,12 @@ describe('RunService', () => {
       'S10',
       'S9',
       'T2',
+    ])
+    // Each test carries the app of its folder, when the folder names one.
+    expect(service.recordings().map((choice) => choice.targetUrl)).toEqual([
+      undefined,
+      undefined,
+      'http://localhost:5193',
     ])
 
     const started = service.start({

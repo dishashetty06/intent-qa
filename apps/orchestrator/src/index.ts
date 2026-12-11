@@ -8,18 +8,28 @@ import { buildServer } from './server.ts'
 
 const folder = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
+const TARGET_APP = 'http://localhost:5181'
+const TODOMVC = 'http://localhost:5193'
+
 const config = loadConfig()
 const model = modelFromEnv()
 const runs = new RunService({
   runsDir: folder('../runs/'),
-  // The target app's tests first, then those for the TodoMVC apps.
+  // The target app's tests first, then those for TodoMVC React, served on
+  // port 5193 as experiments/README.md shows.
   intentsDirs: [
-    folder('../../../experiments/intents/'),
-    folder('../../../experiments/intents/todomvc/'),
+    { dir: folder('../../../experiments/intents/'), targetUrl: TARGET_APP },
+    {
+      dir: folder('../../../experiments/intents/todomvc/'),
+      targetUrl: TODOMVC,
+    },
   ],
   recordingsDirs: [
-    folder('../../baseline-e2e/recorded/'),
-    folder('../../../experiments/recorded/todomvc/'),
+    { dir: folder('../../baseline-e2e/recorded/'), targetUrl: TARGET_APP },
+    {
+      dir: folder('../../../experiments/recorded/todomvc/'),
+      targetUrl: TODOMVC,
+    },
   ],
   fixturesDir: folder('../../target-app/fixtures/'),
   secrets: secretsFromEnv(process.env),
