@@ -138,9 +138,6 @@ export function agentMarkdown(
   const variants = variantOrder.filter((variant) =>
     groups.some((group) => group.variant === variant),
   )
-  const scenarios = [
-    ...new Set(results.map((result) => result.scenario)),
-  ].sort()
   const baseline = baselineCsv === null ? null : baselinePasses(baselineCsv)
 
   const lines = [
@@ -180,20 +177,37 @@ export function agentMarkdown(
       `## Runs per Scenario: ${model}`,
       '',
       'Passed runs of all runs.',
-      '',
-      `| Variant | ${scenarios.join(' | ')} |`,
-      `| ------- | ${scenarios.map(() => '---').join(' | ')} |`,
-      ...variants
-        .filter((variant) =>
-          groups.some(
-            (group) => group.model === model && group.variant === variant,
-          ),
-        )
-        .map(
-          (variant) =>
-            `| ${variant} | ${scenarioCells(results, model, variant, scenarios).join(' | ')} |`,
-        ),
     )
+    // Apps with different tests, such as the target app and TodoMVC, get
+    // separate tables, so that no table is mostly empty.
+    const tables = new Map<string, string[]>()
+    for (const variant of variants) {
+      const own = [
+        ...new Set(
+          results
+            .filter(
+              (result) => result.model === model && result.variant === variant,
+            )
+            .map((result) => result.scenario),
+        ),
+      ].sort()
+      if (own.length > 0) {
+        const key = own.join(',')
+        tables.set(key, [...(tables.get(key) ?? []), variant])
+      }
+    }
+    for (const [key, tableVariants] of tables) {
+      const columns = key.split(',')
+      lines.push(
+        '',
+        `| Variant | ${columns.join(' | ')} |`,
+        `| ------- | ${columns.map(() => '---').join(' | ')} |`,
+        ...tableVariants.map(
+          (variant) =>
+            `| ${variant} | ${scenarioCells(results, model, variant, columns).join(' | ')} |`,
+        ),
+      )
+    }
   }
 
   lines.push(

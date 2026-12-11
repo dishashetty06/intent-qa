@@ -107,6 +107,20 @@ describe('agentMarkdown', () => {
     )
   })
 
+  it('gives apps with other scenarios their own table', () => {
+    const markdown = agentMarkdown(
+      [...RESULTS, trial('todomvc-react', 'T1', 'PASS', 7_000)],
+      [...ORDER, 'todomvc-react'],
+      null,
+    )
+
+    expect(markdown).toContain('| Variant | S1 | S2 |')
+    expect(markdown).toContain(
+      '| Variant | T1 |\n| ------- | --- |\n| todomvc-react | 1/1 |',
+    )
+    expect(markdown).toContain('| todomvc-react | - | - | - | 1 of 1 (100 %) |')
+  })
+
   it('has a column for each model', () => {
     const markdown = agentMarkdown(
       [...RESULTS, trial('V0-original', 'S1', 'FAIL', 9_000, 'small')],

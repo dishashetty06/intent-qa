@@ -2,7 +2,8 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { agentCsv, agentMarkdown } from './agent-summary.ts'
 import type { TrialResult } from './agent-trials.ts'
-import { RESULTS_DIR, VARIANTS } from './variants.ts'
+import { TARGETS } from './targets.ts'
+import { RESULTS_DIR } from './variants.ts'
 
 // Turns the agent's results in experiments/results/agent/ into
 // agent-summary.csv (one row per run) and agent-summary.md (tables next to
@@ -37,7 +38,7 @@ const results = files
 const baseline = existsSync(BASELINE_CSV)
   ? readFileSync(BASELINE_CSV, 'utf8')
   : null
-const order = VARIANTS.map((variant) => variant.name)
+const order = TARGETS.map((target) => target.name)
 
 writeFileSync(join(RESULTS_DIR, 'agent-summary.csv'), agentCsv(results))
 writeFileSync(
