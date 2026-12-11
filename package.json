@@ -20,6 +20,7 @@
     "experiment:baseline": "pnpm --filter @intentqa/experiments baseline:run",
     "experiment:summary": "pnpm --filter @intentqa/experiments baseline:summary",
     "experiment:fetch-external": "pnpm --filter @intentqa/experiments external:fetch",
+    "experiment:audit-external": "pnpm --filter @intentqa/experiments external:audit",
     "experiment:agent": "pnpm --filter @intentqa/experiments agent:run",
     "experiment:summary-agent": "pnpm --filter @intentqa/experiments agent:summary",
     "build": "pnpm -r run --if-present build",

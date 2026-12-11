@@ -352,6 +352,9 @@ importers:
       '@types/node':
         specifier: ^24.19.0
         version: 24.19.0
+      playwright:
+        specifier: 1.64.0
+        version: 1.64.0
       typescript:
         specifier: ~6.0.3
         version: 6.0.3

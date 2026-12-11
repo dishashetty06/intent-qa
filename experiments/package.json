@@ -8,6 +8,7 @@
     "baseline:run": "node scripts/run-baseline.ts",
     "baseline:summary": "node scripts/summarize-baseline.ts",
     "external:fetch": "node scripts/fetch-external.ts",
+    "external:audit": "node scripts/audit-external.ts",
     "agent:run": "node --env-file-if-exists=../.env scripts/run-agent.ts",
     "agent:summary": "node scripts/summarize-agent.ts",
     "typecheck": "tsc",
@@ -15,6 +16,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.19.0",
+    "playwright": "1.64.0",
     "typescript": "~6.0.3",
     "vitest": "^5.0.3"
   }
