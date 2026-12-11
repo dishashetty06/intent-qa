@@ -78,6 +78,12 @@ function toAction(step: RecordedStep): Action {
         ref: describeTarget(step.target),
         file: step.file,
       }
+    case 'press':
+      return {
+        type: 'press',
+        ref: describeTarget(step.target),
+        key: step.key,
+      }
     case 'assert':
       return { type: 'assert', text: step.text }
   }

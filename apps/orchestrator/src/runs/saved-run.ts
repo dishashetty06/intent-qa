@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { z } from 'zod'
+import { PRESS_KEYS } from '../agent/actions.ts'
 import { evaluateChecklist, type OutcomeState } from '../agent/checklist.ts'
 import { describeAgentStep } from './describe-step.ts'
 import type { RunEvent, RunInfo, StepEvent } from './run-service.ts'
@@ -15,6 +16,11 @@ const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('click'), ref: z.string() }),
   z.object({ type: z.literal('fill'), ref: z.string(), value: z.string() }),
   z.object({ type: z.literal('upload'), ref: z.string(), file: z.string() }),
+  z.object({
+    type: z.literal('press'),
+    ref: z.string(),
+    key: z.enum(PRESS_KEYS),
+  }),
   z.object({ type: z.literal('assert'), text: z.string() }),
   z.object({
     type: z.literal('finish'),

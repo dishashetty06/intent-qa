@@ -60,6 +60,23 @@ describe('toPlaywrightSpec', () => {
     expect(spec).not.toContain('secret(')
   })
 
+  it('presses a key on a role locator', () => {
+    const spec = toPlaywrightSpec(
+      recording([
+        {
+          type: 'press',
+          target: { role: 'textbox', name: 'What needs to be done?' },
+          key: 'Enter',
+        },
+      ]),
+      OPTIONS,
+    )
+
+    expect(spec).toContain(
+      "await page.getByRole('textbox', { name: 'What needs to be done?', exact: true }).press('Enter')",
+    )
+  })
+
   it('puts the position in the locator when a name is not unique', () => {
     const spec = toPlaywrightSpec(
       recording([

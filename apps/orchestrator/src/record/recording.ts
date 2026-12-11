@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { PRESS_KEYS } from '../agent/actions.ts'
 import { decideVerdict } from '../agent/verdict.ts'
 import {
   ACTIONABLE_ROLES,
@@ -25,6 +26,11 @@ const recordedStepSchema = z.discriminatedUnion('type', [
     target: targetSchema,
     file: z.string().min(1),
   }),
+  z.strictObject({
+    type: z.literal('press'),
+    target: targetSchema,
+    key: z.enum(PRESS_KEYS),
+  }),
   z.strictObject({ type: z.literal('assert'), text: z.string().min(1) }),
 ])
 
@@ -39,6 +45,8 @@ export function describeStep(step: RecordedStep): string {
       return `fill ${describeTarget(step.target)}`
     case 'upload':
       return `upload ${step.file} with ${describeTarget(step.target)}`
+    case 'press':
+      return `press ${step.key} in ${describeTarget(step.target)}`
     case 'assert':
       return `see "${step.text}"`
   }
@@ -70,6 +78,11 @@ const savedActionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('click'), ref: z.string() }),
   z.object({ type: z.literal('fill'), ref: z.string(), value: z.string() }),
   z.object({ type: z.literal('upload'), ref: z.string(), file: z.string() }),
+  z.object({
+    type: z.literal('press'),
+    ref: z.string(),
+    key: z.enum(PRESS_KEYS),
+  }),
   z.object({ type: z.literal('assert'), text: z.string() }),
   z.object({
     type: z.literal('finish'),
@@ -119,18 +132,23 @@ function recordStep({
       return null
     case 'click':
     case 'fill':
-    case 'upload': {
+    case 'upload':
+    case 'press': {
       const found = targetOf(snapshot, action.ref)
       if (!found.ok) {
         return found.error
       }
       const { target } = found
-      if (action.type === 'fill') {
-        return { type: 'fill', target, value: action.value }
+      switch (action.type) {
+        case 'fill':
+          return { type: 'fill', target, value: action.value }
+        case 'upload':
+          return { type: 'upload', target, file: action.file }
+        case 'press':
+          return { type: 'press', target, key: action.key }
+        case 'click':
+          return { type: 'click', target }
       }
-      return action.type === 'upload'
-        ? { type: 'upload', target, file: action.file }
-        : { type: 'click', target }
     }
   }
 }

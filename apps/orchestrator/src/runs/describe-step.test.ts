@@ -31,6 +31,12 @@ describe('describeAgentStep', () => {
     ).toBe('upload customers-clean.csv with button "Choose file"')
   })
 
+  it('names the element of a key press', () => {
+    expect(
+      describeAgentStep({ type: 'press', ref: 'e13', key: 'Enter' }, SNAPSHOT),
+    ).toBe('press Enter in textbox "Email address"')
+  })
+
   it('tells apart elements with the same name', () => {
     expect(describeAgentStep({ type: 'click', ref: 'e89' }, SNAPSHOT)).toBe(
       'click link "Upload data" (number 2)',

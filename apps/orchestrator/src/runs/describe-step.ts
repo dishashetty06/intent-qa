@@ -43,5 +43,7 @@ export function describeAgentStep(action: Action, snapshot: string): string {
       return `fill ${element} with "${action.value}"`
     case 'upload':
       return `upload ${action.file} with ${element}`
+    case 'press':
+      return `press ${action.key} in ${element}`
   }
 }
