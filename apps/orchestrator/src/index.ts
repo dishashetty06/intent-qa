@@ -12,8 +12,15 @@ const config = loadConfig()
 const model = modelFromEnv()
 const runs = new RunService({
   runsDir: folder('../runs/'),
-  intentsDir: folder('../../../experiments/intents/'),
-  recordingsDir: folder('../../baseline-e2e/recorded/'),
+  // The target app's tests first, then those for the TodoMVC apps.
+  intentsDirs: [
+    folder('../../../experiments/intents/'),
+    folder('../../../experiments/intents/todomvc/'),
+  ],
+  recordingsDirs: [
+    folder('../../baseline-e2e/recorded/'),
+    folder('../../../experiments/recorded/todomvc/'),
+  ],
   fixturesDir: folder('../../target-app/fixtures/'),
   secrets: secretsFromEnv(process.env),
   model,

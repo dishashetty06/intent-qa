@@ -64,6 +64,8 @@ It runs two kinds of test against any app URL:
 - **Replay a recorded test.** This needs no model and uses no tokens. When a step fails and `LLM_API_KEY` is set, the agent takes over from that step (see [Self-Heal](#self-heal)).
 - **Run the agent.** You pick a scenario from `experiments/intents/` or write a goal and expected outcomes. This needs `LLM_API_KEY` and uses model tokens.
 
+The lists include the TodoMVC tests too: the intents T1 to T5 and the recording T1 from `experiments/recorded/todomvc/`. Serve a TodoMVC app first (see [experiments/README.md](experiments/README.md)) and give its URL as the target.
+
 Under each run the dashboard shows an **Accessibility** panel. Before each step it checks the page with axe-core (WCAG 2.2 A and AA) and with the tree rules (see [Accessibility Audit](#accessibility-audit)), and lists each issue once with the pages where it was seen. The audit uses no tokens. It is saved as `accessibility.json` in the run folder.
 
 One run goes at a time. The orchestrator sends the events to the browser as server-sent events (`GET /api/runs/<id>/events`), so it needs no extra service. Evidence goes to `apps/orchestrator/runs/`, the same as the command-line runs.

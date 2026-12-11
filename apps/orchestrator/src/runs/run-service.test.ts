@@ -95,8 +95,8 @@ describe('RunService', () => {
     )
     options = {
       runsDir: join(root, 'runs'),
-      intentsDir: join(root, 'intents'),
-      recordingsDir: join(root, 'recorded'),
+      intentsDirs: [join(root, 'intents')],
+      recordingsDirs: [join(root, 'recorded')],
       fixturesDir: join(root, 'fixtures'),
       secrets: {},
       model: null,
@@ -126,6 +126,55 @@ describe('RunService', () => {
       'S9',
     ])
     expect(service.recordings()[1]).toMatchObject({ id: 'S9', steps: 3 })
+  })
+
+  it('reads tests from more than one folder, first folder first', async () => {
+    const extra = join(root, 'todomvc')
+    mkdirSync(extra)
+    writeFileSync(
+      join(extra, 'T1.json'),
+      JSON.stringify({ ...INTENT, id: 'T1' }),
+    )
+    // The same id in a later folder does not replace the first one.
+    writeFileSync(
+      join(extra, 'S9.json'),
+      JSON.stringify({ ...INTENT, goal: 'Other.' }),
+    )
+    writeFileSync(
+      join(extra, 'T2.json'),
+      JSON.stringify({ ...recording('Sign in'), id: 'T2' }),
+    )
+    const service = new RunService({
+      ...options,
+      intentsDirs: [join(root, 'intents'), extra],
+      recordingsDirs: [join(root, 'recorded'), extra],
+    })
+
+    expect(service.intents().map((intent) => [intent.id, intent.goal])).toEqual(
+      [
+        ['S9', INTENT.goal],
+        ['T1', INTENT.goal],
+      ],
+    )
+    expect(service.recordings().map((choice) => choice.id)).toEqual([
+      'S10',
+      'S9',
+      'T2',
+    ])
+
+    const started = service.start({
+      kind: 'recording',
+      targetUrl,
+      recordingId: 'T2',
+    })
+    expect(started).toEqual({ ok: true, id: '2026-11-27T10-00-00-heal-T2' })
+    if (!started.ok) return
+    const seen = await events(service, started.id)
+    expect(seen.at(-1)).toMatchObject({
+      type: 'finished',
+      verdict: 'PASS',
+      tokens: 0,
+    })
   })
 
   it('replays a recording with no model and reports every step', async () => {

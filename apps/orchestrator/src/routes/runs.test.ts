@@ -43,8 +43,8 @@ describe('run routes', () => {
     writeFileSync(join(root, 'recorded', 'S9.json'), JSON.stringify(RECORDING))
     runs = new RunService({
       runsDir: join(root, 'runs'),
-      intentsDir: join(root, 'intents'),
-      recordingsDir: join(root, 'recorded'),
+      intentsDirs: [join(root, 'intents')],
+      recordingsDirs: [join(root, 'recorded')],
       fixturesDir: root,
       secrets: {},
       model: null,

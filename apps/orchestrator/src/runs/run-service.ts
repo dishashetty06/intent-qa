@@ -88,10 +88,13 @@ interface RunRecord {
 export interface RunServiceOptions {
   /** Each run saves its evidence in a folder here. */
   runsDir: string
-  /** Intent files that the dashboard offers, such as experiments/intents. */
-  intentsDir: string
-  /** Recorded tests that the dashboard can replay. */
-  recordingsDir: string
+  /**
+   * Folders of intent files that the dashboard offers, such as
+   * experiments/intents. When two folders have the same id, the first wins.
+   */
+  intentsDirs: readonly string[]
+  /** Folders of recorded tests that the dashboard can replay. */
+  recordingsDirs: readonly string[]
   fixturesDir: string
   secrets: Secrets
   /** The agent's model, or null when no API key is set. */
@@ -137,6 +140,28 @@ function jsonFiles(dir: string): string[] {
   } catch {
     return []
   }
+}
+
+/** Reads every JSON file in the folders, skipping ids already read. */
+function readChoices<T extends { id: string }>(
+  dirs: readonly string[],
+  read: (path: string) => T,
+): T[] {
+  const seen = new Set<string>()
+  return dirs.flatMap((dir) =>
+    jsonFiles(dir).flatMap((name) => {
+      try {
+        const choice = read(join(dir, name))
+        if (seen.has(choice.id)) {
+          return []
+        }
+        seen.add(choice.id)
+        return [choice]
+      } catch {
+        return []
+      }
+    }),
+  )
 }
 
 function errorMessage(error: unknown): string {
@@ -196,32 +221,18 @@ export class RunService {
   }
 
   intents(): Choice[] {
-    return jsonFiles(this.options.intentsDir).flatMap((name) => {
-      try {
-        const intent = loadIntentFile(join(this.options.intentsDir, name))
-        return [intent]
-      } catch {
-        return []
-      }
-    })
+    return readChoices(this.options.intentsDirs, loadIntentFile)
   }
 
   recordings(): (Choice & { steps: number })[] {
-    return jsonFiles(this.options.recordingsDir).flatMap((name) => {
-      try {
-        const recording = loadRecording(join(this.options.recordingsDir, name))
-        return [
-          {
-            id: recording.id,
-            goal: recording.goal,
-            expectedOutcomes: recording.expectedOutcomes,
-            steps: recording.steps.length,
-          },
-        ]
-      } catch {
-        return []
-      }
-    })
+    return readChoices(this.options.recordingsDirs, loadRecording).map(
+      (recording) => ({
+        id: recording.id,
+        goal: recording.goal,
+        expectedOutcomes: recording.expectedOutcomes,
+        steps: recording.steps.length,
+      }),
+    )
   }
 
   start(request: RunRequest): StartResult {
@@ -262,12 +273,11 @@ export class RunService {
       if (!/^[\w-]+$/.test(request.recordingId)) {
         return { ok: false, status: 400, error: 'Unknown recording.' }
       }
-      let recording
-      try {
-        recording = loadRecording(
-          join(this.options.recordingsDir, `${request.recordingId}.json`),
-        )
-      } catch {
+      const recording = readChoices(
+        this.options.recordingsDirs,
+        loadRecording,
+      ).find((candidate) => candidate.id === request.recordingId)
+      if (recording === undefined) {
         return {
           ok: false,
           status: 404,
