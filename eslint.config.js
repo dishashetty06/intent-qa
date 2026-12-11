@@ -15,6 +15,7 @@ export default defineConfig([
     'apps/baseline-e2e/results',
     'apps/orchestrator/runs',
     'experiments/variants',
+    'experiments/external',
   ]),
 
   {

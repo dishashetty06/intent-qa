@@ -7,6 +7,7 @@
     "variants:build": "node scripts/build-variants.ts",
     "baseline:run": "node scripts/run-baseline.ts",
     "baseline:summary": "node scripts/summarize-baseline.ts",
+    "external:fetch": "node scripts/fetch-external.ts",
     "agent:run": "node --env-file-if-exists=../.env scripts/run-agent.ts",
     "agent:summary": "node scripts/summarize-agent.ts",
     "typecheck": "tsc",
