@@ -30,12 +30,36 @@ A1 breaks rule 3 on purpose. The M variants change how the app looks and keep it
 
 Each patch also updates the unit tests of the target app, as a real release does. The unit tests must pass on every variant. The baseline E2E suites do not change. That gap is the maintenance cost that the experiment measures.
 
+## Open-Source Apps
+
+The variants all come from this project's own target app. To test the agent on code that other people wrote, the experiment also runs on six [TodoMVC](https://github.com/tastejs/todomvc) apps (MIT License). TodoMVC is the same to-do app, built to one shared specification by different authors in different frameworks:
+
+| Name            | Framework | Note                                                |
+| --------------- | --------- | --------------------------------------------------- |
+| todomvc-react   | React     |                                                     |
+| todomvc-vue     | Vue       |                                                     |
+| todomvc-svelte  | Svelte    |                                                     |
+| todomvc-angular | Angular   |                                                     |
+| todomvc-jquery  | jQuery    | Older style: the app writes the page with templates |
+| todomvc-lit     | Lit       | The app is inside shadow DOM                        |
+
+`pnpm experiment:fetch-external` downloads the prebuilt apps at a fixed commit into `external/`, which is not committed. The five intents in `intents/todomvc/` (T1 to T5) follow the specification: add todos, complete one, filter, clear completed and complete all. They use only text that all six apps show, such as "2 items left". TodoMVC adds a todo when the user presses Enter and has no Add button, so the agent has a `press` action for Enter, Escape and Tab.
+
+Name an app with `--variant`, as with a variant:
+
+```sh
+pnpm experiment:agent --model openai/gpt-oss-120b --variant todomvc-react --variant todomvc-lit
+```
+
+The agent runs before the `press` action was added (the runs saved before 2026-12-11 06:30 UTC, which include every run on the target app variants so far) used a prompt without it. The prompt gained one line in its list of actions.
+
 ## Running the Experiment
 
 Run these commands from the repository root, in this order:
 
 ```sh
 pnpm experiment:variants   # build every variant (about 5 minutes)
+pnpm experiment:fetch-external  # download the TodoMVC apps
 pnpm experiment:baseline   # run the three suites on every variant (about 15 minutes)
 pnpm experiment:summary    # write results/baseline-summary.csv and .md
 pnpm experiment:agent      # run the agent on every variant (uses model tokens)
