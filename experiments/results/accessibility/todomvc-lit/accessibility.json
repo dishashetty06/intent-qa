@@ -1,0 +1,145 @@
+{
+  "app": "todomvc-lit",
+  "issues": [
+    {
+      "source": "axe",
+      "rule": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "element": "todo-app todo-list todo-item:nth-child(1) .toggle[type=\"checkbox\"]",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "axe",
+      "rule": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "element": "todo-app todo-list todo-item:nth-child(2) .toggle[type=\"checkbox\"]",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "axe",
+      "rule": "html-has-lang",
+      "impact": "serious",
+      "help": "<html> element must have a lang attribute",
+      "element": "html",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "axe",
+      "rule": "list",
+      "impact": "serious",
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+      "element": "todo-app todo-list .todo-list",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "axe",
+      "rule": "listitem",
+      "impact": "serious",
+      "help": "<li> elements must be contained in a <ul> or <ol>",
+      "element": "todo-app todo-list todo-item:nth-child(1) .completed",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "axe",
+      "rule": "listitem",
+      "impact": "serious",
+      "help": "<li> elements must be contained in a <ul> or <ol>",
+      "element": "todo-app todo-list todo-item:nth-child(2) .todo",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "tree",
+      "rule": "unnamed-control",
+      "impact": "serious",
+      "help": "Controls must have an accessible name",
+      "element": "checkbox (2 on the page)",
+      "pages": [
+        "/"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "label": "empty",
+      "url": "http://localhost:5194/",
+      "issues": [
+        {
+          "source": "axe",
+          "rule": "html-has-lang",
+          "impact": "serious",
+          "help": "<html> element must have a lang attribute",
+          "element": "html"
+        }
+      ]
+    },
+    {
+      "label": "two todos, one completed",
+      "url": "http://localhost:5194/",
+      "issues": [
+        {
+          "source": "axe",
+          "rule": "html-has-lang",
+          "impact": "serious",
+          "help": "<html> element must have a lang attribute",
+          "element": "html"
+        },
+        {
+          "source": "axe",
+          "rule": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "element": "todo-app todo-list todo-item:nth-child(1) .toggle[type=\"checkbox\"]"
+        },
+        {
+          "source": "axe",
+          "rule": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "element": "todo-app todo-list todo-item:nth-child(2) .toggle[type=\"checkbox\"]"
+        },
+        {
+          "source": "axe",
+          "rule": "list",
+          "impact": "serious",
+          "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+          "element": "todo-app todo-list .todo-list"
+        },
+        {
+          "source": "axe",
+          "rule": "listitem",
+          "impact": "serious",
+          "help": "<li> elements must be contained in a <ul> or <ol>",
+          "element": "todo-app todo-list todo-item:nth-child(1) .completed"
+        },
+        {
+          "source": "axe",
+          "rule": "listitem",
+          "impact": "serious",
+          "help": "<li> elements must be contained in a <ul> or <ol>",
+          "element": "todo-app todo-list todo-item:nth-child(2) .todo"
+        },
+        {
+          "source": "tree",
+          "rule": "unnamed-control",
+          "impact": "serious",
+          "help": "Controls must have an accessible name",
+          "element": "checkbox (2 on the page)"
+        }
+      ]
+    }
+  ]
+}

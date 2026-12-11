@@ -1,0 +1,69 @@
+{
+  "app": "todomvc-react",
+  "issues": [
+    {
+      "source": "axe",
+      "rule": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "element": ".completed > .view > .toggle[data-testid=\"todo-item-toggle\"][type=\"checkbox\"]",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "axe",
+      "rule": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "element": "li[data-testid=\"todo-item\"]:nth-child(2) > .view > .toggle[data-testid=\"todo-item-toggle\"][type=\"checkbox\"]",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "tree",
+      "rule": "unnamed-control",
+      "impact": "serious",
+      "help": "Controls must have an accessible name",
+      "element": "checkbox (2 on the page)",
+      "pages": [
+        "/"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "label": "empty",
+      "url": "http://localhost:5194/",
+      "issues": []
+    },
+    {
+      "label": "two todos, one completed",
+      "url": "http://localhost:5194/",
+      "issues": [
+        {
+          "source": "axe",
+          "rule": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "element": ".completed > .view > .toggle[data-testid=\"todo-item-toggle\"][type=\"checkbox\"]"
+        },
+        {
+          "source": "axe",
+          "rule": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "element": "li[data-testid=\"todo-item\"]:nth-child(2) > .view > .toggle[data-testid=\"todo-item-toggle\"][type=\"checkbox\"]"
+        },
+        {
+          "source": "tree",
+          "rule": "unnamed-control",
+          "impact": "serious",
+          "help": "Controls must have an accessible name",
+          "element": "checkbox (2 on the page)"
+        }
+      ]
+    }
+  ]
+}
