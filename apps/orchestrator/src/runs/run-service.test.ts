@@ -167,6 +167,8 @@ describe('RunService', () => {
     expect(service.activeRun).toBeNull()
   })
 
+  // Three axe-core audits take longer than the default test timeout when
+  // every test suite runs at once.
   it('audits each replayed page and saves the issues', async () => {
     const service = new RunService({ ...options, audit: true })
 
@@ -194,7 +196,7 @@ describe('RunService', () => {
         ),
       ),
     ).toMatchObject({ issues: audits.at(-1)?.issues })
-  })
+  }, 30_000)
 
   it('shows a finished run again after a restart', async () => {
     const first = new RunService(options)
