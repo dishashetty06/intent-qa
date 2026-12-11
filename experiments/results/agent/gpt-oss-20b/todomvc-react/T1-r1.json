@@ -1,0 +1,17 @@
+{
+  "variant": "todomvc-react",
+  "scenario": "T1",
+  "repeat": 1,
+  "model": "openai/gpt-oss-20b",
+  "verdict": "BLOCKED",
+  "reason": "The same action was repeated 3 times in a row.",
+  "steps": 9,
+  "failedSteps": 0,
+  "tokens": 15577,
+  "promptTokens": 10508,
+  "invalidReplies": 0,
+  "durationMs": 55145,
+  "outcomesPassed": 2,
+  "outcomes": 3,
+  "run": "2026-12-11T08-52-51-todomvc-react-T1"
+}

@@ -1,0 +1,17 @@
+{
+  "variant": "todomvc-angular",
+  "scenario": "T4",
+  "repeat": 1,
+  "model": "openai/gpt-oss-20b",
+  "verdict": "FAIL",
+  "reason": "Missing UI elements for marking completion and clearing; cannot proceed with required actions.",
+  "steps": 1,
+  "failedSteps": 0,
+  "tokens": 2874,
+  "promptTokens": 916,
+  "invalidReplies": 0,
+  "durationMs": 4363,
+  "outcomesPassed": 0,
+  "outcomes": 3,
+  "run": "2026-12-11T09-06-40-todomvc-angular-T4"
+}

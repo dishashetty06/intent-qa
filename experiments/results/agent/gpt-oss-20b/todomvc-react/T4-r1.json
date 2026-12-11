@@ -1,0 +1,17 @@
+{
+  "variant": "todomvc-react",
+  "scenario": "T4",
+  "repeat": 1,
+  "model": "openai/gpt-oss-20b",
+  "verdict": "BLOCKED",
+  "reason": "The model gave 3 invalid replies. Last: Your reply was not JSON that matches the schema. Reply with the JSON action only.",
+  "steps": 7,
+  "failedSteps": 1,
+  "tokens": 14826,
+  "promptTokens": 8022,
+  "invalidReplies": 3,
+  "durationMs": 137605,
+  "outcomesPassed": 0,
+  "outcomes": 3,
+  "run": "2026-12-11T08-57-26-todomvc-react-T4"
+}

@@ -1,0 +1,17 @@
+{
+  "variant": "todomvc-angular",
+  "scenario": "T5",
+  "repeat": 1,
+  "model": "openai/gpt-oss-20b",
+  "verdict": "BLOCKED",
+  "reason": "The same action was repeated 3 times in a row.",
+  "steps": 10,
+  "failedSteps": 0,
+  "tokens": 19725,
+  "promptTokens": 11835,
+  "invalidReplies": 1,
+  "durationMs": 147897,
+  "outcomesPassed": 0,
+  "outcomes": 2,
+  "run": "2026-12-11T09-06-47-todomvc-angular-T5"
+}

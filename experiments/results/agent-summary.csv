@@ -18,3 +18,17 @@ openai/gpt-oss-120b,M5-release,S5,1,PASS,13,1,20863,17181,1,97480,3,3,2026-12-11
 openai/gpt-oss-120b,M5-release,S6,1,PASS,14,2,22132,18001,1,116841,3,3,2026-12-11T05-34-19-M5-release-S6,All checks passed
 openai/gpt-oss-120b,M5-release,S7,1,PASS,15,1,28498,21259,1,146828,5,5,2026-12-11T05-36-18-M5-release-S7,All expected outcomes passed
 openai/gpt-oss-120b,M5-release,S8,1,PASS,12,0,19464,15998,1,95756,3,3,2026-12-11T05-38-47-M5-release-S8,All steps completed successfully
+openai/gpt-oss-20b,todomvc-angular,T1,1,PASS,8,0,12680,9179,0,70101,3,3,2026-12-11T09-02-31-todomvc-angular-T1,All outcomes passed.
+openai/gpt-oss-20b,todomvc-angular,T2,1,PASS,6,0,11183,7784,1,58368,2,2,2026-12-11T09-03-43-todomvc-angular-T2,All outcomes achieved
+openai/gpt-oss-20b,todomvc-angular,T3,1,PASS,10,0,19875,13280,1,114379,3,3,2026-12-11T09-04-44-todomvc-angular-T3,All expected outcomes achieved.
+openai/gpt-oss-20b,todomvc-angular,T4,1,FAIL,1,0,2874,916,0,4363,0,3,2026-12-11T09-06-40-todomvc-angular-T4,Missing UI elements for marking completion and clearing; cannot proceed with required actions.
+openai/gpt-oss-20b,todomvc-angular,T5,1,BLOCKED,10,0,19725,11835,1,147897,0,2,2026-12-11T09-06-47-todomvc-angular-T5,The same action was repeated 3 times in a row.
+openai/gpt-oss-20b,todomvc-lit,T1,1,PASS,8,0,14476,10807,1,93163,3,3,2026-12-11T09-09-19-todomvc-lit-T1,All expected outcomes satisfied.
+openai/gpt-oss-20b,todomvc-lit,T2,1,PASS,6,0,10946,6731,0,61994,2,2,2026-12-11T09-10-55-todomvc-lit-T2,All expected outcomes achieved
+openai/gpt-oss-20b,todomvc-lit,T3,1,BLOCKED,4,0,9797,4131,3,106681,0,3,2026-12-11T09-11-59-todomvc-lit-T3,The model gave 3 invalid replies. Last: Your reply was not JSON that matches the schema. Reply with the JSON action only.
+openai/gpt-oss-20b,todomvc-lit,T4,1,BLOCKED,4,0,7261,4361,3,108478,0,3,2026-12-11T09-13-48-todomvc-lit-T4,The model gave 3 invalid replies. Last: Your reply was not JSON that matches the schema. Reply with the JSON action only.
+openai/gpt-oss-20b,todomvc-react,T1,1,BLOCKED,9,0,15577,10508,0,55145,2,3,2026-12-11T08-52-51-todomvc-react-T1,The same action was repeated 3 times in a row.
+openai/gpt-oss-20b,todomvc-react,T2,1,BLOCKED,1,0,1417,933,3,47750,0,2,2026-12-11T08-53-49-todomvc-react-T2,The model gave 3 invalid replies. Last: Your reply was not JSON that matches the schema. Reply with the JSON action only.
+openai/gpt-oss-20b,todomvc-react,T3,1,PASS,10,0,22093,13343,2,162285,3,3,2026-12-11T08-54-40-todomvc-react-T3,All outcomes matched
+openai/gpt-oss-20b,todomvc-react,T4,1,BLOCKED,7,1,14826,8022,3,137605,0,3,2026-12-11T08-57-26-todomvc-react-T4,The model gave 3 invalid replies. Last: Your reply was not JSON that matches the schema. Reply with the JSON action only.
+openai/gpt-oss-20b,todomvc-react,T5,1,BLOCKED,9,0,17680,11918,3,160771,0,2,2026-12-11T08-59-46-todomvc-react-T5,The model gave 3 invalid replies. Last: finish needs a reason

@@ -1,0 +1,17 @@
+{
+  "variant": "todomvc-angular",
+  "scenario": "T3",
+  "repeat": 1,
+  "model": "openai/gpt-oss-20b",
+  "verdict": "PASS",
+  "reason": "All expected outcomes achieved.",
+  "steps": 10,
+  "failedSteps": 0,
+  "tokens": 19875,
+  "promptTokens": 13280,
+  "invalidReplies": 1,
+  "durationMs": 114379,
+  "outcomesPassed": 3,
+  "outcomes": 3,
+  "run": "2026-12-11T09-04-44-todomvc-angular-T3"
+}
