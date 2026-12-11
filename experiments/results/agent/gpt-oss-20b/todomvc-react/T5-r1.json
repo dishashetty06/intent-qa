@@ -1,0 +1,17 @@
+{
+  "variant": "todomvc-react",
+  "scenario": "T5",
+  "repeat": 1,
+  "model": "openai/gpt-oss-20b",
+  "verdict": "BLOCKED",
+  "reason": "The model gave 3 invalid replies. Last: finish needs a reason",
+  "steps": 9,
+  "failedSteps": 0,
+  "tokens": 17680,
+  "promptTokens": 11918,
+  "invalidReplies": 3,
+  "durationMs": 160771,
+  "outcomesPassed": 0,
+  "outcomes": 2,
+  "run": "2026-12-11T08-59-46-todomvc-react-T5"
+}

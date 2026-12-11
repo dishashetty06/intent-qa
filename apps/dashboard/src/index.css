@@ -21,8 +21,9 @@
   --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
 }
 
+/* Dark theme: follows the system unless the toggle picked one. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #111318;
     --panel: #1a1d24;
     --text: #e8eaef;
@@ -39,6 +40,29 @@
     --replay: #aab1bd;
     --replay-soft: #262a33;
   }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111318;
+  --panel: #1a1d24;
+  --text: #e8eaef;
+  --muted: #9aa1ad;
+  --line: #2c313b;
+  --accent: #8ea6ff;
+  --accent-soft: #232b45;
+  --pass: #6fd08c;
+  --pass-soft: #1c3324;
+  --fail: #ff8a80;
+  --fail-soft: #3a1f1d;
+  --blocked: #f2b45a;
+  --blocked-soft: #3a2d17;
+  --replay: #aab1bd;
+  --replay-soft: #262a33;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 * {
@@ -92,6 +116,24 @@ h3 {
   font-size: 0.85rem;
   border: 1px solid var(--line);
   background: var(--panel);
+  white-space: nowrap;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
   white-space: nowrap;
 }
 
@@ -268,9 +310,13 @@ h3 {
 }
 
 @media (prefers-color-scheme: dark) {
-  .primary {
+  :root:not([data-theme='light']) .primary {
     color: #10131a;
   }
+}
+
+:root[data-theme='dark'] .primary {
+  color: #10131a;
 }
 
 .primary:disabled {
@@ -521,4 +567,144 @@ h3 {
   font-size: 0.82rem;
   color: var(--muted);
   margin-top: 6px;
+}
+
+/* Past runs */
+
+.past {
+  margin-top: 20px;
+}
+
+.past ul {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.past-run {
+  width: 100%;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.past-run.selected {
+  border-color: var(--accent);
+}
+
+.past-run small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.past-run .badge {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  min-width: 66px;
+  text-align: center;
+}
+
+.link {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 8px 0 0;
+  cursor: pointer;
+}
+
+/* Accessibility audit */
+
+.a11y {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.a11y-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.impact-counts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.impact {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.impact.critical {
+  color: var(--fail);
+  background: var(--fail-soft);
+}
+
+.impact.serious {
+  color: var(--blocked);
+  background: var(--blocked-soft);
+}
+
+.impact.moderate {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.impact.minor {
+  color: var(--replay);
+  background: var(--replay-soft);
+}
+
+.issues {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.issues th,
+.issues td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.issues th {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.issues code {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.issues .rule {
+  color: var(--muted);
 }

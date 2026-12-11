@@ -55,6 +55,7 @@ Actions:
 - click: ref
 - fill: ref, value
 - upload: ref, file
+- press: ref, value (the key: Enter, Escape or Tab)
 - assert: text
 - finish: verdict ("PASS" or "FAIL"), reason`
 
@@ -66,6 +67,8 @@ export function describeAction(action: Action): string {
       return `fill ${action.ref} with "${action.value}"`
     case 'upload':
       return `upload ${action.file} into ${action.ref}`
+    case 'press':
+      return `press ${action.key} in ${action.ref}`
     case 'assert':
       return `assert "${action.text}"`
     case 'finish':

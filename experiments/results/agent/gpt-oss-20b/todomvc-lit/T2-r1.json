@@ -1,0 +1,17 @@
+{
+  "variant": "todomvc-lit",
+  "scenario": "T2",
+  "repeat": 1,
+  "model": "openai/gpt-oss-20b",
+  "verdict": "PASS",
+  "reason": "All expected outcomes achieved",
+  "steps": 6,
+  "failedSteps": 0,
+  "tokens": 10946,
+  "promptTokens": 6731,
+  "invalidReplies": 0,
+  "durationMs": 61994,
+  "outcomesPassed": 2,
+  "outcomes": 2,
+  "run": "2026-12-11T09-10-55-todomvc-lit-T2"
+}

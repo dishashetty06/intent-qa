@@ -13,7 +13,12 @@ export default defineConfig([
     '**/dist',
     '**/coverage',
     'apps/baseline-e2e/results',
+    'apps/orchestrator/runs',
     'experiments/variants',
+    'experiments/external',
+    // Generated Playwright tests for the TodoMVC apps; `agent:heal` replays
+    // the JSON next to each one.
+    'experiments/recorded',
   ]),
 
   {

@@ -8,16 +8,34 @@ import { buildServer } from './server.ts'
 
 const folder = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
+const TARGET_APP = 'http://localhost:5181'
+const TODOMVC = 'http://localhost:5193'
+
 const config = loadConfig()
 const model = modelFromEnv()
 const runs = new RunService({
   runsDir: folder('../runs/'),
-  intentsDir: folder('../../../experiments/intents/'),
-  recordingsDir: folder('../../baseline-e2e/recorded/'),
+  // The target app's tests first, then those for TodoMVC React, served on
+  // port 5193 as experiments/README.md shows.
+  intentsDirs: [
+    { dir: folder('../../../experiments/intents/'), targetUrl: TARGET_APP },
+    {
+      dir: folder('../../../experiments/intents/todomvc/'),
+      targetUrl: TODOMVC,
+    },
+  ],
+  recordingsDirs: [
+    { dir: folder('../../baseline-e2e/recorded/'), targetUrl: TARGET_APP },
+    {
+      dir: folder('../../../experiments/recorded/todomvc/'),
+      targetUrl: TODOMVC,
+    },
+  ],
   fixturesDir: folder('../../target-app/fixtures/'),
   secrets: secretsFromEnv(process.env),
   model,
   launchBrowser: () => chromium.launch(),
+  audit: true,
 })
 const server = buildServer(config, runs)
 

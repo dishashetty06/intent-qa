@@ -4,5 +4,6 @@ pnpm-lock.yaml
 *.pptx
 apps/baseline-e2e/results
 experiments/variants
+experiments/external
 experiments/results
 apps/orchestrator/runs

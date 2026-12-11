@@ -1,0 +1,17 @@
+{
+  "variant": "todomvc-react",
+  "scenario": "T2",
+  "repeat": 1,
+  "model": "openai/gpt-oss-120b",
+  "verdict": "PASS",
+  "reason": "All outcomes passed",
+  "steps": 6,
+  "failedSteps": 0,
+  "tokens": 10587,
+  "promptTokens": 7800,
+  "invalidReplies": 1,
+  "durationMs": 60709,
+  "outcomesPassed": 2,
+  "outcomes": 2,
+  "run": "2026-12-11T10-18-21-todomvc-react-T2"
+}

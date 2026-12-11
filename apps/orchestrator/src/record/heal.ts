@@ -1,6 +1,11 @@
 import type { GuardrailLimits } from '../agent/guardrails.ts'
 import type { ChatModel, TokenUsage } from '../agent/llm.ts'
-import { runIntent, type RunReport, type RunStep } from '../agent/loop.ts'
+import {
+  runIntent,
+  type RunOptions,
+  type RunReport,
+  type RunStep,
+} from '../agent/loop.ts'
 import type { Verdict } from '../agent/verdict.ts'
 import { recordSteps, type Recording } from './recording.ts'
 import {
@@ -18,6 +23,8 @@ export interface HealOptions extends ReplayOptions {
   modelName: string
   limits?: Partial<Omit<GuardrailLimits, 'allowedOrigin'>>
   onAgentStep?: (step: RunStep) => void
+  /** Passed to the agent as `beforeObserve` when it takes over. */
+  beforeAgentObserve?: RunOptions['beforeObserve']
 }
 
 /**
@@ -138,6 +145,9 @@ export async function replayWithHeal(
     ...(options.onAgentStep === undefined
       ? {}
       : { onStep: options.onAgentStep }),
+    ...(options.beforeAgentObserve === undefined
+      ? {}
+      : { beforeObserve: options.beforeAgentObserve }),
     handover: {
       replayedSteps: replay.steps.map(replayLine),
       asserts: replay.asserts,

@@ -1,0 +1,86 @@
+{
+  "app": "todomvc-vue",
+  "issues": [
+    {
+      "source": "axe",
+      "rule": "button-name",
+      "impact": "critical",
+      "help": "Buttons must have discernible text",
+      "element": ".completed > .view > .destroy",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "axe",
+      "rule": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "element": ".completed > .view > .toggle[type=\"checkbox\"]",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "axe",
+      "rule": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "element": "li:nth-child(2) > .view > .toggle[type=\"checkbox\"]",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "tree",
+      "rule": "unnamed-control",
+      "impact": "serious",
+      "help": "Controls must have an accessible name",
+      "element": "checkbox (2 on the page)",
+      "pages": [
+        "/"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "label": "empty",
+      "url": "http://localhost:5194/#/",
+      "issues": []
+    },
+    {
+      "label": "two todos, one completed",
+      "url": "http://localhost:5194/#/",
+      "issues": [
+        {
+          "source": "axe",
+          "rule": "button-name",
+          "impact": "critical",
+          "help": "Buttons must have discernible text",
+          "element": ".completed > .view > .destroy"
+        },
+        {
+          "source": "axe",
+          "rule": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "element": ".completed > .view > .toggle[type=\"checkbox\"]"
+        },
+        {
+          "source": "axe",
+          "rule": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "element": "li:nth-child(2) > .view > .toggle[type=\"checkbox\"]"
+        },
+        {
+          "source": "tree",
+          "rule": "unnamed-control",
+          "impact": "serious",
+          "help": "Controls must have an accessible name",
+          "element": "checkbox (2 on the page)"
+        }
+      ]
+    }
+  ]
+}

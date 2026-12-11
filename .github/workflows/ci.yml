@@ -1,0 +1,106 @@
+# Checks every push and pull request in three jobs:
+# 1. check: formatting, lint, types, unit tests and the production builds.
+# 2. baseline-e2e: the hand-written and agent-recorded Playwright suites.
+# 3. self-heal: replays each recorded test with no model. When a replay fails
+#    and the LLM_API_KEY secret is set, the agent takes over from the failed
+#    step and saves a repaired test in the uploaded run folder. Without the
+#    secret, a failed replay fails the job.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: pnpm install --frozen-lockfile
+      - name: Install Chromium for the browser tests
+        run: pnpm --filter @intentqa/orchestrator exec playwright install --with-deps chromium
+      - run: pnpm check
+      - run: pnpm build
+
+  baseline-e2e:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @intentqa/baseline-e2e exec playwright install --with-deps chromium
+      # The example .env holds the target app's fake demo password, which the
+      # agent-recorded suite reads. It holds no API key.
+      - run: cp .env.example .env
+      - run: pnpm e2e:baseline
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: baseline-e2e-results
+          path: apps/baseline-e2e/results
+          retention-days: 14
+
+  self-heal:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TARGET_URL: http://localhost:5181
+      # Empty when the secret is not set: then the job only replays.
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @intentqa/orchestrator exec playwright install --with-deps chromium
+      - run: cp .env.example .env
+      - name: Start the target app
+        run: |
+          pnpm --filter @intentqa/target-app build
+          pnpm --filter @intentqa/target-app preview --port 5181 --strictPort &
+          for attempt in $(seq 1 60); do
+            curl --silent --fail --output /dev/null "$TARGET_URL" && exit 0
+            sleep 1
+          done
+          echo "The target app did not start." >&2
+          exit 1
+      - name: Replay each recorded test, healing it if a step fails
+        run: |
+          status=0
+          for recording in apps/baseline-e2e/recorded/*.json; do
+            pnpm agent:heal --url "$TARGET_URL" --recording "$recording" || status=1
+          done
+          exit $status
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: self-heal-runs
+          path: apps/orchestrator/runs
+          retention-days: 14

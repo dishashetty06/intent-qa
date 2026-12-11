@@ -6,12 +6,13 @@ import {
   output,
   REPO_ROOT,
   run,
-  VARIANTS,
+  selectVariants,
   VARIANTS_DIR,
   type Variant,
 } from './variants.ts'
 
-// Builds every variant of the target app from the committed HEAD:
+// Builds every variant of the target app, or those named with --variant, from
+// the committed HEAD:
 // 1. create a Git worktree outside the project folder,
 // 2. apply the variant's patch,
 // 3. run the target app's unit tests, which must pass (same behavior),
@@ -73,8 +74,9 @@ function buildVariant(variant: Variant): void {
   }
 }
 
+const variants = selectVariants(process.argv.slice(2))
 warnAboutUncommittedChanges()
-for (const variant of VARIANTS) {
+for (const variant of variants) {
   buildVariant(variant)
 }
-console.log(`\nBuilt ${String(VARIANTS.length)} variants.`)
+console.log(`\nBuilt ${String(variants.length)} variants.`)

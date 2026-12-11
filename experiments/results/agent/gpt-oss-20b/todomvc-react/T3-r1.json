@@ -1,0 +1,17 @@
+{
+  "variant": "todomvc-react",
+  "scenario": "T3",
+  "repeat": 1,
+  "model": "openai/gpt-oss-20b",
+  "verdict": "PASS",
+  "reason": "All outcomes matched",
+  "steps": 10,
+  "failedSteps": 0,
+  "tokens": 22093,
+  "promptTokens": 13343,
+  "invalidReplies": 2,
+  "durationMs": 162285,
+  "outcomesPassed": 3,
+  "outcomes": 3,
+  "run": "2026-12-11T08-54-40-todomvc-react-T3"
+}

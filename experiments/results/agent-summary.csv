@@ -1,0 +1,36 @@
+model,variant,scenario,repeat,verdict,steps,failedSteps,tokens,promptTokens,invalidReplies,durationMs,outcomesPassed,outcomes,run,reason
+openai/gpt-oss-120b,A1-a11y-regression,S1,1,PASS,6,0,8961,7478,0,11168,2,2,2026-12-10T12-15-09-A1-a11y-regression-S1,All expected outcomes are passed
+openai/gpt-oss-120b,A1-a11y-regression,S2,1,PASS,6,0,8120,6561,1,10363,2,2,2026-12-10T12-12-43-A1-a11y-regression-S2,All expected outcomes passed
+openai/gpt-oss-120b,A1-a11y-regression,S3,1,BLOCKED,17,0,31378,22974,3,191946,2,2,2026-12-10T12-15-24-A1-a11y-regression-S3,The model gave 3 invalid replies. Last: finish needs a reason
+openai/gpt-oss-120b,A1-a11y-regression,S4,1,PASS,10,0,16930,14402,0,69646,6,6,2026-12-11T05-18-59-A1-a11y-regression-S4,All required columns are present
+openai/gpt-oss-120b,A1-a11y-regression,S5,1,PASS,11,0,17463,14390,1,111764,3,3,2026-12-11T05-20-13-A1-a11y-regression-S5,All expected outcomes passed
+openai/gpt-oss-120b,A1-a11y-regression,S6,1,PASS,11,0,17329,13838,1,103467,3,3,2026-12-11T05-22-07-A1-a11y-regression-S6,All expected outcomes achieved
+openai/gpt-oss-120b,A1-a11y-regression,S7,1,PASS,14,0,25619,19580,1,153596,5,5,2026-12-11T05-23-54-A1-a11y-regression-S7,All outcomes passed
+openai/gpt-oss-120b,A1-a11y-regression,S8,1,PASS,12,0,19082,15829,1,98903,3,3,2026-12-11T05-26-30-A1-a11y-regression-S8,All outcomes passed
+openai/gpt-oss-120b,M4-retext,S1,1,PASS,6,0,10697,9168,1,51011,2,2,2026-12-11T05-40-26-M4-retext-S1,All checks passed
+openai/gpt-oss-120b,M4-retext,S2,1,PASS,6,0,9443,7629,2,33795,2,2,2026-12-11T05-41-20-M4-retext-S2,All expected outcomes passed
+openai/gpt-oss-120b,M4-retext,S3,1,PASS,11,0,17349,12462,0,82242,2,2,2026-12-11T05-41-55-M4-retext-S3,All outcomes passed
+openai/gpt-oss-120b,M5-release,S1,1,PASS,6,0,11068,9216,1,50839,2,2,2026-12-11T05-28-13-M5-release-S1,All outcomes passed
+openai/gpt-oss-120b,M5-release,S2,1,PASS,6,0,8448,6673,1,42204,2,2,2026-12-11T05-29-06-M5-release-S2,All expected outcomes passed
+openai/gpt-oss-120b,M5-release,S3,1,PASS,7,0,12184,8807,1,54862,2,2,2026-12-11T05-29-52-M5-release-S3,All outcomes passed
+openai/gpt-oss-120b,M5-release,S4,1,PASS,10,0,19317,16262,1,97922,6,6,2026-12-11T05-30-50-M5-release-S4,All expected columns are visible
+openai/gpt-oss-120b,M5-release,S5,1,PASS,13,1,20863,17181,1,97480,3,3,2026-12-11T05-32-36-M5-release-S5,All expected outcomes achieved
+openai/gpt-oss-120b,M5-release,S6,1,PASS,14,2,22132,18001,1,116841,3,3,2026-12-11T05-34-19-M5-release-S6,All checks passed
+openai/gpt-oss-120b,M5-release,S7,1,PASS,15,1,28498,21259,1,146828,5,5,2026-12-11T05-36-18-M5-release-S7,All expected outcomes passed
+openai/gpt-oss-120b,M5-release,S8,1,PASS,12,0,19464,15998,1,95756,3,3,2026-12-11T05-38-47-M5-release-S8,All steps completed successfully
+openai/gpt-oss-120b,todomvc-react,T1,1,PASS,8,0,15637,11817,2,64067,3,3,2026-12-11T10-17-14-todomvc-react-T1,All expected outcomes are present.
+openai/gpt-oss-120b,todomvc-react,T2,1,PASS,6,0,10587,7800,1,60709,2,2,2026-12-11T10-18-21-todomvc-react-T2,All outcomes passed
+openai/gpt-oss-20b,todomvc-angular,T1,1,PASS,8,0,12680,9179,0,70101,3,3,2026-12-11T09-02-31-todomvc-angular-T1,All outcomes passed.
+openai/gpt-oss-20b,todomvc-angular,T2,1,PASS,6,0,11183,7784,1,58368,2,2,2026-12-11T09-03-43-todomvc-angular-T2,All outcomes achieved
+openai/gpt-oss-20b,todomvc-angular,T3,1,PASS,10,0,19875,13280,1,114379,3,3,2026-12-11T09-04-44-todomvc-angular-T3,All expected outcomes achieved.
+openai/gpt-oss-20b,todomvc-angular,T4,1,FAIL,1,0,2874,916,0,4363,0,3,2026-12-11T09-06-40-todomvc-angular-T4,Missing UI elements for marking completion and clearing; cannot proceed with required actions.
+openai/gpt-oss-20b,todomvc-angular,T5,1,BLOCKED,10,0,19725,11835,1,147897,0,2,2026-12-11T09-06-47-todomvc-angular-T5,The same action was repeated 3 times in a row.
+openai/gpt-oss-20b,todomvc-lit,T1,1,PASS,8,0,14476,10807,1,93163,3,3,2026-12-11T09-09-19-todomvc-lit-T1,All expected outcomes satisfied.
+openai/gpt-oss-20b,todomvc-lit,T2,1,PASS,6,0,10946,6731,0,61994,2,2,2026-12-11T09-10-55-todomvc-lit-T2,All expected outcomes achieved
+openai/gpt-oss-20b,todomvc-lit,T3,1,BLOCKED,4,0,9797,4131,3,106681,0,3,2026-12-11T09-11-59-todomvc-lit-T3,The model gave 3 invalid replies. Last: Your reply was not JSON that matches the schema. Reply with the JSON action only.
+openai/gpt-oss-20b,todomvc-lit,T4,1,BLOCKED,4,0,7261,4361,3,108478,0,3,2026-12-11T09-13-48-todomvc-lit-T4,The model gave 3 invalid replies. Last: Your reply was not JSON that matches the schema. Reply with the JSON action only.
+openai/gpt-oss-20b,todomvc-react,T1,1,BLOCKED,9,0,15577,10508,0,55145,2,3,2026-12-11T08-52-51-todomvc-react-T1,The same action was repeated 3 times in a row.
+openai/gpt-oss-20b,todomvc-react,T2,1,BLOCKED,1,0,1417,933,3,47750,0,2,2026-12-11T08-53-49-todomvc-react-T2,The model gave 3 invalid replies. Last: Your reply was not JSON that matches the schema. Reply with the JSON action only.
+openai/gpt-oss-20b,todomvc-react,T3,1,PASS,10,0,22093,13343,2,162285,3,3,2026-12-11T08-54-40-todomvc-react-T3,All outcomes matched
+openai/gpt-oss-20b,todomvc-react,T4,1,BLOCKED,7,1,14826,8022,3,137605,0,3,2026-12-11T08-57-26-todomvc-react-T4,The model gave 3 invalid replies. Last: Your reply was not JSON that matches the schema. Reply with the JSON action only.
+openai/gpt-oss-20b,todomvc-react,T5,1,BLOCKED,9,0,17680,11918,3,160771,0,2,2026-12-11T08-59-46-todomvc-react-T5,The model gave 3 invalid replies. Last: finish needs a reason

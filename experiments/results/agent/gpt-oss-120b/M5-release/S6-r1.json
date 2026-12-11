@@ -1,0 +1,17 @@
+{
+  "variant": "M5-release",
+  "scenario": "S6",
+  "repeat": 1,
+  "model": "openai/gpt-oss-120b",
+  "verdict": "PASS",
+  "reason": "All checks passed",
+  "steps": 14,
+  "failedSteps": 2,
+  "tokens": 22132,
+  "promptTokens": 18001,
+  "invalidReplies": 1,
+  "durationMs": 116841,
+  "outcomesPassed": 3,
+  "outcomes": 3,
+  "run": "2026-12-11T05-34-19-M5-release-S6"
+}

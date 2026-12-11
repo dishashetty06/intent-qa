@@ -48,6 +48,8 @@ export const runRoutes: FastifyPluginCallback<{ runs: RunService }> = (
 
   server.get('/api/recordings', () => runs.recordings())
 
+  server.get('/api/runs', () => runs.history())
+
   server.post('/api/runs', (request, reply) => {
     const parsed = startSchema.safeParse(request.body)
     if (!parsed.success) {

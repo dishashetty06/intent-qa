@@ -1,0 +1,357 @@
+{
+  "targetUrl": "http://localhost:5192",
+  "partial": [],
+  "issues": [
+    {
+      "source": "axe",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "element": ".text-balance",
+      "pages": [
+        "/login"
+      ]
+    },
+    {
+      "source": "tree",
+      "rule": "ambiguous-name",
+      "impact": "moderate",
+      "help": "Controls with the same role should have different names",
+      "element": "link \"Upload data\" (2 on the page)",
+      "pages": [
+        "/pipelines"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "goal": "Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page opens and shows the signed-in user.",
+      "states": [
+        {
+          "label": "before step 1: fill textbox \"Email\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        },
+        {
+          "label": "before step 2: fill textbox \"Password\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        },
+        {
+          "label": "before step 3: click button \"Sign in\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        },
+        {
+          "label": "before step 4: click link \"Upload data\" (number 1)",
+          "url": "http://localhost:5192/pipelines",
+          "issues": [
+            {
+              "source": "tree",
+              "rule": "ambiguous-name",
+              "impact": "moderate",
+              "help": "Controls with the same role should have different names",
+              "element": "link \"Upload data\" (2 on the page)"
+            }
+          ]
+        },
+        {
+          "label": "before step 5: click link \"Back to Pipelines\"",
+          "url": "http://localhost:5192/pipelines/customer-import/upload",
+          "issues": []
+        },
+        {
+          "label": "before step 6: see \"Choose a pipeline to upload data into.\"",
+          "url": "http://localhost:5192/pipelines",
+          "issues": [
+            {
+              "source": "tree",
+              "rule": "ambiguous-name",
+              "impact": "moderate",
+              "help": "Controls with the same role should have different names",
+              "element": "link \"Upload data\" (2 on the page)"
+            }
+          ]
+        },
+        {
+          "label": "before step 7: see \"analyst@example.com\"",
+          "url": "http://localhost:5192/pipelines",
+          "issues": [
+            {
+              "source": "tree",
+              "rule": "ambiguous-name",
+              "impact": "moderate",
+              "help": "Controls with the same role should have different names",
+              "element": "link \"Upload data\" (2 on the page)"
+            }
+          ]
+        },
+        {
+          "label": "after the last step",
+          "url": "http://localhost:5192/pipelines",
+          "issues": [
+            {
+              "source": "tree",
+              "rule": "ambiguous-name",
+              "impact": "moderate",
+              "help": "Controls with the same role should have different names",
+              "element": "link \"Upload data\" (2 on the page)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "goal": "Sign in as analyst@example.com with the wrong password not-the-password. The sign-in must fail with an error, and the login page must stay open.",
+      "states": [
+        {
+          "label": "before step 1: fill textbox \"Email\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        },
+        {
+          "label": "before step 2: click button \"Sign in\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        },
+        {
+          "label": "before step 3: fill textbox \"Password\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        },
+        {
+          "label": "before step 4: click button \"Sign in\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        },
+        {
+          "label": "before step 5: see \"Invalid email or password\"",
+          "url": "http://localhost:5192/login",
+          "issues": [
+            {
+              "source": "axe",
+              "rule": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "element": ".text-balance"
+            }
+          ]
+        },
+        {
+          "label": "before step 6: see \"Sign in to Pipeline Console.\"",
+          "url": "http://localhost:5192/login",
+          "issues": [
+            {
+              "source": "axe",
+              "rule": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "element": ".text-balance"
+            }
+          ]
+        },
+        {
+          "label": "after the last step",
+          "url": "http://localhost:5192/login",
+          "issues": [
+            {
+              "source": "axe",
+              "rule": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "element": ".text-balance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "goal": "Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page lists the required columns of the Customer Import pipeline and of the Sales Transactions pipeline.",
+      "states": [
+        {
+          "label": "before step 1: fill textbox \"Email\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        },
+        {
+          "label": "before step 2: fill textbox \"Password\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        },
+        {
+          "label": "before step 3: click button \"Sign in\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        },
+        {
+          "label": "before step 4: see \"customer_id\"",
+          "url": "http://localhost:5192/pipelines",
+          "issues": [
+            {
+              "source": "tree",
+              "rule": "ambiguous-name",
+              "impact": "moderate",
+              "help": "Controls with the same role should have different names",
+              "element": "link \"Upload data\" (2 on the page)"
+            }
+          ]
+        },
+        {
+          "label": "before step 5: see \"signup_date\"",
+          "url": "http://localhost:5192/pipelines",
+          "issues": [
+            {
+              "source": "tree",
+              "rule": "ambiguous-name",
+              "impact": "moderate",
+              "help": "Controls with the same role should have different names",
+              "element": "link \"Upload data\" (2 on the page)"
+            }
+          ]
+        },
+        {
+          "label": "before step 6: see \"order_id\"",
+          "url": "http://localhost:5192/pipelines",
+          "issues": [
+            {
+              "source": "tree",
+              "rule": "ambiguous-name",
+              "impact": "moderate",
+              "help": "Controls with the same role should have different names",
+              "element": "link \"Upload data\" (2 on the page)"
+            }
+          ]
+        },
+        {
+          "label": "before step 7: see \"amount\"",
+          "url": "http://localhost:5192/pipelines",
+          "issues": [
+            {
+              "source": "tree",
+              "rule": "ambiguous-name",
+              "impact": "moderate",
+              "help": "Controls with the same role should have different names",
+              "element": "link \"Upload data\" (2 on the page)"
+            }
+          ]
+        },
+        {
+          "label": "before step 8: see \"currency\"",
+          "url": "http://localhost:5192/pipelines",
+          "issues": [
+            {
+              "source": "tree",
+              "rule": "ambiguous-name",
+              "impact": "moderate",
+              "help": "Controls with the same role should have different names",
+              "element": "link \"Upload data\" (2 on the page)"
+            }
+          ]
+        },
+        {
+          "label": "before step 9: see \"order_date\"",
+          "url": "http://localhost:5192/pipelines",
+          "issues": [
+            {
+              "source": "tree",
+              "rule": "ambiguous-name",
+              "impact": "moderate",
+              "help": "Controls with the same role should have different names",
+              "element": "link \"Upload data\" (2 on the page)"
+            }
+          ]
+        },
+        {
+          "label": "after the last step",
+          "url": "http://localhost:5192/pipelines",
+          "issues": [
+            {
+              "source": "tree",
+              "rule": "ambiguous-name",
+              "impact": "moderate",
+              "help": "Controls with the same role should have different names",
+              "element": "link \"Upload data\" (2 on the page)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "goal": "Sign in as analyst@example.com with the password {{password}}. Upload the file sales-warnings.csv to the Sales Transactions pipeline. Accept the warnings and run the pipeline anyway. Then open the run history and find the new run.",
+      "states": [
+        {
+          "label": "before step 1: fill textbox \"Email\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        },
+        {
+          "label": "before step 2: fill textbox \"Password\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        },
+        {
+          "label": "before step 3: click button \"Sign in\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        },
+        {
+          "label": "before step 4: click link \"Upload data\" (number 2)",
+          "url": "http://localhost:5192/pipelines",
+          "issues": [
+            {
+              "source": "tree",
+              "rule": "ambiguous-name",
+              "impact": "moderate",
+              "help": "Controls with the same role should have different names",
+              "element": "link \"Upload data\" (2 on the page)"
+            }
+          ]
+        },
+        {
+          "label": "before step 5: upload sales-warnings.csv with button \"CSV file\"",
+          "url": "http://localhost:5192/pipelines/sales-transactions/upload",
+          "issues": []
+        },
+        {
+          "label": "before step 6: click button \"Upload\"",
+          "url": "http://localhost:5192/pipelines/sales-transactions/upload",
+          "issues": []
+        },
+        {
+          "label": "before step 7: click button \"Run anyway\"",
+          "url": "http://localhost:5192/pipelines/sales-transactions/upload",
+          "issues": []
+        },
+        {
+          "label": "before step 8: see \"Run succeeded with warnings\"",
+          "url": "http://localhost:5192/pipelines/sales-transactions/upload",
+          "issues": []
+        },
+        {
+          "label": "before step 9: click link \"View runs\"",
+          "url": "http://localhost:5192/pipelines/sales-transactions/upload",
+          "issues": []
+        },
+        {
+          "label": "before step 10: see \"History of pipeline runs, newest first.\"",
+          "url": "http://localhost:5192/runs",
+          "issues": []
+        },
+        {
+          "label": "before step 11: see \"sales-warnings.csv\"",
+          "url": "http://localhost:5192/runs",
+          "issues": []
+        },
+        {
+          "label": "after the last step",
+          "url": "http://localhost:5192/runs",
+          "issues": []
+        }
+      ]
+    }
+  ]
+}

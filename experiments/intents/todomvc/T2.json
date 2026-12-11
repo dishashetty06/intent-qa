@@ -1,0 +1,5 @@
+{
+  "id": "T2",
+  "goal": "Add the todo \"Buy milk\" and mark it as completed. Make sure that the counter shows no items left.",
+  "expectedOutcomes": ["1 item left", "0 items left"]
+}

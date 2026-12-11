@@ -49,6 +49,8 @@ function stepCode(step: RecordedStep): string {
       return `await ${locatorCode(step.target)}.fill(${valueCode(step.value)})`
     case 'upload':
       return `await ${locatorCode(step.target)}.setInputFiles(join(FIXTURES_DIR, ${quote(step.file)}))`
+    case 'press':
+      return `await ${locatorCode(step.target)}.press(${quote(step.key)})`
     case 'assert':
       // The same check as the agent's assert: the text is visible somewhere.
       return `await expect(page.getByText(${quote(step.text)}).first()).toBeVisible()`

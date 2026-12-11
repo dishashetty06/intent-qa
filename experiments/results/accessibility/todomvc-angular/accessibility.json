@@ -1,0 +1,137 @@
+{
+  "app": "todomvc-angular",
+  "issues": [
+    {
+      "source": "axe",
+      "rule": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "element": ".completed > .view > .toggle[type=\"checkbox\"]",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "axe",
+      "rule": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "element": ".toggle-all",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "axe",
+      "rule": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "element": "app-todo-item:nth-child(2) > li > .view > .toggle[type=\"checkbox\"]",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "axe",
+      "rule": "list",
+      "impact": "serious",
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+      "element": ".todo-list",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "axe",
+      "rule": "listitem",
+      "impact": "serious",
+      "help": "<li> elements must be contained in a <ul> or <ol>",
+      "element": ".completed",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "axe",
+      "rule": "listitem",
+      "impact": "serious",
+      "help": "<li> elements must be contained in a <ul> or <ol>",
+      "element": "app-todo-item:nth-child(2) > li",
+      "pages": [
+        "/"
+      ]
+    },
+    {
+      "source": "tree",
+      "rule": "unnamed-control",
+      "impact": "serious",
+      "help": "Controls must have an accessible name",
+      "element": "checkbox (3 on the page)",
+      "pages": [
+        "/"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "label": "empty",
+      "url": "http://localhost:5194/#/all",
+      "issues": []
+    },
+    {
+      "label": "two todos, one completed",
+      "url": "http://localhost:5194/#/all",
+      "issues": [
+        {
+          "source": "axe",
+          "rule": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "element": ".toggle-all"
+        },
+        {
+          "source": "axe",
+          "rule": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "element": ".completed > .view > .toggle[type=\"checkbox\"]"
+        },
+        {
+          "source": "axe",
+          "rule": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "element": "app-todo-item:nth-child(2) > li > .view > .toggle[type=\"checkbox\"]"
+        },
+        {
+          "source": "axe",
+          "rule": "list",
+          "impact": "serious",
+          "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+          "element": ".todo-list"
+        },
+        {
+          "source": "axe",
+          "rule": "listitem",
+          "impact": "serious",
+          "help": "<li> elements must be contained in a <ul> or <ol>",
+          "element": ".completed"
+        },
+        {
+          "source": "axe",
+          "rule": "listitem",
+          "impact": "serious",
+          "help": "<li> elements must be contained in a <ul> or <ol>",
+          "element": "app-todo-item:nth-child(2) > li"
+        },
+        {
+          "source": "tree",
+          "rule": "unnamed-control",
+          "impact": "serious",
+          "help": "Controls must have an accessible name",
+          "element": "checkbox (3 on the page)"
+        }
+      ]
+    }
+  ]
+}

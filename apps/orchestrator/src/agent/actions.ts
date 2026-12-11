@@ -4,11 +4,24 @@ export const ACTION_TYPES = [
   'click',
   'fill',
   'upload',
+  'press',
   'assert',
   'finish',
 ] as const
 
 export const VERDICTS = ['PASS', 'FAIL'] as const
+
+/**
+ * The keys that `press` may send. Enter submits a field that has no button,
+ * such as a to-do input. The list is short on purpose, like the actions.
+ */
+export const PRESS_KEYS = ['Enter', 'Escape', 'Tab'] as const
+
+export type PressKey = (typeof PRESS_KEYS)[number]
+
+function isPressKey(key: string): key is PressKey {
+  return (PRESS_KEYS as readonly string[]).includes(key)
+}
 
 /**
  * The reply the model must return at each step. Groq's strict structured
@@ -44,6 +57,7 @@ export type Action =
   | { type: 'click'; ref: string }
   | { type: 'fill'; ref: string; value: string }
   | { type: 'upload'; ref: string; file: string }
+  | { type: 'press'; ref: string; key: PressKey }
   | { type: 'assert'; text: string }
   | { type: 'finish'; verdict: (typeof VERDICTS)[number]; reason: string }
 
@@ -92,6 +106,15 @@ function toAction(reply: ModelReply): Action | string {
           ? { type: 'upload', ref, file: reply.file }
           : 'upload needs a file')
       )
+    case 'press': {
+      const key = reply.value ?? ''
+      return (
+        refProblem('press', reply.ref) ??
+        (isPressKey(key)
+          ? { type: 'press', ref, key }
+          : `press needs a value of ${PRESS_KEYS.join(', ')}`)
+      )
+    }
     case 'assert':
       return present(reply.text)
         ? { type: 'assert', text: reply.text }

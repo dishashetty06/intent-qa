@@ -1,0 +1,72 @@
+{
+  "targetUrl": "http://localhost:5192",
+  "partial": [
+    {
+      "id": "S1",
+      "reason": "Step 1 failed: fill textbox \"Email\". locator.fill: Timeout 5000ms exceeded."
+    },
+    {
+      "id": "S2",
+      "reason": "Step 1 failed: fill textbox \"Email\". locator.fill: Timeout 5000ms exceeded."
+    },
+    {
+      "id": "S4",
+      "reason": "Step 1 failed: fill textbox \"Email\". locator.fill: Timeout 5000ms exceeded."
+    },
+    {
+      "id": "S8",
+      "reason": "Step 1 failed: fill textbox \"Email\". locator.fill: Timeout 5000ms exceeded."
+    }
+  ],
+  "issues": [],
+  "scenarios": [
+    {
+      "id": "S1",
+      "goal": "Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page opens and shows the signed-in user.",
+      "states": [
+        {
+          "label": "before step 1: fill textbox \"Email\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        }
+      ],
+      "reason": "Step 1 failed: fill textbox \"Email\". locator.fill: Timeout 5000ms exceeded."
+    },
+    {
+      "id": "S2",
+      "goal": "Sign in as analyst@example.com with the wrong password not-the-password. The sign-in must fail with an error, and the login page must stay open.",
+      "states": [
+        {
+          "label": "before step 1: fill textbox \"Email\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        }
+      ],
+      "reason": "Step 1 failed: fill textbox \"Email\". locator.fill: Timeout 5000ms exceeded."
+    },
+    {
+      "id": "S4",
+      "goal": "Sign in as analyst@example.com with the password {{password}}. Make sure that the pipelines page lists the required columns of the Customer Import pipeline and of the Sales Transactions pipeline.",
+      "states": [
+        {
+          "label": "before step 1: fill textbox \"Email\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        }
+      ],
+      "reason": "Step 1 failed: fill textbox \"Email\". locator.fill: Timeout 5000ms exceeded."
+    },
+    {
+      "id": "S8",
+      "goal": "Sign in as analyst@example.com with the password {{password}}. Upload the file sales-warnings.csv to the Sales Transactions pipeline. Accept the warnings and run the pipeline anyway. Then open the run history and find the new run.",
+      "states": [
+        {
+          "label": "before step 1: fill textbox \"Email\"",
+          "url": "http://localhost:5192/login",
+          "issues": []
+        }
+      ],
+      "reason": "Step 1 failed: fill textbox \"Email\". locator.fill: Timeout 5000ms exceeded."
+    }
+  ]
+}

@@ -78,6 +78,26 @@ describe('recordRun', () => {
     })
   })
 
+  it('records a key press by role and name', () => {
+    const result = recordRun(
+      report({
+        steps: [
+          step({ type: 'fill', ref: 'e13', value: 'ana@example.com' }),
+          step({ type: 'press', ref: 'e13', key: 'Enter' }),
+          step({ type: 'assert', text: 'Welcome' }),
+          step({ type: 'finish', verdict: 'PASS', reason: 'Done.' }),
+        ],
+      }),
+      'run-1',
+    )
+
+    expect(result.ok && result.recording.steps[1]).toEqual({
+      type: 'press',
+      target: { role: 'textbox', name: 'Email' },
+      key: 'Enter',
+    })
+  })
+
   it('keeps the placeholder, never a secret value', () => {
     const result = recordRun(report(), 'run-1')
     expect(JSON.stringify(result)).toContain('{{password}}')

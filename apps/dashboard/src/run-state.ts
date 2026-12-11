@@ -1,4 +1,6 @@
 import type {
+  Impact,
+  Issue,
   OutcomeState,
   RunEvent,
   RunInfo,
@@ -21,6 +23,8 @@ export interface RunState {
   steps: StepEvent[]
   result: RunResult | null
   error: string | null
+  /** The accessibility audit so far, or null when the run has none. */
+  accessibility: { issues: Issue[]; states: number } | null
 }
 
 export const EMPTY_RUN: RunState = {
@@ -28,6 +32,7 @@ export const EMPTY_RUN: RunState = {
   steps: [],
   result: null,
   error: null,
+  accessibility: null,
 }
 
 export function applyEvent(state: RunState, event: RunEvent): RunState {
@@ -36,6 +41,11 @@ export function applyEvent(state: RunState, event: RunEvent): RunState {
       return { ...EMPTY_RUN, info: event.run }
     case 'step':
       return { ...state, steps: [...state.steps, event.step] }
+    case 'accessibility':
+      return {
+        ...state,
+        accessibility: { issues: event.issues, states: event.states },
+      }
     case 'finished': {
       const { verdict, reason, outcomes, tokens, durationMs, healed } = event
       return {
@@ -77,4 +87,42 @@ export function outcomesOf(state: RunState): OutcomeState[] {
       status: 'pending' as const,
     }))
   )
+}
+
+/**
+ * When a run started, from its id: run ids begin with the UTC time, as in
+ * 2026-11-27T17-15-00-S5. Returns null for any other id.
+ */
+export function runStartedAt(id: string): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2})-(\d{2})-(\d{2})/.exec(id)
+  if (match === null) {
+    return null
+  }
+  const [year, month, day, hour, minute, second] = match
+    .slice(1)
+    .map(Number) as [number, number, number, number, number, number]
+  return new Date(Date.UTC(year, month - 1, day, hour, minute, second))
+}
+
+export const IMPACTS: readonly Impact[] = [
+  'critical',
+  'serious',
+  'moderate',
+  'minor',
+]
+
+/** How many issues have each impact. */
+export function countByImpact(
+  issues: readonly Issue[],
+): Record<Impact, number> {
+  const counts: Record<Impact, number> = {
+    critical: 0,
+    serious: 0,
+    moderate: 0,
+    minor: 0,
+  }
+  for (const issue of issues) {
+    counts[issue.impact] += 1
+  }
+  return counts
 }

@@ -1,0 +1,5 @@
+{
+  "id": "T1",
+  "goal": "Add two todos: \"Buy milk\" and \"Walk the dog\". Make sure that both are in the list and that the counter shows two items left.",
+  "expectedOutcomes": ["Buy milk", "Walk the dog", "2 items left"]
+}

@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import type { RunEvent, StepEvent } from './api.ts'
+import type { Issue, RunEvent, StepEvent } from './api.ts'
 import {
   applyEvent,
+  countByImpact,
   EMPTY_RUN,
   isRunning,
   outcomesOf,
+  runStartedAt,
   takeoverAt,
   tokensSoFar,
 } from './run-state.ts'
@@ -91,5 +93,59 @@ describe('run state', () => {
     expect(takeoverAt(steps)).toBe(2)
     expect(takeoverAt(steps.slice(0, 2))).toBe(-1)
     expect(takeoverAt(steps.slice(2))).toBe(-1)
+  })
+})
+
+function issue(impact: Issue['impact']): Issue {
+  return {
+    source: 'axe',
+    rule: 'label',
+    impact,
+    help: 'Form elements must have labels',
+    element: '#email',
+    pages: ['/login'],
+  }
+}
+
+describe('accessibility', () => {
+  it('keeps the latest audit of the run', () => {
+    let state = applyEvent(EMPTY_RUN, STARTED)
+    expect(state.accessibility).toBeNull()
+
+    state = applyEvent(state, {
+      type: 'accessibility',
+      issues: [],
+      states: 1,
+    })
+    state = applyEvent(state, {
+      type: 'accessibility',
+      issues: [issue('critical')],
+      states: 2,
+    })
+
+    expect(state.accessibility).toEqual({
+      issues: [issue('critical')],
+      states: 2,
+    })
+    // A new run forgets the old audit.
+    expect(applyEvent(state, STARTED).accessibility).toBeNull()
+  })
+
+  it('counts issues by impact', () => {
+    expect(
+      countByImpact([issue('critical'), issue('minor'), issue('minor')]),
+    ).toEqual({ critical: 1, serious: 0, moderate: 0, minor: 2 })
+  })
+})
+
+describe('runStartedAt', () => {
+  it('reads the UTC start time from a run id', () => {
+    expect(runStartedAt('2026-11-27T17-15-00-S5')?.toISOString()).toBe(
+      '2026-11-27T17:15:00.000Z',
+    )
+    expect(runStartedAt('2026-11-27T17-11-28-heal-S2')?.getUTCMinutes()).toBe(
+      11,
+    )
+    expect(runStartedAt('S5')).toBeNull()
   })
 })

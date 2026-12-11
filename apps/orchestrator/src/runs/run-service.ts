@@ -1,18 +1,25 @@
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
-import type { Browser } from 'playwright'
+import type { Browser, Page } from 'playwright'
 import { evaluateChecklist, type OutcomeState } from '../agent/checklist.ts'
 import type { GuardrailLimits } from '../agent/guardrails.ts'
 import { loadIntentFile, type IntentFile } from '../agent/intent-file.ts'
 import type { NamedModel } from '../agent/model-from-env.ts'
 import { runIntent, type RunStep } from '../agent/loop.ts'
 import type { SettleOptions } from '../agent/observer.ts'
-import { describeAction } from '../agent/prompt.ts'
 import type { Secrets } from '../agent/secrets.ts'
 import type { Verdict } from '../agent/verdict.ts'
+import {
+  summarizeIssues,
+  type AuditedState,
+  type IssueSummary,
+} from '../audit/audit-report.ts'
+import { auditPage } from '../audit/page-audit.ts'
 import { replayWithHeal } from '../record/heal.ts'
 import type { ReplayStep } from '../record/replay.ts'
 import { loadRecording, saveRecording } from '../record/save.ts'
+import { describeAgentStep } from './describe-step.ts'
+import { listSavedRuns, loadSavedRun, type RunSummary } from './saved-run.ts'
 
 /** What the dashboard asks for. */
 export type RunRequest =
@@ -50,6 +57,13 @@ export type RunEvent =
   | { type: 'started'; run: RunInfo }
   | { type: 'step'; step: StepEvent }
   | {
+      /** The accessibility issues so far, sent after each audited page. */
+      type: 'accessibility'
+      issues: IssueSummary[]
+      /** How many page states were audited. */
+      states: number
+    }
+  | {
       type: 'finished'
       verdict: Verdict
       reason: string
@@ -71,13 +85,23 @@ interface RunRecord {
   done: boolean
 }
 
+/** A folder of tests, and the app they are written for. */
+export interface TestFolder {
+  dir: string
+  /** The app's URL, which the dashboard fills in when a test is picked. */
+  targetUrl?: string
+}
+
 export interface RunServiceOptions {
   /** Each run saves its evidence in a folder here. */
   runsDir: string
-  /** Intent files that the dashboard offers, such as experiments/intents. */
-  intentsDir: string
-  /** Recorded tests that the dashboard can replay. */
-  recordingsDir: string
+  /**
+   * Folders of intent files that the dashboard offers, such as
+   * experiments/intents. When two folders have the same id, the first wins.
+   */
+  intentsDirs: readonly TestFolder[]
+  /** Folders of recorded tests that the dashboard can replay. */
+  recordingsDirs: readonly TestFolder[]
   fixturesDir: string
   secrets: Secrets
   /** The agent's model, or null when no API key is set. */
@@ -86,7 +110,19 @@ export interface RunServiceOptions {
   actionTimeoutMs?: number
   settle?: SettleOptions
   limits?: Partial<Omit<GuardrailLimits, 'allowedOrigin'>>
+  /**
+   * Audits the accessibility of each page state the run sees, with axe-core
+   * and the tree rules. It costs no tokens, but takes about a second a page.
+   */
+  audit?: boolean
   now?: () => Date
+}
+
+/** Audits the pages of one run and keeps the issues. */
+interface RunAudit {
+  visit: (page: Page, label: string) => Promise<void>
+  /** Saves accessibility.json in the run folder. */
+  save: () => void
 }
 
 export type StartResult =
@@ -97,6 +133,8 @@ export interface Choice {
   id: string
   goal: string
   expectedOutcomes: string[]
+  /** The app that the test is written for, when its folder names one. */
+  targetUrl?: string
 }
 
 function timestamp(date: Date): string {
@@ -113,6 +151,38 @@ function jsonFiles(dir: string): string[] {
   }
 }
 
+/**
+ * Reads every JSON file in the folders, skipping ids already read. Each item
+ * comes with its folder's target URL.
+ */
+function readChoices<T extends { id: string }>(
+  folders: readonly TestFolder[],
+  read: (path: string) => T,
+): { item: T; targetUrl?: string }[] {
+  const seen = new Set<string>()
+  return folders.flatMap(({ dir, targetUrl }) =>
+    jsonFiles(dir).flatMap((name) => {
+      try {
+        const item = read(join(dir, name))
+        if (seen.has(item.id)) {
+          return []
+        }
+        seen.add(item.id)
+        return [targetUrl === undefined ? { item } : { item, targetUrl }]
+      } catch {
+        return []
+      }
+    }),
+  )
+}
+
+function withTarget<T extends object>(
+  choice: T,
+  targetUrl: string | undefined,
+): T & { targetUrl?: string } {
+  return targetUrl === undefined ? choice : { ...choice, targetUrl }
+}
+
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
 }
@@ -125,7 +195,7 @@ function agentStep(step: RunStep): StepEvent {
   return {
     source: 'agent',
     index: step.index,
-    description: describeAction(step.action),
+    description: describeAgentStep(step.action, step.snapshot),
     ok: step.result.ok,
     message: step.result.message,
     thought: step.thought,
@@ -170,32 +240,24 @@ export class RunService {
   }
 
   intents(): Choice[] {
-    return jsonFiles(this.options.intentsDir).flatMap((name) => {
-      try {
-        const intent = loadIntentFile(join(this.options.intentsDir, name))
-        return [intent]
-      } catch {
-        return []
-      }
-    })
+    return readChoices(this.options.intentsDirs, loadIntentFile).map(
+      ({ item, targetUrl }) => withTarget(item, targetUrl),
+    )
   }
 
   recordings(): (Choice & { steps: number })[] {
-    return jsonFiles(this.options.recordingsDir).flatMap((name) => {
-      try {
-        const recording = loadRecording(join(this.options.recordingsDir, name))
-        return [
+    return readChoices(this.options.recordingsDirs, loadRecording).map(
+      ({ item: recording, targetUrl }) =>
+        withTarget(
           {
             id: recording.id,
             goal: recording.goal,
             expectedOutcomes: recording.expectedOutcomes,
             steps: recording.steps.length,
           },
-        ]
-      } catch {
-        return []
-      }
-    })
+          targetUrl,
+        ),
+    )
   }
 
   start(request: RunRequest): StartResult {
@@ -236,12 +298,11 @@ export class RunService {
       if (!/^[\w-]+$/.test(request.recordingId)) {
         return { ok: false, status: 400, error: 'Unknown recording.' }
       }
-      let recording
-      try {
-        recording = loadRecording(
-          join(this.options.recordingsDir, `${request.recordingId}.json`),
-        )
-      } catch {
+      const recording = readChoices(
+        this.options.recordingsDirs,
+        loadRecording,
+      ).find(({ item }) => item.id === request.recordingId)?.item
+      if (recording === undefined) {
         return {
           ok: false,
           status: 404,
@@ -276,13 +337,20 @@ export class RunService {
     return { ok: true, id }
   }
 
+  /** Finished runs saved in the runs folder, newest first. */
+  history(): RunSummary[] {
+    return listSavedRuns(this.options.runsDir, (scenario) =>
+      this.goalOf(scenario),
+    )
+  }
+
   info(id: string): RunInfo | null {
-    return this.runs.get(id)?.info ?? null
+    return this.record(id)?.info ?? null
   }
 
   /** The folder that holds a run's evidence, such as its screenshots. */
   folder(id: string): string | null {
-    return this.runs.get(id)?.dir ?? null
+    return this.record(id)?.dir ?? null
   }
 
   /**
@@ -290,7 +358,7 @@ export class RunService {
    * run, or a function that stops listening.
    */
   subscribe(id: string, listener: RunListener): (() => void) | null {
-    const record = this.runs.get(id)
+    const record = this.record(id)
     if (record === undefined) {
       return null
     }
@@ -319,6 +387,43 @@ export class RunService {
       }
       record.listeners.add(listener)
     })
+  }
+
+  /** A run of this session, or a finished run read from its folder. */
+  private record(id: string): RunRecord | undefined {
+    const live = this.runs.get(id)
+    if (live !== undefined) {
+      return live
+    }
+    const saved = loadSavedRun(this.options.runsDir, id, (scenario) =>
+      this.goalOf(scenario),
+    )
+    if (saved === null) {
+      return undefined
+    }
+    const record: RunRecord = {
+      info: saved.info,
+      dir: join(this.options.runsDir, id),
+      events: saved.events,
+      listeners: new Set(),
+      done: true,
+    }
+    this.runs.set(id, record)
+    return record
+  }
+
+  /** The goal of a scenario, for old replay reports that did not save it. */
+  private goalOf(scenario: string): {
+    goal: string
+    expectedOutcomes: string[]
+  } {
+    const known =
+      this.recordings().find((choice) => choice.id === scenario) ??
+      this.intents().find((choice) => choice.id === scenario)
+    return {
+      goal: known?.goal ?? `Recorded test ${scenario}`,
+      expectedOutcomes: known?.expectedOutcomes ?? [],
+    }
   }
 
   private emit(record: RunRecord, event: RunEvent): void {
@@ -355,6 +460,38 @@ export class RunService {
     }
   }
 
+  /** Null when auditing is off. */
+  private audit(record: RunRecord): RunAudit | null {
+    if (this.options.audit !== true) {
+      return null
+    }
+    const states: AuditedState[] = []
+    return {
+      visit: async (page, label) => {
+        let issues
+        try {
+          issues = await auditPage(page)
+        } catch {
+          // An audit must never fail the test run, for example when the page
+          // navigates while axe-core reads it. The state is left out.
+          return
+        }
+        states.push({ label, url: page.url(), issues })
+        this.emit(record, {
+          type: 'accessibility',
+          issues: summarizeIssues(states),
+          states: states.length,
+        })
+      },
+      save: () => {
+        writeFileSync(
+          join(record.dir, 'accessibility.json'),
+          JSON.stringify({ issues: summarizeIssues(states), states }, null, 2),
+        )
+      },
+    }
+  }
+
   private executor() {
     return {
       fixturesDir: this.options.fixturesDir,
@@ -369,7 +506,10 @@ export class RunService {
     intent: IntentFile,
     named: NamedModel,
   ): Promise<void> {
-    const page = await browser.newPage()
+    // A context, so that axe-core may open its helper page.
+    const page = await (await browser.newContext()).newPage()
+    const audit = this.audit(record)
+    let observed = 0
     const report = await runIntent({
       page,
       model: named.model,
@@ -380,6 +520,17 @@ export class RunService {
       onStep: (step) => {
         this.emit(record, { type: 'step', step: agentStep(step) })
       },
+      ...(audit === null
+        ? {}
+        : {
+            beforeObserve: (observedPage: Page) => {
+              observed += 1
+              return audit.visit(
+                observedPage,
+                `before agent step ${String(observed)}`,
+              )
+            },
+          }),
       ...(this.options.settle === undefined
         ? {}
         : { settle: this.options.settle }),
@@ -391,6 +542,7 @@ export class RunService {
       join(record.dir, 'report.json'),
       JSON.stringify({ id: intent.id, model: named.name, ...report }, null, 2),
     )
+    audit?.save()
     this.emit(record, {
       type: 'finished',
       verdict: report.verdict,
@@ -407,7 +559,10 @@ export class RunService {
     browser: Browser,
     recording: ReturnType<typeof loadRecording>,
   ): Promise<void> {
-    const page = await browser.newPage()
+    // A context, so that axe-core may open its helper page.
+    const page = await (await browser.newContext()).newPage()
+    const audit = this.audit(record)
+    let observed = 0
     const report = await replayWithHeal({
       page,
       recording,
@@ -423,6 +578,19 @@ export class RunService {
       onAgentStep: (step) => {
         this.emit(record, { type: 'step', step: agentStep(step) })
       },
+      ...(audit === null
+        ? {}
+        : {
+            beforeStep: (index: number) =>
+              audit.visit(page, `before replayed step ${String(index)}`),
+            beforeAgentObserve: (observedPage: Page) => {
+              observed += 1
+              return audit.visit(
+                observedPage,
+                `before agent step ${String(observed)}`,
+              )
+            },
+          }),
       ...(this.options.settle === undefined
         ? {}
         : { settle: this.options.settle }),
@@ -432,8 +600,19 @@ export class RunService {
     })
     writeFileSync(
       join(record.dir, 'report.json'),
-      JSON.stringify(report, null, 2),
+      JSON.stringify(
+        {
+          ...report,
+          targetUrl: record.info.targetUrl,
+          model: record.info.model,
+          goal: recording.goal,
+          expectedOutcomes: recording.expectedOutcomes,
+        },
+        null,
+        2,
+      ),
     )
+    audit?.save()
     let healed: string | null = null
     if (report.healed !== null) {
       healed = basename(

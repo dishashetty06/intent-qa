@@ -1,0 +1,17 @@
+{
+  "variant": "A1-a11y-regression",
+  "scenario": "S3",
+  "repeat": 1,
+  "model": "openai/gpt-oss-120b",
+  "verdict": "BLOCKED",
+  "reason": "The model gave 3 invalid replies. Last: finish needs a reason",
+  "steps": 17,
+  "failedSteps": 0,
+  "tokens": 31378,
+  "promptTokens": 22974,
+  "invalidReplies": 3,
+  "durationMs": 191946,
+  "outcomesPassed": 2,
+  "outcomes": 2,
+  "run": "2026-12-10T12-15-24-A1-a11y-regression-S3"
+}

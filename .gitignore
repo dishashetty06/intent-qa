@@ -36,5 +36,8 @@ PRD.md
 # Mutation experiment builds
 experiments/variants
 
+# Open-source apps fetched by `pnpm experiment:fetch-external`
+experiments/external
+
 # Agent run evidence (reports, screenshots, traces)
 apps/orchestrator/runs

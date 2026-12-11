@@ -1,0 +1,56 @@
+{
+  "id": "T1",
+  "goal": "Add two todos: \"Buy milk\" and \"Walk the dog\". Make sure that both are in the list and that the counter shows two items left.",
+  "expectedOutcomes": ["Buy milk", "Walk the dog", "2 items left"],
+  "startPath": "/",
+  "source": {
+    "run": "2026-12-11T10-17-14-todomvc-react-T1",
+    "model": "openai/gpt-oss-120b"
+  },
+  "steps": [
+    {
+      "type": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "New Todo Input"
+      },
+      "value": "Buy milk"
+    },
+    {
+      "type": "press",
+      "target": {
+        "role": "textbox",
+        "name": "New Todo Input"
+      },
+      "key": "Enter"
+    },
+    {
+      "type": "assert",
+      "text": "Buy milk"
+    },
+    {
+      "type": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "New Todo Input"
+      },
+      "value": "Walk the dog"
+    },
+    {
+      "type": "press",
+      "target": {
+        "role": "textbox",
+        "name": "New Todo Input"
+      },
+      "key": "Enter"
+    },
+    {
+      "type": "assert",
+      "text": "Walk the dog"
+    },
+    {
+      "type": "assert",
+      "text": "2 items left"
+    }
+  ]
+}
