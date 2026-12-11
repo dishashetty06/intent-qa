@@ -13,6 +13,8 @@ const TEST_PAGE = `
     <button onclick="document.getElementById('status').textContent = 'Saved'">Save</button>
     <label for="password">Password</label>
     <input id="password" type="password">
+    <label for="todo">New todo</label>
+    <input id="todo" onkeydown="if (event.key === 'Enter') document.getElementById('status').textContent = 'Added ' + this.value">
     <label for="file">CSV file</label>
     <input id="file" type="file">
   </main>
@@ -56,6 +58,20 @@ describe('execute', () => {
 
     expect(result).toEqual({ ok: true, message: `Clicked ${ref}.` })
     expect(await page.locator('#status').textContent()).toBe('Saved')
+  })
+
+  it('presses a key in an element', async () => {
+    const ref = await currentRef('textbox "New todo"')
+    await page.locator('#todo').fill('Buy milk')
+
+    const result = await execute(
+      page,
+      { type: 'press', ref, key: 'Enter' },
+      options,
+    )
+
+    expect(result).toEqual({ ok: true, message: `Pressed Enter in ${ref}.` })
+    expect(await page.locator('#status').textContent()).toBe('Added Buy milk')
   })
 
   it('fills a secret without putting its value in the message', async () => {

@@ -32,6 +32,10 @@ describe('parseDecision', () => {
       { type: 'upload', ref: 'e9', file: 'a.csv' },
     ],
     [
+      reply({ action: 'press', ref: 'e4', value: 'Enter' }),
+      { type: 'press', ref: 'e4', key: 'Enter' },
+    ],
+    [
       reply({ action: 'assert', text: 'Run succeeded' }),
       { type: 'assert', text: 'Run succeeded' },
     ],
@@ -44,6 +48,18 @@ describe('parseDecision', () => {
       ok: true,
       decision: { thought: 'Next step.', action },
     })
+  })
+
+  it('accepts only the allowed keys for press', () => {
+    expect(
+      parseDecision(reply({ action: 'press', ref: 'e4', value: 'Control+A' })),
+    ).toEqual({
+      ok: false,
+      error: 'press needs a value of Enter, Escape, Tab',
+    })
+    expect(
+      parseDecision(reply({ action: 'press', ref: null, value: 'Enter' })),
+    ).toEqual({ ok: false, error: 'press needs a ref' })
   })
 
   it('allows an empty value, which clears a field', () => {

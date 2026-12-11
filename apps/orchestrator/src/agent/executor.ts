@@ -76,6 +76,10 @@ export async function execute(
         return { ok: true, message: `Chose ${action.file} in ${action.ref}.` }
       }
 
+      case 'press':
+        await locate(action.ref).press(action.key, { timeout })
+        return { ok: true, message: `Pressed ${action.key} in ${action.ref}.` }
+
       case 'assert': {
         const target = page.getByText(action.text).first()
         try {
