@@ -1,0 +1,17 @@
+{
+  "variant": "A1-a11y-regression",
+  "scenario": "S7",
+  "repeat": 1,
+  "model": "openai/gpt-oss-120b",
+  "verdict": "PASS",
+  "reason": "All outcomes passed",
+  "steps": 14,
+  "failedSteps": 0,
+  "tokens": 25619,
+  "promptTokens": 19580,
+  "invalidReplies": 1,
+  "durationMs": 153596,
+  "outcomesPassed": 5,
+  "outcomes": 5,
+  "run": "2026-12-11T05-23-54-A1-a11y-regression-S7"
+}

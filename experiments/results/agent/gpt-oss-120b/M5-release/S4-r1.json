@@ -1,0 +1,17 @@
+{
+  "variant": "M5-release",
+  "scenario": "S4",
+  "repeat": 1,
+  "model": "openai/gpt-oss-120b",
+  "verdict": "PASS",
+  "reason": "All expected columns are visible",
+  "steps": 10,
+  "failedSteps": 0,
+  "tokens": 19317,
+  "promptTokens": 16262,
+  "invalidReplies": 1,
+  "durationMs": 97922,
+  "outcomesPassed": 6,
+  "outcomes": 6,
+  "run": "2026-12-11T05-30-50-M5-release-S4"
+}
