@@ -1,0 +1,5 @@
+{
+  "id": "T5",
+  "goal": "Add two todos: \"Buy milk\" and \"Walk the dog\". Then mark all todos as completed at once. Make sure that no items are left.",
+  "expectedOutcomes": ["2 items left", "0 items left"]
+}

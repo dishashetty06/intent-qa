@@ -1,0 +1,5 @@
+{
+  "id": "T3",
+  "goal": "Add two todos: \"Buy milk\" and \"Walk the dog\". Mark \"Buy milk\" as completed, then show only the active todos. Make sure that \"Walk the dog\" is still shown and one item is left.",
+  "expectedOutcomes": ["2 items left", "1 item left", "Walk the dog"]
+}
