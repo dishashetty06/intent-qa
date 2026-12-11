@@ -116,7 +116,7 @@ pnpm agent:heal --url http://localhost:5181 --recording apps/baseline-e2e/record
 2. When a step fails, for example because a label was reworded, the agent takes over on the page where the replay stopped. It sees which steps the replay did, and the outcomes that the replay already checked still count.
 3. When the agent passes, the steps that worked and the agent's new steps become a repaired test. It is saved in the run folder as `<scenario>.spec.ts` and `<scenario>.json`. Copy both to `apps/baseline-e2e/recorded/` to keep it.
 
-Without `LLM_API_KEY` the command only replays, and a failed step ends the run as BLOCKED. Evidence goes to `apps/orchestrator/runs/<time>-heal-<scenario>/`.
+Without `LLM_API_KEY`, or with `--replay-only`, the command only replays, and a failed step ends the run as BLOCKED. Use `--replay-only` to make sure that no model is called even when `.env` has a key. Evidence goes to `apps/orchestrator/runs/<time>-heal-<scenario>/`.
 
 ## Observation Size
 

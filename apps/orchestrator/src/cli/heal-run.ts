@@ -14,10 +14,11 @@ import { describeAgentStep } from '../runs/describe-step.ts'
 // Runs a recorded test. It replays the steps with no model calls. When a step
 // fails, the agent takes over from that step and the repaired test is saved:
 //   pnpm agent:heal --url http://localhost:5181 --recording apps/baseline-e2e/recorded/S1.json
-// Without LLM_API_KEY it only replays.
+// Without LLM_API_KEY, or with --replay-only, it only replays and calls no
+// model.
 
 const USAGE =
-  'Usage: pnpm agent:heal --url <target URL> --recording <recording .json> [--out <folder>] [--headed]'
+  'Usage: pnpm agent:heal --url <target URL> --recording <recording .json> [--out <folder>] [--headed] [--replay-only]'
 const EXIT_CODES = { PASS: 0, FAIL: 1, BLOCKED: 2 } as const
 const EXIT_USAGE = 64
 const ACTION_TIMEOUT_MS = 5_000
@@ -64,6 +65,7 @@ try {
       recording: { type: 'string' },
       out: { type: 'string' },
       headed: { type: 'boolean', default: false },
+      'replay-only': { type: 'boolean', default: false },
     },
   }))
 } catch (error) {
@@ -85,9 +87,13 @@ try {
 }
 
 // The model is only needed when a replayed step fails.
-const named = modelFromEnv()
+const named = values['replay-only'] ? null : modelFromEnv()
 if (named === null) {
-  console.log('No model is set (LLM_API_KEY), so this run only replays.\n')
+  console.log(
+    values['replay-only']
+      ? 'Replay only (--replay-only): no model is called.\n'
+      : 'No model is set (LLM_API_KEY), so this run only replays.\n',
+  )
 }
 
 const runName = `${timestamp()}-heal-${recording.id}`
